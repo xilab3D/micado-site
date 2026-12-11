@@ -156,3 +156,20 @@ for xv, y0 in ((1.75, 1.02), (2.0, 0.62), (2.5, 0.22)):
     ax.plot([xv, xv], [y0 - 0.08, 1.62], color="#b8c2cc", lw=1, ls=":", zorder=1)
 ax.set_xlim(-3.0, 4.2); ax.set_ylim(-0.45, 4.25); ax.set_aspect("equal", adjustable="datalim")
 f.savefig(IMG / "portique-schema.png", dpi=110, facecolor="white"); plt.close(f); print("schéma : portique-schema.png")
+
+# --- Barre en traction : barreau à deux tronçons et son modèle discret (vignette de la fiche)
+f, ax = fig(CREAM)
+ax.add_patch(plt.Rectangle((-0.5, 0), 1.0, 1.0, fc="#dfe8f1", ec=STEEL, lw=4))
+ax.add_patch(plt.Rectangle((-0.316, 1.0), 0.632, 1.0, fc="#d9efe6", ec=GREEN, lw=4))
+ax.add_patch(plt.Polygon([[0, 0], [-0.3, -0.36], [0.3, -0.36]], color=STEEL)); ax.add_patch(plt.Rectangle((-0.5, -0.44), 1.0, 0.08, color=STEEL))
+ax.annotate("", xy=(0, 2.85), xytext=(0, 2.05), arrowprops=dict(color=RED, lw=5, arrowstyle="-|>", mutation_scale=32))
+ax.text(0.22, 2.5, "1 000 N", color=RED, fontsize=20, fontweight="bold", va="center")
+xd = 2.6
+ax.plot([xd, xd], [0, 1], color=STEEL, lw=8, solid_capstyle="round"); ax.plot([xd, xd], [1, 2], color=GREEN, lw=8, solid_capstyle="round")
+for k, yk in enumerate((0, 1, 2)):
+    ax.plot(xd, yk, "o", ms=20, mfc="white", mec=RED, mew=4.5, zorder=5)
+    ax.text(xd + 0.3, yk, f"Nœud {k + 1}", fontsize=19, fontweight="bold", color=NAVY, va="center")
+ax.add_patch(plt.Polygon([[xd, 0], [xd - 0.3, -0.36], [xd + 0.3, -0.36]], color=STEEL)); ax.add_patch(plt.Rectangle((xd - 0.5, -0.44), 1.0, 0.08, color=STEEL))
+ax.annotate("", xy=(1.9, 1.0), xytext=(0.95, 1.0), arrowprops=dict(color="#f0a03c", lw=6, arrowstyle="-|>", mutation_scale=34))
+ax.set_xlim(-2.2, 5.6); ax.set_ylim(-0.95, 3.25); ax.set_aspect("equal", adjustable="datalim")
+sauver(f, "pr-barre.png")

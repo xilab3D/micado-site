@@ -44,7 +44,7 @@ Un calcul par éléments finis suit toujours les mêmes étapes :
 7. calcul des quantités dérivées des déplacements : déformations, contraintes, efforts ;
 8. écriture et analyse des résultats.
 
-L'exercice qui suit déroule ces huit étapes sur une petite structure en poutres.
+L'exercice qui suit déroule ces huit étapes sur une petite structure en poutres. Pour un premier exemple plus simple, à deux éléments seulement, voir l'exercice précédent : [la barre en traction](../barre-traction/).
 
 ## 3. L'exercice : un portique chargé en bout de traverse
 

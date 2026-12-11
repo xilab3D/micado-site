@@ -433,3 +433,20 @@ math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",serif}
 .nb-body p,.nb-body li,.prose p{overflow-wrap:anywhere}
 .grid2>*,.grid3>*,.lab-two>*,.split>*{min-width:0}
 .math{overflow-x:auto;overflow-y:hidden;max-width:100%}
+
+/* Laboratoires « barre » : matrices en clair */
+.mat-row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.mat-row .op{font:700 1.2rem var(--head);color:var(--steel)}
+.k-table.mat{width:auto;font-size:.9rem;margin:0}
+.k-table.mat td{min-width:86px;text-align:center;padding:8px 12px}
+.k-table.vec td{text-align:left;min-width:0}
+.k-table td.e1{background:#dfe8f1}
+.k-table td.e2{background:#d9efe6}
+.k-table td.e12{background:var(--pink-l)}
+.pastille{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 10px;vertical-align:-1px}
+.pastille:first-child{margin-left:0}
+.pastille.e1{background:#dfe8f1}.pastille.e2{background:#d9efe6}.pastille.e12{background:var(--pink-l)}
+.lab-legend.cache{background:var(--cream);border:1px dashed #cfc5b4;border-radius:10px;padding:10px 14px;margin:0}
+.lab-legend.sol{font-size:.95rem;color:var(--ink);line-height:1.9}
+.presets.etapes{margin:16px 0 0}
+.lab-block .lab-legend{margin:.5em 0}
