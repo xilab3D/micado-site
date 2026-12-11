@@ -7,10 +7,11 @@ déplacements, réactions et efforts. Les cases jaunes sont les données modifia
     python3 scripts/classeur_portique.py
     (puis recalcul par LibreOffice pour enregistrer les valeurs : voir le README)
 """
+import math
 import pathlib
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from openpyxl.utils import get_column_letter as col
+from openpyxl.utils import get_column_letter as col, range_boundaries
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.formula import ArrayFormula
 
@@ -53,6 +54,26 @@ def libelle(ws, cell, texte, gras=False):
     c = ws[cell]; c.value = texte; c.font = F(bold=gras); c.alignment = Alignment(vertical="center", wrap_text=True)
 
 
+PHRASES = []
+
+
+def phrase(ws, plage, aligne="left"):
+    """Texte long étalé sur plusieurs colonnes fusionnées. La fusion et la hauteur de ligne sont faites à la fin
+    (ajuster_phrases), une fois les largeurs de colonnes connues : la ligne a juste la hauteur du texte."""
+    PHRASES.append((ws, plage, aligne))
+
+
+def ajuster_phrases():
+    for ws, plage, aligne in PHRASES:
+        c1, r1, c2, r2 = range_boundaries(plage)
+        assert r1 == r2 and all(ws.cell(r1, k).value is None for k in range(c1 + 1, c2 + 1)), (ws.title, plage)
+        ws.merge_cells(plage)
+        c = ws.cell(r1, c1); c.alignment = Alignment(horizontal=aligne, vertical="center", wrap_text=True)
+        largeur = sum(ws.column_dimensions[col(k)].width if col(k) in ws.column_dimensions else 8.43 for k in range(c1, c2 + 1))
+        lignes = max(1, math.ceil(len(c.value) / (largeur * 1.05)))   # Arial 10 : environ un caractère par unité de largeur
+        ws.row_dimensions[r1].height = 15 if lignes == 1 else 13 * lignes + 3
+
+
 def donnee(ws, cell, valeur, fmt=None):
     """Case modifiable : fond jaune, texte bleu."""
     c = ws[cell]; c.value = valeur; c.font = F(color="0000FF"); c.fill = fill(JAUNE); c.border = BORD; c.alignment = CENTRE
@@ -80,6 +101,7 @@ ws = don
 titre(ws, "A1", "Portique en poutres : données du calcul")
 libelle(ws, "A2", "Cases jaunes : données modifiables. Toutes les autres cases sont calculées par des formules.")
 ws["A2"].font = F(italic=True, color=STEEL)
+phrase(ws, "A2:F2")
 
 section(ws, "A4", "Matériau")
 libelle(ws, "A5", "Module d'Young E (Pa)"); donnee(ws, "B5", 2.1e11, "0.00E+00")
@@ -142,7 +164,7 @@ for e, (ni, nj, prof, _) in enumerate(ELEMENTS):
 dv = DataValidation(type="list", formula1='"HEA,Carré"', allow_blank=False)
 ws.add_data_validation(dv); dv.add("G16:G21")
 libelle(ws, "D23", "k1 est la raideur en traction-compression, k2 à k5 les raideurs de flexion (unités : N/m, N et N·m).")
-ws["D23"].font = F(italic=True, color=STEEL)
+ws["D23"].font = F(italic=True, color=STEEL); phrase(ws, "D23:S23")
 ws.column_dimensions["A"].width = 70; ws.column_dimensions["B"].width = 14; ws.column_dimensions["C"].width = 3
 for k in range(4, 20):
     ws.column_dimensions[col(k)].width = 13
@@ -154,6 +176,7 @@ ws = mat
 titre(ws, "A1", "Matrices de rigidité élémentaires")
 libelle(ws, "A2", "Pour chaque élément : matrice locale [k], matrice de passage [T] (rotation d'angle φ) et matrice dans le repère global [Ke] = [T]ᵀ·[k]·[T].")
 ws["A2"].font = F(italic=True, color=STEEL)
+phrase(ws, "A2:W2")
 KE = {}                                  # KE[e] = (ligne de départ, colonne de départ) de la matrice globale de l'élément e
 for e, (ni, nj, prof, role) in enumerate(ELEMENTS):
     r0 = 4 + e * 11                      # r0 : titre de l'élément ; r0+1 : titres des matrices ; r0+2 : ddl ; r0+3 à r0+8 : valeurs
@@ -197,6 +220,7 @@ ws = ass
 titre(ws, "A1", "Assemblage : matrice de rigidité globale [K] (18 × 18)")
 libelle(ws, "A2", "Chaque case additionne les termes des matrices [Ke] des éléments qui relient les deux degrés de liberté. Lignes et colonnes grisées : degrés de liberté bloqués (nœuds 1 et 3).")
 ws["A2"].font = F(italic=True, color=STEEL)
+phrase(ws, "A2:S2")
 ddl_el = [[3 * (ni - 1) + k for k in range(3)] + [3 * (nj - 1) + k for k in range(3)] for ni, nj, _, _ in ELEMENTS]
 for g in range(18):
     b = g // 3 + 1 in BLOQUES
@@ -221,6 +245,7 @@ ws = res
 titre(ws, "A1", "Conditions aux limites et résolution : [K]·{U} = {F}")
 libelle(ws, "A2", "Les nœuds 1 et 3 sont encastrés : on supprime leurs lignes et leurs colonnes. Il reste 12 équations, résolues en inversant la matrice réduite.")
 ws["A2"].font = F(italic=True, color=STEEL)
+phrase(ws, "A2:S2")
 
 # 1. vecteur des forces complet
 section(ws, "A4", "① Vecteur des forces {F}")
@@ -282,14 +307,14 @@ for g in range(18):
 
 # 7. vérifications
 section(ws, "E36", "⑤ Vérifications")
-libelle(ws, "E37", "Flèche au nœud 6, v6 (mm)"); formule(ws, "I37", "=C44", "0.000", gras=True)
-libelle(ws, "E38", "Rotation au nœud 6, θ6 (mrad)"); formule(ws, "I38", "=C45", "0.000", gras=True)
-libelle(ws, "E39", "Somme des réactions verticales, nœuds 1 et 3 (N)"); formule(ws, "I39", "=D29+D35", "0.0")
-libelle(ws, "E40", "Somme des forces verticales appliquées (N)"); formule(ws, "I40", "=-SUM(B7,B10,B13,B16,B19,B22)", "0.0")
-libelle(ws, "E41", "Écart d'équilibre vertical (N) : nul, aux arrondis près"); formule(ws, "I41", "=I39-I40", "0.000")
-libelle(ws, "E42", "Somme des réactions horizontales, nœuds 1 et 3 (N) : nulle, aux arrondis près"); formule(ws, "I42", "=D28+D34", "0.000")
+libelle(ws, "E37", "Flèche au nœud 6, v6 (mm)"); phrase(ws, "E37:K37"); formule(ws, "L37", "=C44", "0.000", gras=True)
+libelle(ws, "E38", "Rotation au nœud 6, θ6 (mrad)"); phrase(ws, "E38:K38"); formule(ws, "L38", "=C45", "0.000", gras=True)
+libelle(ws, "E39", "Somme des réactions verticales, nœuds 1 et 3 (N)"); phrase(ws, "E39:K39"); formule(ws, "L39", "=D29+D35", "0.0")
+libelle(ws, "E40", "Somme des forces verticales appliquées (N)"); phrase(ws, "E40:K40"); formule(ws, "L40", "=-SUM(B7,B10,B13,B16,B19,B22)", "0.0")
+libelle(ws, "E41", "Écart d'équilibre vertical (N) : nul, aux arrondis près"); phrase(ws, "E41:K41"); formule(ws, "L41", "=L39-L40", "0.000")
+libelle(ws, "E42", "Somme des réactions horizontales, nœuds 1 et 3 (N) : nulle, aux arrondis près"); phrase(ws, "E42:K42"); formule(ws, "L42", "=D28+D34", "0.000")
 libelle(ws, "E44", "Repères avec les données de l'exercice : v6 = −2,557 mm avec la formule exacte de l'inertie du tube carré ; v6 = −2,721 mm avec la formule du fichier d'origine de la formation.")
-ws["E44"].font = F(italic=True, color=STEEL)
+ws["E44"].font = F(italic=True, color=STEEL); phrase(ws, "E44:S44")
 ws.column_dimensions["A"].width = 8; ws.column_dimensions["B"].width = 20; ws.column_dimensions["C"].width = 15; ws.column_dimensions["D"].width = 18
 ws.column_dimensions["E"].width = 8
 for k in range(6, 18):
@@ -302,6 +327,7 @@ ws = eff
 titre(ws, "A1", "Efforts et contraintes dans chaque élément")
 libelle(ws, "A2", "Déplacements des deux nœuds ramenés dans le repère local de l'élément, puis efforts aux extrémités : N > 0 en traction. σ max = |N|/S + |M|max·(h/2)/Izz.")
 ws["A2"].font = F(italic=True, color=STEEL)
+phrase(ws, "A2:P2")
 ent = ["Élément", "u i (m)", "v i (m)", "θ i (rad)", "u j (m)", "v j (m)", "θ j (rad)",
        "u i local", "v i local", "u j local", "v j local",
        "Effort normal N (N)", "Effort tranchant V (N)", "Moment au nœud i (N·m)", "Moment au nœud j (N·m)", "σ max (MPa)"]
@@ -324,8 +350,8 @@ for e, (ni, nj, _, _) in enumerate(ELEMENTS):
     formule(ws, f"N{r}", f"=-({k3}*(I{r}-K{r})+{k4}*D{r}+{k5}*G{r})", "0.0")
     formule(ws, f"O{r}", f"={k3}*(I{r}-K{r})+{k5}*D{r}+{k4}*G{r}", "0.0")
     formule(ws, f"P{r}", f"=(ABS(L{r})/{D}$L${rd}+MAX(ABS(N{r}),ABS(O{r}))*({D}$N${rd}/2)/{D}$M${rd})/1000000", "0.0", gras=True)
-libelle(ws, "A12", "Contrainte maximale dans la structure (MPa)", gras=True); formule(ws, "P12", "=MAX(P5:P10)", "0.0", gras=True)
-libelle(ws, "A13", "Limite d'élasticité d'un acier S235, pour comparaison (MPa)"); donnee(ws, "P13", 235, "0")
+libelle(ws, "A12", "Contrainte maximale dans la structure (MPa)", gras=True); phrase(ws, "A12:O12", "right"); formule(ws, "P12", "=MAX(P5:P10)", "0.0", gras=True)
+libelle(ws, "A13", "Limite d'élasticité d'un acier S235, pour comparaison (MPa)"); phrase(ws, "A13:O13", "right"); donnee(ws, "P13", 235, "0")
 ws.column_dimensions["A"].width = 10
 for k in range(2, 17):
     ws.column_dimensions[col(k)].width = 15
@@ -366,6 +392,7 @@ formule(ws, "A29", "Degré de liberté bloqué ou valeur fixe", fond=GRIS); ws["
 ws.column_dimensions["A"].width = 150
 ws.sheet_view.showGridLines = False
 
+ajuster_phrases()
 wb.active = 0
 wb.calculation.fullCalcOnLoad = True     # Excel recalcule tout à l'ouverture
 SORTIE.parent.mkdir(exist_ok=True)
