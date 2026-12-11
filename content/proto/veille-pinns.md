@@ -40,7 +40,7 @@ Les PINNs font partie des réseaux de neurones informés par un modèle analytiq
 
 ### Pour aller plus loin : le laboratoire Sinclair
 
-Voir les [publications du laboratoire Sinclair](https://sinclair-lab.com/publications.html). Au sujet, entre autres, des PINNs chez Thales, le contact est Frédéric Barbaresco, directeur technique à Thales Research and Technology.
+Voir les [publications du laboratoire Sinclair](https://sinclair-lab.com/publications.html), entre autres au sujet des PINNs chez Thales.
 
 ### Précisions sur les outils industriels
 
