@@ -1,11 +1,67 @@
 [
-  {"type": "Notebook", "titre": "Qualité d'un maillage : les notions de base", "image": "at-simulation.png", "texte": "Un notebook Jupyter (compte Google nécessaire) qui permet d'appréhender les bases à connaître avant de réaliser un maillage.", "lien": "https://colab.research.google.com/drive/1FkX024RvsezLkLaX8oFcjK5BAoQ0kbL-?usp=sharing"},
-  {"type": "Notebook", "titre": "L'optimisation de maillage avec la méthode Richardson", "image": "pr-maillage-richardson.png", "texte": "Un bon maillage n'est donc pas un maillage extrêmement fin mais un maillage optimisé, propre et adapté à la situation.", "lien": "https://colab.research.google.com/drive/1WD_fQKQ2eXDmXwjuGZ8-Lt6hByiKpbK1?usp=sharing"},
-  {"type": "Étude", "titre": "Étude paramétrique FEM d'un L-bracket en acier S235", "image": "pr-lbracket.png", "texte": "Étude éléments finis paramétrique d'une cornière (L-bracket) sous CalculiX, avec balayage de 50 designs et identification d'un front de Pareto masse / contrainte.", "lien": "https://xilab.tech/ressources/lbracket-pareto/"},
-  {"type": "Notebook", "titre": "Décoder le post-traitement FEM", "image": "pr-posttraitement.png", "texte": "Comment un visualisateur de post-calcul (comme ParaView) transforme-t-il des données brutes de simulation en un rendu 3D compréhensible ?", "lien": "https://colab.research.google.com/drive/1SQIWGbX79XxCEeL1d3B7y3COA-hrvjV4?usp=sharing"},
-  {"type": "Note de veille", "titre": "Tout comprendre sur les PINNs : bibliographie et écosystème logiciel", "image": "pr-pinns.png", "texte": "Veille R&D sur les réseaux de neurones informés par la physique.", "lien": "https://drive.google.com/file/d/1079wNjmkX_hGNq_UL31p87ax-aF0kOxy/view?usp=sharing"},
-  {"type": "Article scientifique", "titre": "A two-step parametric generative method for heat exchangers design in additive manufacturing", "image": "pr-echangeurs.png", "texte": "Yicha Zhang nous partage un article scientifique majeur qu'il a co-écrit.", "lien": "https://drive.google.com/file/d/1fV1vWdcJC_5TsPP0ScyDi9WoY5zHUvVy/view?usp=sharing"},
-  {"type": "Cas d'usage", "titre": "Le défi Thales Alenia Space", "image": "pr-thales.png", "texte": "Optimiser une famille de ferrures d'antennes satellite en s'appuyant sur Cognitive Design System.", "lien": "https://drive.google.com/file/d/1AOUG5E9CovvFMyHDW6CbL746xR6znks-/view?usp=sharing"},
-  {"type": "Veille scientifique", "titre": "Scan 3D vers CAO : les enjeux de l'hybridation pour la simulation", "image": "pr-scan3d.png", "texte": "État de l'art R&D.", "lien": "https://drive.google.com/file/d/1I1njsPJBVfBYdZ0rsmcRfYbn_P934rW2/view?usp=sharing"},
-  {"type": "Expérimentation", "titre": "Piloter la CAO avec l'IA : exemple avec Claude et Rhino 3D", "image": "pr-rhino.png", "texte": "Expérimentations de modélisation paramétrique pilotée par Claude, via le serveur MCP RhinoMCP.", "lien": "https://drive.google.com/file/d/1LKFyegfSvQNTVvBu1TPH_gxZEaxzdnDV/view?usp=sharing"}
+  {
+    "type": "Notebook",
+    "titre": "Qualité d'un maillage : les notions de base",
+    "image": "at-simulation.png",
+    "texte": "Un notebook Jupyter (compte Google nécessaire) qui permet d'appréhender les bases à connaître avant de réaliser un maillage.",
+    "lien": "https://colab.research.google.com/drive/1FkX024RvsezLkLaX8oFcjK5BAoQ0kbL-?usp=sharing",
+    "page": "prototypes/qualite-maillage/",
+    "ipynb": "notebooks/qualite_maillage_simple.ipynb"
+  },
+  {
+    "type": "Notebook",
+    "titre": "L'optimisation de maillage avec la méthode Richardson",
+    "image": "pr-maillage-richardson.png",
+    "texte": "Un bon maillage n'est donc pas un maillage extrêmement fin mais un maillage optimisé, propre et adapté à la situation.",
+    "lien": "https://colab.research.google.com/drive/1WD_fQKQ2eXDmXwjuGZ8-Lt6hByiKpbK1?usp=sharing"
+  },
+  {
+    "type": "Étude",
+    "titre": "Étude paramétrique FEM d'un L-bracket en acier S235",
+    "image": "pr-lbracket.png",
+    "texte": "Étude éléments finis paramétrique d'une cornière (L-bracket) sous CalculiX, avec balayage de 50 designs et identification d'un front de Pareto masse / contrainte.",
+    "lien": "https://xilab.tech/ressources/lbracket-pareto/"
+  },
+  {
+    "type": "Notebook",
+    "titre": "Décoder le post-traitement FEM",
+    "image": "pr-posttraitement.png",
+    "texte": "Comment un visualisateur de post-calcul (comme ParaView) transforme-t-il des données brutes de simulation en un rendu 3D compréhensible ?",
+    "lien": "https://colab.research.google.com/drive/1SQIWGbX79XxCEeL1d3B7y3COA-hrvjV4?usp=sharing"
+  },
+  {
+    "type": "Note de veille",
+    "titre": "Tout comprendre sur les PINNs : bibliographie et écosystème logiciel",
+    "image": "pr-pinns.png",
+    "texte": "Veille R&D sur les réseaux de neurones informés par la physique.",
+    "lien": "https://drive.google.com/file/d/1079wNjmkX_hGNq_UL31p87ax-aF0kOxy/view?usp=sharing"
+  },
+  {
+    "type": "Article scientifique",
+    "titre": "A two-step parametric generative method for heat exchangers design in additive manufacturing",
+    "image": "pr-echangeurs.png",
+    "texte": "Yicha Zhang nous partage un article scientifique majeur qu'il a co-écrit.",
+    "lien": "https://drive.google.com/file/d/1fV1vWdcJC_5TsPP0ScyDi9WoY5zHUvVy/view?usp=sharing"
+  },
+  {
+    "type": "Cas d'usage",
+    "titre": "Le défi Thales Alenia Space",
+    "image": "pr-thales.png",
+    "texte": "Optimiser une famille de ferrures d'antennes satellite en s'appuyant sur Cognitive Design System.",
+    "lien": "https://drive.google.com/file/d/1AOUG5E9CovvFMyHDW6CbL746xR6znks-/view?usp=sharing"
+  },
+  {
+    "type": "Veille scientifique",
+    "titre": "Scan 3D vers CAO : les enjeux de l'hybridation pour la simulation",
+    "image": "pr-scan3d.png",
+    "texte": "État de l'art R&D.",
+    "lien": "https://drive.google.com/file/d/1I1njsPJBVfBYdZ0rsmcRfYbn_P934rW2/view?usp=sharing"
+  },
+  {
+    "type": "Expérimentation",
+    "titre": "Piloter la CAO avec l'IA : exemple avec Claude et Rhino 3D",
+    "image": "pr-rhino.png",
+    "texte": "Expérimentations de modélisation paramétrique pilotée par Claude, via le serveur MCP RhinoMCP.",
+    "lien": "https://drive.google.com/file/d/1LKFyegfSvQNTVvBu1TPH_gxZEaxzdnDV/view?usp=sharing"
+  }
 ]

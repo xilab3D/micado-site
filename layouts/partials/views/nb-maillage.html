@@ -1,0 +1,156 @@
+<section class="pagehead nb-head"><div class="wrap">
+  <a class="back" href="{{ "prototypes/" | relURL }}">← Tous les prototypes</a>
+  <span class="tag">Notebook interactif · Atelier IA &amp; Simulation numérique</span>
+  <h1>Qualité d'un maillage : les notions de base</h1>
+  <p>En éléments finis, le maillage est <b>l'approximation discrète du domaine continu</b>. Sa qualité conditionne la précision du résultat, la stabilité du solveur et la robustesse numérique. Un maillage mal conçu peut donner des résultats faux <i>avec une erreur invisible</i>.</p>
+  <div class="row">
+    <a class="btn" href="{{ .Params.colab }}" target="_blank" rel="noopener">Ouvrir dans Colab</a>
+    <a class="btn ghost" href="{{ .Params.notebook | relURL }}" download>Télécharger le .ipynb</a>
+  </div>
+  <p class="nb-warn">Vocation <b>strictement pédagogique</b> : le code est volontairement simple et lisible. Ne pas utiliser pour du dimensionnement réel ou de la simulation industrielle. Une erreur ? Écrivez à <a href="mailto:gestion@afmicado.com">gestion@afmicado.com</a>.</p>
+</div></section>
+
+<nav class="nb-toc"><div class="wrap">
+  <a href="#pourquoi">1. Pourquoi</a><a href="#metriques">2. Métriques</a><a href="#triangle">3. Triangle interactif</a><a href="#maillages">4. Bon vs mauvais maillage</a><a href="#conseils">5. Conseils</a><a href="#plus">6. Pour aller plus loin</a>
+</div></nav>
+
+<section class="tight" id="pourquoi"><div class="wrap prose">
+  <h2>1. Pourquoi la qualité compte</h2>
+  <p>Un solveur EF résout des équations sur le maillage. Trois choses dépendent directement de la qualité géométrique des éléments :</p>
+  <ul>
+    <li><b>La précision</b> : à nombre d'éléments égal, un maillage de bonne qualité donne une erreur bien plus faible.</li>
+    <li><b>Le conditionnement</b> de la matrice de rigidité : des éléments très étirés ou distordus rendent le système mal conditionné, ce qui ralentit (ou empêche) la convergence des solveurs et amplifie les erreurs d'arrondi.</li>
+    <li><b>La robustesse</b> : éléments quasi dégénérés, donc matrices presque singulières, jacobiens proches de zéro, pivots numériques instables.</li>
+  </ul>
+  <p class="callout">Un mauvais maillage donne souvent un résultat <b>plausible mais faux</b>, sans avertissement. D'où l'importance de mesurer la qualité avant de lancer un calcul.</p>
+</div></section>
+
+<section class="cream curve" id="metriques"><div class="wrap">
+  <h2>2. Les principales métriques de qualité</h2>
+  <p>On se concentre sur le triangle 2D, l'élément le plus simple. Les principes s'étendent ensuite aux quadrangles, tétraèdres et hexaèdres.</p>
+  <div class="grid2 metric-cards">
+    <div class="card white-card">
+      <h3>Aspect ratio (allongement)</h3>
+      <p class="math"><math display="block"><mi>AR</mi><mo>=</mo><mfrac><msub><mi>ℓ</mi><mi>max</mi></msub><msub><mi>ℓ</mi><mi>min</mi></msub></mfrac></math></p>
+      <p>Rapport du plus grand au plus petit côté. Équilatéral : AR = 1. Triangle dégénéré : AR → ∞.</p>
+    </div>
+    <div class="card white-card">
+      <h3>Angle minimum</h3>
+      <p class="math"><math display="block"><msub><mi>θ</mi><mi>min</mi></msub></math></p>
+      <p>L'angle le plus aigu du triangle. Idéal : 60° (équilatéral). Critique : moins de 20°.</p>
+    </div>
+    <div class="card white-card">
+      <h3>Skewness (asymétrie)</h3>
+      <p class="math"><math display="block"><mi>skew</mi><mo>=</mo><mi>max</mi><mo>(</mo><mfrac><mrow><msub><mi>θ</mi><mi>max</mi></msub><mo>−</mo><mn>60°</mn></mrow><mn>120°</mn></mfrac><mo>,</mo><mfrac><mrow><mn>60°</mn><mo>−</mo><msub><mi>θ</mi><mi>min</mi></msub></mrow><mn>60°</mn></mfrac><mo>)</mo></math></p>
+      <p>Écart à la forme idéale, entre 0 (équilatéral parfait) et 1 (totalement dégénéré). Critique : plus de 0,85.</p>
+    </div>
+    <div class="card white-card">
+      <h3>Jacobien (Q4 / H8)</h3>
+      <p class="math"><math display="block"><mfrac><mrow><mi>min</mi><mo>(</mo><mi>J</mi><mo>)</mo></mrow><mrow><mi>max</mi><mo>(</mo><mi>J</mi><mo>)</mo></mrow></mfrac><mo>→</mo><mn>1</mn></math></p>
+      <p>Pour les quads et hexas, on évalue le déterminant du jacobien aux points de Gauss. <b>Un seul point négatif = élément retourné</b> (critique).</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="triangle"><div class="wrap">
+  <h2>3. Le triangle interactif</h2>
+  <p><b>Faites glisser les sommets</b> du triangle, ou partez d'un exemple de la galerie du notebook. Les métriques se recalculent en direct, avec le même code que dans le notebook (loi des cosinus).</p>
+  <div class="presets" id="tri-presets"></div>
+  <div class="tri-grid">
+    <div class="tri-stage"><svg id="tri-svg" viewBox="-0.15 -1.05 1.3 1.2" aria-label="Triangle déformable"></svg></div>
+    <div class="tri-metrics" id="tri-metrics"></div>
+  </div>
+  <div class="callout" id="tri-reading"></div>
+</div></section>
+
+<section class="navy curve" id="maillages"><div class="wrap">
+  <h2>4. Bon maillage vs mauvais maillage</h2>
+  <p>Sur un même domaine carré [0, 1]², trois maillages très différents. Aucun calcul EF ici : on regarde la géométrie et la <b>distribution</b> des métriques. Jouez avec les curseurs, survolez un triangle pour lire ses valeurs.</p>
+  <div class="mesh-tools">
+    <label>Colorer par
+      <select id="m-metric">
+        <option value="skew">Skewness</option>
+        <option value="ar">Aspect ratio</option>
+        <option value="amin">Angle minimum</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="m-worst" checked> Entourer le pire triangle</label>
+    <span class="legend"><i class="g"></i>bon <i class="o"></i>limite <i class="r"></i>critique</span>
+  </div>
+  <div class="mesh-grid">
+    <div class="mesh-card" data-mesh="A">
+      <h3>A · régulier</h3>
+      <canvas class="mesh-cv"></canvas>
+      <label>Divisions : <output data-o="nA">15</output><input type="range" min="3" max="30" value="15" data-p="nA"></label>
+      <canvas class="hist-cv"></canvas>
+    </div>
+    <div class="mesh-card" data-mesh="B">
+      <h3>B · étiré</h3>
+      <canvas class="mesh-cv"></canvas>
+      <label>Divisions en x : <output data-o="nxB">60</output><input type="range" min="4" max="100" value="60" data-p="nxB"></label>
+      <label>Divisions en y : <output data-o="nyB">4</output><input type="range" min="2" max="40" value="4" data-p="nyB"></label>
+      <canvas class="hist-cv"></canvas>
+    </div>
+    <div class="mesh-card" data-mesh="C">
+      <h3>C · distordu</h3>
+      <canvas class="mesh-cv"></canvas>
+      <label>Perturbation des nœuds : <output data-o="pC">45</output> % de h<input type="range" min="0" max="49" value="45" data-p="pC"></label>
+      <button type="button" class="btn small pink" id="reroll">Nouveau tirage aléatoire</button>
+      <canvas class="hist-cv"></canvas>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table class="nb-table" id="m-summary"></table></div>
+  <div class="lessons">
+    <p><b>A, régulier</b> : distribution très resserrée, tous les triangles se ressemblent (AR ≈ 1,41 à cause des diagonales, angle min = 45°, skewness = 0,25). Ce sont des <b>valeurs cibles</b>.</p>
+    <p><b>B, étiré</b> : tous les triangles ont un AR énorme (≈ 15) et des angles minimums très petits. Tous les éléments sont dans le rouge : <b>à éviter pour un problème isotrope</b>. Essayez de rapprocher les deux curseurs.</p>
+    <p><b>C, distordu</b> : le plus dangereux. La majorité des éléments est correcte, mais quelques triangles deviennent presque dégénérés, et <b>ce sont ces pires triangles qui dégradent tout le calcul</b>. Montez la perturbation pour les voir apparaître.</p>
+    <p class="gold">Règle d'or : ce qui compte, c'est la <b>pire valeur</b> dans le maillage, pas la moyenne. Un seul mauvais élément peut tout casser.</p>
+  </div>
+</div></section>
+
+<section id="conseils"><div class="wrap">
+  <h2>5. Conseils pratiques</h2>
+  <div class="tbl-wrap"><table class="nb-table light">
+    <thead><tr><th>Métrique</th><th class="g">Bon</th><th class="o">Limite</th><th class="r">Critique</th></tr></thead>
+    <tbody>
+      <tr><td>Aspect ratio (triangle)</td><td>&lt; 3</td><td>3 – 5</td><td>&gt; 5</td></tr>
+      <tr><td>Aspect ratio (quad)</td><td>&lt; 5</td><td>5 – 10</td><td>&gt; 10</td></tr>
+      <tr><td>Angle minimum (triangle)</td><td>&gt; 30°</td><td>20° – 30°</td><td>&lt; 20°</td></tr>
+      <tr><td>Angle (quad)</td><td>60° – 120°</td><td>45° – 135°</td><td>&lt; 45° ou &gt; 135°</td></tr>
+      <tr><td>Skewness</td><td>&lt; 0,5</td><td>0,5 – 0,85</td><td>&gt; 0,85</td></tr>
+      <tr><td>Jacobien (Q4/H8)</td><td>min/max &gt; 0,5</td><td>0,1 – 0,5</td><td>&lt; 0,1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2 advice">
+    <div>
+      <h3>Bonnes habitudes</h3>
+      <ol>
+        <li><b>Toujours regarder les statistiques de qualité</b> avant de lancer un calcul. Tous les mailleurs fournissent un histogramme par métrique.</li>
+        <li><b>Privilégier les éléments réguliers</b> sauf raison explicite. Les éléments étirés ne sont utiles que pour des problèmes anisotropes (couches limites en CFD, plaques minces).</li>
+        <li><b>Raffiner où la solution varie</b> : ruptures géométriques, charges localisées, contacts, contrastes matériau.</li>
+        <li><b>Gradation douce</b> : entre deux éléments adjacents, le ratio de tailles ne devrait pas dépasser 2.</li>
+        <li><b>Vérifier la convergence en maillage</b> : voir la méthode de Richardson.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Signaux d'alarme</h3>
+      <ul class="alarms">
+        <li>Solveur itératif qui ne converge pas : conditionnement explosé, vérifier la qualité du maillage.</li>
+        <li>Contraintes « infinies » sur quelques nœuds : singularité géométrique ou élément dégénéré.</li>
+        <li>Résultat très différent en raffinant légèrement : maillage pas convergé, raffiner davantage.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="cream curve" id="plus"><div class="wrap prose">
+  <h2>6. Pour aller plus loin</h2>
+  <p>Ce notebook reste sur la <b>géométrie</b> du maillage. Le prochain ira plus loin : impact concret d'un mauvais maillage sur la précision d'un calcul EF, explosion du conditionnement de la matrice de rigidité quand l'aspect ratio monte, raffinement adaptatif et estimateurs d'erreur a posteriori (Zienkiewicz-Zhu).</p>
+  <p><b>Références</b><br>P.J. Frey &amp; P.L. George, <i>Mesh Generation</i>, Wiley, 2008.<br>J.R. Shewchuk, <i>What Is a Good Linear Element?</i>, IMR 2002.</p>
+  <div class="row">
+    <a class="btn" href="{{ .Params.colab }}" target="_blank" rel="noopener">Ouvrir le notebook dans Colab</a>
+    <a class="btn ghost" href="{{ "prototypes/" | relURL }}">Tous les prototypes</a>
+  </div>
+  <p class="small">Travail collectif de l'Atelier IA &amp; Simulation numérique de l'Association Française MICADO.</p>
+</div></section>
+<script src="{{ "js/nb-maillage.js" | relURL }}" defer></script>

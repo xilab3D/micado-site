@@ -6,12 +6,21 @@
 <section><div class="wrap grid3">
   {{- range site.Data.prototypes }}
   <article class="tile">
-    <a href="{{ .lien }}" target="_blank" rel="noopener"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
+    <a href="{{ with .page }}{{ . | relURL }}{{ else }}{{ .lien }}{{ end }}"{{ if not .page }} target="_blank" rel="noopener"{{ end }}><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
     <div class="tile-body">
       <span class="tag">{{ .type }}</span>
       <h3>{{ .titre }}</h3>
       <p>{{ .texte }}</p>
+      {{- if .page }}
+      <span class="tag live">Version interactive</span>
+      <div class="row tile-btns">
+        <a class="btn small" href="{{ .page | relURL }}">Explorer en ligne</a>
+        <a class="btn small ghost" href="{{ .lien }}" target="_blank" rel="noopener">Ouvrir dans Colab</a>
+        {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>.ipynb</a>{{ end }}
+      </div>
+      {{- else }}
       <a class="btn small" href="{{ .lien }}" target="_blank" rel="noopener">C'est parti</a>
+      {{- end }}
     </div>
   </article>
   {{- end }}
