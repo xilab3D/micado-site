@@ -451,3 +451,28 @@ math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",serif}
 .presets.etapes{margin:16px 0 0}
 .lab-block .lab-legend{margin:.5em 0}
 .dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:1.2em 0}
+
+/* Prototypes : rubriques */
+.rubriques{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rubriques a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 .9rem var(--body);color:var(--navy);background:var(--cream);border-radius:var(--pill);padding:.5em 1.1em}
+.rubriques a:hover{background:var(--pink)}
+.rubriques b{background:var(--navy);color:#fff;border-radius:var(--pill);font-size:.75rem;padding:.1em .6em}
+.rubrique{padding:34px 0 46px}
+.rubrique h2{margin-bottom:.2em}
+.rubrique-texte{color:var(--muted);margin-bottom:26px}
+.rubrique:nth-of-type(odd){background:linear-gradient(var(--cream),#fff 220px)}
+
+/* Laboratoire « processus » : navigation par étapes */
+.etapes-nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:18px}
+.etape-btn{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;cursor:pointer;padding:4px 2px;font:600 .72rem/1.2 var(--body);color:var(--muted)}
+.etape-btn b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);font:800 .95rem var(--head);color:var(--muted);transition:.15s}
+.etape-btn.fait b{background:var(--green-l);border-color:var(--green-l);color:#fff}
+.etape-btn[aria-current=step] b{background:var(--pink);border-color:var(--navy);color:var(--navy);transform:scale(1.12)}
+.etape-btn[aria-current=step]{color:var(--navy)}
+.etape-btn:hover b{border-color:var(--navy)}
+.etape-titre{font-size:1.1rem;margin:0 0 .4em}
+.etape-expl{background:var(--cream);border-left:4px solid var(--green-l);border-radius:8px;padding:12px 16px;margin:0 0 16px;font-size:.97rem}
+.proc-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.proc-grid>*{min-width:0}
+.etape-suiv{justify-content:space-between;margin-top:18px}
+@media (max-width:820px){.proc-grid{grid-template-columns:1fr}.etapes-nav{grid-template-columns:repeat(4,1fr)}.etape-btn span{font-size:.66rem}}

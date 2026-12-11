@@ -173,3 +173,39 @@ ax.add_patch(plt.Polygon([[xd, 0], [xd - 0.3, -0.36], [xd + 0.3, -0.36]], color=
 ax.annotate("", xy=(1.9, 1.0), xytext=(0.95, 1.0), arrowprops=dict(color="#f0a03c", lw=6, arrowstyle="-|>", mutation_scale=34))
 ax.set_xlim(-2.2, 5.6); ax.set_ylim(-0.95, 3.25); ax.set_aspect("equal", adjustable="datalim")
 sauver(f, "pr-barre.png")
+
+# --- Processus en 8 étapes : plaque maillée déformée et matrice globale creuse (vignette de la fiche)
+f, ax = fig(CREAM)
+nx_, ny_, Lp, Hp = 10, 3, 4.0, 1.0
+wp = lambda x: -0.55 * (3 * Lp * x**2 - x**3) / (2 * Lp**3)
+dwp = lambda x: -0.55 * (6 * Lp * x - 3 * x**2) / (2 * Lp**3)
+Pp = lambda x, z: (x - z * dwp(x), z + wp(x) + 2.0)
+polys, vals = [], []
+for i in range(nx_):
+    for j in range(ny_):
+        x0, x1 = Lp * i / nx_, Lp * (i + 1) / nx_; z0, z1 = -Hp / 2 + Hp * j / ny_, -Hp / 2 + Hp * (j + 1) / ny_
+        polys.append([Pp(x0, z0), Pp(x1, z0), Pp(x1, z1), Pp(x0, z1)]); vals.append((Lp - (x0 + x1) / 2) * (z0 + z1) / 2)
+pc = PolyCollection(polys, array=np.array(vals), cmap="RdBu_r", edgecolors=NAVY, lw=1.6); pc.set_clim(-1.4, 1.4); ax.add_collection(pc)
+for i in range(nx_ + 1):
+    for j in range(ny_ + 1):
+        ax.plot(*Pp(Lp * i / nx_, -Hp / 2 + Hp * j / ny_), "o", ms=6.5, mfc="white", mec=RED, mew=1.8, zorder=5)
+ax.plot([0, 0], [1.25, 2.75], color=NAVY, lw=9)
+tipp = Pp(Lp, Hp / 2); ax.annotate("", xy=(tipp[0], tipp[1] + 0.04), xytext=(tipp[0], tipp[1] + 0.8), arrowprops=dict(color=RED, lw=4.5, arrowstyle="-|>", mutation_scale=28))
+# matrice creuse en bande
+nd_ = 2 * (nx_ + 1) * (ny_ + 1); motif = np.zeros((nd_, nd_))
+for i in range(nx_):
+    for j in range(ny_):
+        nn_ = [i * (ny_ + 1) + j, (i + 1) * (ny_ + 1) + j, (i + 1) * (ny_ + 1) + j + 1, i * (ny_ + 1) + j + 1]
+        dd_ = [2 * n + k for n in nn_ for k in (0, 1)]
+        for a_ in dd_:
+            for b_ in dd_:
+                motif[a_, b_] = 1
+from matplotlib.colors import ListedColormap
+ax.imshow(motif, extent=[5.0, 7.6, -0.9, 1.7], cmap=ListedColormap(["#ffffff", NAVY]), interpolation="nearest", zorder=3)
+ax.add_patch(plt.Rectangle((5.0, -0.9), 2.6, 2.6, fill=False, ec=NAVY, lw=2.5, zorder=4))
+ax.text(6.3, 2.0, "[K]", fontsize=24, fontweight="bold", color=NAVY, ha="center")
+for k, (xk, yk) in enumerate([(0.3, -0.55), (1.2, -0.55), (2.1, -0.55), (3.0, -0.55)]):
+    ax.add_patch(plt.Circle((xk, yk), 0.3, color=[GREEN, GREEN, STEEL, PINK][k], zorder=4)); ax.text(xk, yk - 0.02, str(k + 1), fontsize=17, fontweight="bold", color="white" if k < 3 else NAVY, ha="center", va="center", zorder=5)
+ax.text(3.75, -0.57, "… 8", fontsize=19, fontweight="bold", color=NAVY, ha="center", va="center")
+ax.set_xlim(-0.6, 8.1); ax.set_ylim(-1.3, 3.6); ax.set_aspect("equal", adjustable="datalim")
+sauver(f, "pr-processus.png")

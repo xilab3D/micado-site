@@ -34,7 +34,7 @@ Au milieu de la barre, le déplacement interpolé est la moyenne des déplacemen
 
 ## 2. La démarche : du local au global
 
-Un calcul par éléments finis suit toujours les mêmes étapes :
+Un calcul par éléments finis suit toujours les mêmes étapes (elles sont illustrées sur un cas complet dans [le calcul en 8 étapes](../processus-elements-finis/)) :
 
 1. création et lecture du maillage (nœuds, éléments) ;
 2. construction de la matrice de raideur de chaque élément, $[K_e]$ ;

@@ -19,7 +19,7 @@ Un barreau en acier est formé de deux tronçons cylindriques de 50 mm de long, 
 | Tronçon du bas | $A_1 = 50$ mm² | $L_1 = 50$ mm | $E = 210\,000$ N/mm² |
 | Tronçon du haut | $A_2 = 20$ mm² | $L_2 = 50$ mm | $E = 210\,000$ N/mm² |
 
-On veut calculer les matrices de rigidité élémentaires, la matrice de rigidité globale et les déplacements.
+On veut calculer les matrices de rigidité élémentaires, la matrice de rigidité globale et les déplacements. C'est la démarche présentée dans [le calcul en 8 étapes](../processus-elements-finis/), appliquée ici au modèle le plus simple possible.
 
 **Du modèle continu au modèle discret.** On remplace le barreau par 3 nœuds reliés par 2 éléments barre : l'élément 1 entre les nœuds 1 et 2 (tronçon du bas), l'élément 2 entre les nœuds 2 et 3 (tronçon du haut). Chaque nœud ne peut se déplacer que le long de l'axe du barreau : il porte un seul degré de liberté, son déplacement $u$. Le modèle a donc 3 inconnues possibles, $u_1$, $u_2$ et $u_3$.
 
