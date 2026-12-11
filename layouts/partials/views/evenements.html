@@ -1,0 +1,23 @@
+<section class="pagehead"><div class="wrap">
+  <h1>Évènements</h1>
+  <p>Retrouvez les prochains évènements MICADO sur cette page.</p>
+  <p class="info">Info abonnés / adhérents : les webinaires sont enregistrés et disponibles sur demande. Une synthèse est également rédigée par les membres de l'atelier relié au webinaire.</p>
+  <a class="arrow-link dark" href="https://docs.google.com/document/d/1LN-wq9Ij-PL1MUvvBZ9cGwkAv3EWK4yVWuwtTZNyMS4/edit?usp=sharing" target="_blank" rel="noopener">La liste des webinaires de l'atelier IA &amp; Simulation numérique et les travaux de l'atelier →</a>
+</div></section>
+<section class="cream curve"><div class="wrap events">
+  {{- $today := now.Format "2006-01-02" -}}
+  {{- $n := 0 -}}
+  {{- range sort site.Data.evenements "date" }}
+  {{- if ge .date $today }}{{ $n = add $n 1 }}
+  {{- $d := time.AsTime .date }}
+  <article class="event">
+    <div class="edate"><b>{{ $d.Day }}</b><span>{{ index (slice "janv." "févr." "mars" "avril" "mai" "juin" "juil." "août" "sept." "oct." "nov." "déc.") (sub (int $d.Month) 1) }} {{ $d.Year }}</span></div>
+    <div>
+      <h3>{{ .titre }}</h3>
+      <p>{{ .lieu }} · {{ .horaire }}</p>
+      {{ if .lien }}<a class="btn" href="{{ .lien }}" target="_blank" rel="noopener">{{ .lien_texte | default "Accéder" }}</a>{{ end }}
+    </div>
+  </article>
+  {{- end }}{{ end }}
+  {{- if eq $n 0 }}<p class="center">Aucun évènement programmé pour le moment. Revenez bientôt !</p>{{ end }}
+</div></section>

@@ -1,0 +1,6 @@
+[
+  {"nom": "Accès gratuit", "prix": "0", "periode": "", "cible": "Accès individuel", "note": "Formule gratuite", "inclus": ["Espace d'échanges", "Possibilité de poser des questions (pour vous aider)", "Espace documentaire", "Réunions publiques des ateliers de travail", "Webinaires"]},
+  {"nom": "Pack utilisateur", "prix": "250", "periode": "Tous les ans", "cible": "Accès individuel", "populaire": true, "inclus": ["Idem accès gratuit", "1 accès certification", "Toutes les réunions des ateliers de travail", "Notification des demandes « pour vous aider » (1)"]},
+  {"nom": "Adhésion à l'AF Micado", "prix": "750", "periode": "Tous les ans", "cible": "PME [10-250] personnes, laboratoires de recherche", "inclus": ["Idem utilisateur individuel", "3 accès individuels", "3 accès certification", "Organisation des ateliers (2)", "Participation aux instances de l'association (AG) (3)"]},
+  {"nom": "Adhésion à l'AF Micado", "prix": "1 850", "periode": "Tous les ans", "cible": "ETI / Grand groupe", "inclus": ["Idem pack utilisateur individuel", "6 accès individuels", "6 accès certification", "Accès aux séminaires", "Organisation atelier dédié", "Participation aux instances de l'association (AG) (3)"]}
+]

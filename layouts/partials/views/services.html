@@ -1,0 +1,31 @@
+<section class="pagehead"><div class="wrap">
+  <h1>Les services auxquels vous pouvez accéder</h1>
+  <p>Certains services sont accessibles gratuitement sur inscription. Retrouvez ci-dessous l'ensemble des services proposés par l'association MICADO.</p>
+  <a class="btn" href="{{ "forfaits/" | relURL }}">S'abonner</a>
+</div></section>
+<section><div class="wrap grid3">
+  {{- range site.Data.services }}
+  <article class="tile">
+    <a href="{{ .lien | relURL }}"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
+    <div class="tile-body">
+      <h3><a href="{{ .lien | relURL }}">{{ .titre }}</a></h3>
+      <p>{{ .texte }}</p>
+      {{ with .liste }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    </div>
+  </article>
+  {{- end }}
+</div></section>
+<section class="cream curve" id="certification"><div class="wrap split">
+  <div>
+    <h2>La certification MICADO</h2>
+    <p>MICADO agit pour développer et maintenir un programme de certification pour les professionnels de l'ingénierie numérique, reconnaissant le niveau de connaissances et de compétences fonctionnelles pour les professionnels et les entreprises. MICADO s'engage à ce que ce programme soit transparent avec des processus respectés et une éthique définie.</p>
+    <ul class="checks">
+      <li>Certification reconnue par une communauté d'expertise</li>
+      <li>Gage de qualité pour les entreprises</li>
+      <li>Aide au recrutement et à l'avancement</li>
+    </ul>
+    <a class="btn" href="{{ site.Params.form_expert }}" target="_blank" rel="noopener">Je souhaite demander une certification MICADO</a>
+    <p class="small">La demande de certification est confidentielle. Un dossier d'inscription détaillé vous sera envoyé en fonction des niveaux de certification souhaités. Un processus est engagé pour chaque niveau de certification.</p>
+  </div>
+  <img src="{{ "img/processus-expert.png" | relURL }}" alt="Processus de certification d'un expert" loading="lazy">
+</div></section>

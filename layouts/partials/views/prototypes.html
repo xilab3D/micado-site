@@ -1,0 +1,18 @@
+<section class="pagehead"><div class="wrap">
+  <h1>Prototypes</h1>
+  <p>Les prototypes sont des démonstrateurs de concepts présentés de manière pédagogique et démonstrative. Ils sont développés par les ateliers de MICADO.</p>
+  <a class="btn ghost" href="https://docs.google.com/document/d/1qaWEo6TAjFYHspg4W_e9mGz0pqYVKeLgMyGz-QOrwrM/edit?usp=sharing" target="_blank" rel="noopener">En savoir plus</a>
+</div></section>
+<section><div class="wrap grid3">
+  {{- range site.Data.prototypes }}
+  <article class="tile">
+    <a href="{{ .lien }}" target="_blank" rel="noopener"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
+    <div class="tile-body">
+      <span class="tag">{{ .type }}</span>
+      <h3>{{ .titre }}</h3>
+      <p>{{ .texte }}</p>
+      <a class="btn small" href="{{ .lien }}" target="_blank" rel="noopener">C'est parti</a>
+    </div>
+  </article>
+  {{- end }}
+</div></section>

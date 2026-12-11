@@ -1,0 +1,108 @@
+{{- $p := site.Data.partenaires -}}
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-txt">
+    <h1>Au service de l'ingénierie numérique depuis 1974</h1>
+    <p>À travers l'organisation d'ateliers, d'expertises, de formations, ainsi que la rédaction de veilles, d'articles techniques, nous mettons en avant notre réseau d'experts. Une véritable vitrine de l'ingénierie numérique en France.</p>
+    <div class="row center">
+      <a class="btn ghost" href="{{ "notre-histoire/" | relURL }}">En savoir plus</a>
+      <a class="btn" href="{{ "forfaits/" | relURL }}">S'abonner</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="{{ "img/hero-ingenierie.jpg" | relURL }}" alt="Ingénieurs devant une turbine en réalité augmentée"></div>
+</div></section>
+
+<section class="band-black"><div class="wrap split">
+  <h2>Les Prototypes de MICADO</h2>
+  <div>
+    <p>Les prototypes sont des démonstrateurs de concepts présentés de manière pédagogique et démonstrative. Ils sont développés par les ateliers de MICADO. <a href="https://docs.google.com/document/d/1qaWEo6TAjFYHspg4W_e9mGz0pqYVKeLgMyGz-QOrwrM/edit?tab=t.0" target="_blank" rel="noopener">En savoir plus sur les prototypes</a></p>
+    <a class="arrow-link" href="{{ "prototypes/" | relURL }}">Cliquez ici pour accéder aux prototypes →</a>
+  </div>
+</div></section>
+
+<section class="cream"><div class="wrap">
+  <div class="anniv">
+    <h2 class="steel">Anniversaire « Cinquante ans » de MICADO</h2>
+    <img class="logo50" src="{{ "img/50ans.png" | relURL }}" alt="50 ans MICADO">
+  </div>
+  <p class="lead center">MICADO tient à remercier l'ensemble de ses partenaires qui ont participé à la soirée d'anniversaire des 50 ans.</p>
+  <div class="sponsors">
+    {{- range $p.sponsors }}
+    <a href="{{ .url }}" target="_blank" rel="noopener"{{ if .grand }} class="big"{{ end }}><img src="{{ printf "img/%s" .logo | relURL }}" alt="{{ .nom }}" loading="lazy"></a>
+    {{- end }}
+  </div>
+</div></section>
+
+<section><div class="wrap mosaic">
+  <img src="{{ "img/photo-1.jpg" | relURL }}" alt="Rencontre MICADO" loading="lazy">
+  <img src="{{ "img/micado-en-chiffres.png" | relURL }}" alt="MICADO en chiffres : 500 cas en 10 ans, 150 experts, 3 ateliers de travail, 40 activités, 50 ans de savoir" loading="lazy">
+  <img src="{{ "img/photo-2.jpg" | relURL }}" alt="Atelier MICADO" loading="lazy">
+</div></section>
+
+<section class="navy curve"><div class="wrap center">
+  <h2>Un réseau d'experts certifiés par MICADO</h2>
+  <p class="lead">La neutralité de MICADO fait sa force. Rejoindre l'association c'est bénéficier de notre expertise et de nos savoir-faire.</p>
+  <img class="network" src="{{ "img/reseau-experts.png" | relURL }}" alt="Réseau d'experts MICADO" loading="lazy">
+  <a class="btn pink" href="#expertise">La base d'expertise MICADO</a>
+</div></section>
+
+<section><div class="wrap cards3">
+  <article class="card pink-card media-card">
+    <img src="{{ "img/presidente.jpg" | relURL }}" alt="Marie-Christine Oghly" loading="lazy">
+    <div>
+      <h3>Le mot de la présidente Marie-Christine Oghly</h3>
+      <p>MICADO est depuis 1974 un lieu unique d'échanges et d'innovation autour de l'ingénierie numérique. Nous voulons renforcer les synergies entre acteurs, partager les expertises et accompagner les entreprises dans leurs transformations.</p>
+      <p>Rejoindre MICADO, c'est contribuer ensemble à bâtir un avenir technologique ambitieux et responsable.</p>
+    </div>
+  </article>
+  <article class="card green-card media-card rev">
+    <div>
+      <h3>Des services clairement identifiés</h3>
+      <p>Adhérer à MICADO, c'est rejoindre une communauté engagée autour de l'ingénierie numérique et de l'innovation scientifique. L'association offre un espace d'échanges privilégiés entre chercheurs, industriels et institutions, donne accès à des documents techniques et scientifiques de référence, et soutient des projets collaboratifs à forte valeur ajoutée.</p>
+      <a class="btn white" href="{{ "nos-services/" | relURL }}">Nos services</a>
+    </div>
+    <img src="{{ "img/af-micado.jpg" | relURL }}" alt="Association Française MICADO" loading="lazy">
+  </article>
+  <article class="card pink-card media-card">
+    <img src="{{ "img/soutenir.jpg" | relURL }}" alt="Échanges entre experts" loading="lazy">
+    <div>
+      <h3>Soutenir une association scientifique</h3>
+      <p>Soutenir une association scientifique comme MICADO, c'est contribuer à l'essor de l'ingénierie numérique en France et en Europe. En favorisant la recherche, le partage de connaissances et la mise en réseau d'experts, MICADO accélère l'innovation et renforce la compétitivité des entreprises.</p>
+      <a class="btn" href="{{ "forfaits/" | relURL }}">S'abonner</a>
+    </div>
+  </article>
+</div></section>
+
+<section class="tight"><div class="wrap center">
+  <h2>Ils nous font confiance</h2>
+  <div class="logos">{{ range $p.clients }}<img src="{{ printf "img/%s" .logo | relURL }}" alt="{{ .nom }}" loading="lazy">{{ end }}</div>
+</div></section>
+
+<section class="green curve" id="expertise"><div class="wrap">
+  <h2 class="center">La base d'expertise MICADO</h2>
+  <div class="exp-grid">
+    <div class="card white-card">
+      <p>La base d'expertise MICADO s'appuie sur des <strong>experts reconnus</strong> par MICADO, possédant une <strong>capacité d'intervention spécifique</strong> et un rayonnement de niveau national et / ou international.</p>
+      <p>Son rôle est le suivant :</p>
+      <ul>
+        <li>aider MICADO à acquérir une dimension de réflexion et de préparation d'évènements plus significative ;</li>
+        <li>apporter une expertise et une expérience, notamment pour le projet « compétence en ingénierie numérique au service du PLM ».</li>
+      </ul>
+      <a class="btn" href="{{ site.Params.form_expert }}" target="_blank" rel="noopener">Je souhaite être référencé dans la base d'expertise</a>
+    </div>
+    <div class="experts">
+      {{- range $p.experts }}
+      <div class="expert">
+        <img src="{{ "img/af-micado-2.png" | relURL }}" alt="" loading="lazy">
+        <h3>{{ .nom }}</h3>
+        <div class="role">{{ .role }}</div>
+        <p>{{ .domaines }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap narrow">
+  <h2 class="center">Nous contacter</h2>
+  {{ partial "contact-form.html" . }}
+</div></section>

@@ -1,0 +1,12 @@
+<section class="pagehead center"><div class="wrap">
+  <h1>Nous contacter</h1>
+  <p>Une question, un projet, une envie de rejoindre un atelier ? Écrivez-nous.</p>
+</div></section>
+<section class="tight"><div class="wrap contact-grid">
+  <div class="card white-card">{{ partial "contact-form.html" . }}</div>
+  <div class="card navy-card">
+    <h3>Association Française MICADO</h3>
+    <p>{{ site.Params.adresse }}</p>
+    <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br>{{ site.Params.telephone }}</p>
+  </div>
+</div></section>
