@@ -3,60 +3,393 @@
     "objet": "Participation à un atelier de travail",
     "merci": "Merci, votre demande est bien envoyée. Vous allez être contacté par notre équipe.",
     "champs": [
-      { "nom": "nom", "label": "Nom", "type": "text", "requis": true, "auto": "family-name", "demi": true },
-      { "nom": "prenom", "label": "Prénom", "type": "text", "requis": true, "auto": "given-name", "demi": true },
-      { "nom": "email", "label": "E-mail", "type": "email", "requis": true, "auto": "email" },
-      { "nom": "entreprise", "label": "Entreprise", "type": "text", "requis": true, "auto": "organization", "demi": true },
-      { "nom": "fonction", "label": "Fonction", "type": "text", "requis": true, "auto": "organization-title", "demi": true },
-      { "nom": "ateliers", "label": "Choix de l'atelier de travail", "type": "checkbox", "requis": true, "aide": "Un ou plusieurs ateliers.", "options_ateliers": true },
-      { "nom": "complement", "label": "Vous souhaitez nous faire part d'une information complémentaire ?", "type": "textarea" }
+      {
+        "nom": "nom",
+        "label": "Nom",
+        "type": "text",
+        "requis": true,
+        "auto": "family-name",
+        "demi": true
+      },
+      {
+        "nom": "prenom",
+        "label": "Prénom",
+        "type": "text",
+        "requis": true,
+        "auto": "given-name",
+        "demi": true
+      },
+      {
+        "nom": "email",
+        "label": "E-mail",
+        "type": "email",
+        "requis": true,
+        "auto": "email"
+      },
+      {
+        "nom": "entreprise",
+        "label": "Entreprise",
+        "type": "text",
+        "requis": true,
+        "auto": "organization",
+        "demi": true
+      },
+      {
+        "nom": "fonction",
+        "label": "Fonction",
+        "type": "text",
+        "requis": true,
+        "auto": "organization-title",
+        "demi": true
+      },
+      {
+        "nom": "ateliers",
+        "label": "Choix de l'atelier de travail",
+        "type": "checkbox",
+        "requis": true,
+        "aide": "Un ou plusieurs ateliers.",
+        "options_ateliers": true
+      },
+      {
+        "nom": "complement",
+        "label": "Vous souhaitez nous faire part d'une information complémentaire ?",
+        "type": "textarea"
+      }
     ]
   },
   "webinaire": {
     "objet": "Inscription webinaire MICADO",
     "merci": "Merci, votre inscription est bien enregistrée.",
     "champs": [
-      { "nom": "email", "label": "Adresse e-mail professionnelle", "type": "email", "requis": true, "auto": "email" },
-      { "nom": "entreprise", "label": "Nom de l'entreprise / organisation", "type": "text", "auto": "organization" },
-      { "nom": "fonction", "label": "Votre fonction / poste actuel", "type": "select", "options": ["Dirigeant / Management", "Ingénieur R&D / Conception", "Chef de projet / Consultant", "Expert en simulation / calcul (CAE)", "Spécialiste de la fabrication / production", "Académique / Chercheur", "Étudiant", "Autre"] },
-      { "nom": "interets", "label": "Quel est votre principal domaine d'intérêt pour ce webinaire ?", "type": "checkbox", "options": ["Reconstruction 3D et IA (scan vers modèle)", "Simulation frugale (CFD, thermique, structure)", "Réduction du temps de conception", "Jumeau numérique et données de terrain", "Cas d'usage concrets et retours d'expériences"] },
-      { "nom": "taille", "label": "Quelle est la taille de votre entreprise ?", "type": "radio", "options": ["Moins de 10 employés (TPE)", "10 à 49 employés (PME)", "50 à 249 employés (ETI)", "250 employés et plus (grand groupe)"] },
-      { "nom": "questions", "label": "Avez-vous des questions spécifiques que vous aimeriez voir abordées lors de ce webinaire ?", "type": "textarea" }
+      {
+        "nom": "email",
+        "label": "Adresse e-mail professionnelle",
+        "type": "email",
+        "requis": true,
+        "auto": "email"
+      },
+      {
+        "nom": "entreprise",
+        "label": "Nom de l'entreprise / organisation",
+        "type": "text",
+        "auto": "organization"
+      },
+      {
+        "nom": "fonction",
+        "label": "Votre fonction / poste actuel",
+        "type": "select",
+        "options": [
+          "Dirigeant / Management",
+          "Ingénieur R&D / Conception",
+          "Chef de projet / Consultant",
+          "Expert en simulation / calcul (CAE)",
+          "Spécialiste de la fabrication / production",
+          "Académique / Chercheur",
+          "Étudiant",
+          "Autre"
+        ]
+      },
+      {
+        "nom": "interets",
+        "label": "Quel est votre principal domaine d'intérêt pour ce webinaire ?",
+        "type": "checkbox",
+        "options": [
+          "Reconstruction 3D et IA (scan vers modèle)",
+          "Simulation frugale (CFD, thermique, structure)",
+          "Réduction du temps de conception",
+          "Jumeau numérique et données de terrain",
+          "Cas d'usage concrets et retours d'expériences"
+        ]
+      },
+      {
+        "nom": "taille",
+        "label": "Quelle est la taille de votre entreprise ?",
+        "type": "radio",
+        "options": [
+          "Moins de 10 employés (TPE)",
+          "10 à 49 employés (PME)",
+          "50 à 249 employés (ETI)",
+          "250 employés et plus (grand groupe)"
+        ]
+      },
+      {
+        "nom": "questions",
+        "label": "Avez-vous des questions spécifiques que vous aimeriez voir abordées lors de ce webinaire ?",
+        "type": "textarea"
+      }
     ]
   },
   "expert": {
     "objet": "Base d'expertise et certification MICADO",
     "merci": "Merci, votre demande est bien envoyée. Elle reste confidentielle : nous revenons vers vous avec la suite de la démarche.",
     "champs": [
-      { "nom": "demande", "label": "Votre demande", "type": "radio", "requis": true, "options": [
-        { "id": "expert", "label": "Être référencé dans la base d'expertise (devenir expert MICADO)" },
-        { "id": "certification", "label": "Demander une certification MICADO" }
-      ] },
-      { "nom": "nom", "label": "Nom", "type": "text", "requis": true, "auto": "family-name", "demi": true },
-      { "nom": "prenom", "label": "Prénom", "type": "text", "requis": true, "auto": "given-name", "demi": true },
-      { "nom": "email", "label": "E-mail", "type": "email", "requis": true, "auto": "email" },
-      { "nom": "entreprise", "label": "Entreprise / organisation", "type": "text", "requis": true, "auto": "organization", "demi": true },
-      { "nom": "fonction", "label": "Fonction", "type": "text", "requis": true, "auto": "organization-title", "demi": true },
-      { "nom": "domaines", "label": "Domaines d'expertise", "type": "checkbox", "requis": true, "autre": true, "aide": "Un ou plusieurs domaines.", "options": ["PLM", "CAO", "Simulation numérique", "IA et ingénierie numérique", "Fabrication additive", "Bio-ingénierie, médical", "Conception durable", "Formation"] },
-      { "nom": "profil", "label": "Lien vers votre profil (LinkedIn, site, publications)", "type": "url" },
-      { "nom": "parcours", "label": "Présentez en quelques lignes votre parcours et votre expertise", "type": "textarea", "requis": true }
+      {
+        "nom": "demande",
+        "label": "Votre demande",
+        "type": "radio",
+        "requis": true,
+        "options": [
+          {
+            "id": "expert",
+            "label": "Être référencé dans la base d'expertise (devenir expert MICADO)"
+          },
+          {
+            "id": "certification",
+            "label": "Demander une certification MICADO"
+          }
+        ]
+      },
+      {
+        "nom": "niveau",
+        "label": "Niveau de certification visé",
+        "type": "radio",
+        "requis": true,
+        "aide": "À titre indicatif : Habilité, licence et 5 ans d'expérience, master ou doctorat ; Spécialiste, niveau Habilité et 5 à 10 ans d'expérience.",
+        "options": [
+          "Habilité",
+          "Spécialiste",
+          "Expert Senior"
+        ],
+        "si": {
+          "champ": "demande",
+          "valeurs": [
+            "Demander une certification MICADO"
+          ]
+        }
+      },
+      {
+        "nom": "nom",
+        "label": "Nom",
+        "type": "text",
+        "requis": true,
+        "auto": "family-name",
+        "demi": true
+      },
+      {
+        "nom": "prenom",
+        "label": "Prénom",
+        "type": "text",
+        "requis": true,
+        "auto": "given-name",
+        "demi": true
+      },
+      {
+        "nom": "email",
+        "label": "E-mail",
+        "type": "email",
+        "requis": true,
+        "auto": "email"
+      },
+      {
+        "nom": "entreprise",
+        "label": "Entreprise / organisation",
+        "type": "text",
+        "requis": true,
+        "auto": "organization",
+        "demi": true
+      },
+      {
+        "nom": "fonction",
+        "label": "Fonction",
+        "type": "text",
+        "requis": true,
+        "auto": "organization-title",
+        "demi": true
+      },
+      {
+        "nom": "domaines",
+        "label": "Domaines d'expertise",
+        "type": "checkbox",
+        "requis": true,
+        "autre": true,
+        "aide": "Un ou plusieurs domaines.",
+        "options": [
+          "PLM",
+          "CAO",
+          "Simulation numérique",
+          "IA et ingénierie numérique",
+          "Fabrication additive",
+          "Bio-ingénierie, médical",
+          "Conception durable",
+          "Formation"
+        ]
+      },
+      {
+        "nom": "profil",
+        "label": "Lien vers votre profil (LinkedIn, site, publications)",
+        "type": "url"
+      },
+      {
+        "nom": "parcours",
+        "label": "Présentez en quelques lignes votre parcours et votre expertise",
+        "type": "textarea",
+        "requis": true
+      }
     ]
   },
   "aide": {
     "objet": "Question au centre de ressources MICADO",
     "merci": "Merci pour votre demande ! Nous revenons vers vous rapidement.",
     "champs": [
-      { "nom": "email", "label": "Afin que nous puissions vous répondre rapidement, veuillez renseigner votre e-mail", "type": "email", "requis": true, "auto": "email" },
-      { "nom": "nda", "label": "Souhaitez-vous signer un NDA ?", "type": "radio", "requis": true, "options": ["Oui", "Non"] },
-      { "nom": "recherche", "label": "Vous recherchez", "type": "radio", "requis": true, "options": ["De la documentation", "Un expert", "Les deux", "Un cahier des charges"] },
-      { "nom": "thematique", "label": "Thématique", "type": "checkbox", "requis": true, "autre": true, "aide": "Choisissez un ou plusieurs domaines concernés par votre demande.", "options": ["PLM", "CAO", "Simulation", "IA", "Biomédical", "Historique"] },
-      { "nom": "acces", "label": "J'aimerais accéder à des", "type": "radio", "requis": true, "autre": true, "options": ["Cas concrets", "Webinaires", "Articles scientifiques", "Formations"], "si": { "champ": "recherche", "valeurs": ["De la documentation"] } },
-      { "nom": "rapport", "label": "Votre recherche est en rapport avec", "type": "radio", "autre": true, "aide": "Vos choix vont nous permettre de vous donner la meilleure réponse.", "options": ["Une problématique", "De la méthodologie", "Optimisation du flux de travail", "Veille technologique"], "si": { "champ": "recherche", "valeurs": ["Un expert", "Un cahier des charges"] } },
-      { "nom": "problematique", "label": "Vous avez une problématique qui concerne", "type": "radio", "requis": true, "autre": true, "options": ["Un logiciel", "De la théorie", "De la méthodologie", "La fabrication d'une pièce"], "si": { "champ": "recherche", "valeurs": ["Les deux"] } },
-      { "nom": "logiciel", "label": "Logiciel utilisé", "type": "radio", "autre": true, "options": ["Onshape", "Fusion 360", "HyperMesh", "Simerics MP+", "Rhinoceros 3D", "3DEXPERIENCE", "4D Additive"], "si": { "champ": "problematique", "valeurs": ["Un logiciel"] } },
-      { "nom": "impression", "label": "Quelle technologie d'impression 3D utilisez-vous ?", "type": "radio", "requis": true, "autre": true, "options": ["FDM", "SLS", "SLA"], "si": { "champ": "problematique", "valeurs": ["La fabrication d'une pièce"] } },
-      { "nom": "niveau", "label": "Niveau de détail attendu", "type": "radio", "requis": true, "options": ["Réponse rapide", "Réponse approfondie"] },
-      { "nom": "precision", "label": "Précisez votre demande", "type": "textarea", "requis": true, "aide": "Plus votre demande sera précise, plus il sera facile pour nous de vous renvoyer vers les bons experts." }
+      {
+        "nom": "email",
+        "label": "Afin que nous puissions vous répondre rapidement, veuillez renseigner votre e-mail",
+        "type": "email",
+        "requis": true,
+        "auto": "email"
+      },
+      {
+        "nom": "nda",
+        "label": "Souhaitez-vous signer un NDA ?",
+        "type": "radio",
+        "requis": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "nom": "recherche",
+        "label": "Vous recherchez",
+        "type": "radio",
+        "requis": true,
+        "options": [
+          "De la documentation",
+          "Un expert",
+          "Les deux",
+          "Un cahier des charges"
+        ]
+      },
+      {
+        "nom": "thematique",
+        "label": "Thématique",
+        "type": "checkbox",
+        "requis": true,
+        "autre": true,
+        "aide": "Choisissez un ou plusieurs domaines concernés par votre demande.",
+        "options": [
+          "PLM",
+          "CAO",
+          "Simulation",
+          "IA",
+          "Biomédical",
+          "Historique"
+        ]
+      },
+      {
+        "nom": "acces",
+        "label": "J'aimerais accéder à des",
+        "type": "radio",
+        "requis": true,
+        "autre": true,
+        "options": [
+          "Cas concrets",
+          "Webinaires",
+          "Articles scientifiques",
+          "Formations"
+        ],
+        "si": {
+          "champ": "recherche",
+          "valeurs": [
+            "De la documentation"
+          ]
+        }
+      },
+      {
+        "nom": "rapport",
+        "label": "Votre recherche est en rapport avec",
+        "type": "radio",
+        "autre": true,
+        "aide": "Vos choix vont nous permettre de vous donner la meilleure réponse.",
+        "options": [
+          "Une problématique",
+          "De la méthodologie",
+          "Optimisation du flux de travail",
+          "Veille technologique"
+        ],
+        "si": {
+          "champ": "recherche",
+          "valeurs": [
+            "Un expert",
+            "Un cahier des charges"
+          ]
+        }
+      },
+      {
+        "nom": "problematique",
+        "label": "Vous avez une problématique qui concerne",
+        "type": "radio",
+        "requis": true,
+        "autre": true,
+        "options": [
+          "Un logiciel",
+          "De la théorie",
+          "De la méthodologie",
+          "La fabrication d'une pièce"
+        ],
+        "si": {
+          "champ": "recherche",
+          "valeurs": [
+            "Les deux"
+          ]
+        }
+      },
+      {
+        "nom": "logiciel",
+        "label": "Logiciel utilisé",
+        "type": "radio",
+        "autre": true,
+        "options": [
+          "Onshape",
+          "Fusion 360",
+          "HyperMesh",
+          "Simerics MP+",
+          "Rhinoceros 3D",
+          "3DEXPERIENCE",
+          "4D Additive"
+        ],
+        "si": {
+          "champ": "problematique",
+          "valeurs": [
+            "Un logiciel"
+          ]
+        }
+      },
+      {
+        "nom": "impression",
+        "label": "Quelle technologie d'impression 3D utilisez-vous ?",
+        "type": "radio",
+        "requis": true,
+        "autre": true,
+        "options": [
+          "FDM",
+          "SLS",
+          "SLA"
+        ],
+        "si": {
+          "champ": "problematique",
+          "valeurs": [
+            "La fabrication d'une pièce"
+          ]
+        }
+      },
+      {
+        "nom": "niveau",
+        "label": "Niveau de détail attendu",
+        "type": "radio",
+        "requis": true,
+        "options": [
+          "Réponse rapide",
+          "Réponse approfondie"
+        ]
+      },
+      {
+        "nom": "precision",
+        "label": "Précisez votre demande",
+        "type": "textarea",
+        "requis": true,
+        "aide": "Plus votre demande sera précise, plus il sera facile pour nous de vous renvoyer vers les bons experts."
+      }
     ]
   }
 }
