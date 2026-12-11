@@ -152,4 +152,4 @@
   </div>
   <p class="small">Travail collectif de l'Atelier IA &amp; Simulation numérique de l'Association Française MICADO.</p>
 </div></section>
-<script src="{{ "js/nb-maillage.js" | relURL }}" defer></script>
+<script src="{{ "js/nb-maillage.js" | relURL }}?v={{ substr (readFile "static/js/nb-maillage.js" | md5) 0 8 }}" defer></script>

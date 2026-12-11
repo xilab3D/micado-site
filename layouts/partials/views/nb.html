@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}">
 <script src="{{ "vendor/katex/katex.min.js" | relURL }}" defer></script>
 <script src="{{ "vendor/katex/auto-render.min.js" | relURL }}" defer></script>
-<script src="{{ "js/labs/common.js" | relURL }}" defer></script>
+<script src="{{ "js/labs/common.js" | relURL }}?v={{ substr (readFile "static/js/labs/common.js" | md5) 0 8 }}" defer></script>
 {{- range .Params.labs_js }}
-<script src="{{ printf "js/labs/%s.js" . | relURL }}" defer></script>
+<script src="{{ printf "js/labs/%s.js" . | relURL }}?v={{ substr (readFile (printf "static/js/labs/%s.js" .) | md5) 0 8 }}" defer></script>
 {{- end }}
-<script src="{{ "js/labs/boot.js" | relURL }}" defer></script>
+<script src="{{ "js/labs/boot.js" | relURL }}?v={{ substr (readFile "static/js/labs/boot.js" | md5) 0 8 }}" defer></script>

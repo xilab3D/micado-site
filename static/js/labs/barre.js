@@ -15,8 +15,8 @@
 
   ML.labs['barre-traction'] = el => {
     const { ctrl, view } = ML.panel(el, 'Les cinq étapes, avec vos propres valeurs',
-      'Changez la force, les sections, les longueurs ou le matériau : les matrices, l’assemblage et les déplacements sont recalculés. En mode exercice, la solution se dévoile étape par étape.', 'top');
-    const P = { ...DEF }, sl = {}; let exo = false, etape = 5;
+      'Changez la force, les sections, les longueurs ou le matériau : les matrices, l’assemblage et les déplacements sont recalculés. Le mode exercice est coché : la solution se dévoile étape par étape. Décochez-le pour tout afficher d’un coup.', 'top');
+    const P = { ...DEF }, sl = {}; let exo = true, etape = 0; // le mode exercice est actif à l'ouverture de la page
     const go = ML.scheduler(draw);
     const titre = t => ctrl.append(ML.h('div', { class: 'lab-group' }, t));
     const add = (k, o) => { sl[k] = ML.slider(ctrl, { ...o, value: P[k] }, v => { P[k] = v; go(); }); };
@@ -30,7 +30,7 @@
     add('A2', { label: 'Section A₂', min: 5, max: 200, step: 5, unit: 'mm²' }); add('L2', { label: 'Longueur L₂', min: 10, max: 150, step: 5, unit: 'mm' });
     titre('Affichage');
     add('amp', { label: 'Amplification des déplacements', min: 0, max: 3000, step: 100, fmt: v => '×' + v });
-    const chk = ML.check(ctrl, 'Mode exercice : dévoiler la solution étape par étape', false, v => { exo = v; etape = v ? 0 : 5; draw(); });
+    const chk = ML.check(ctrl, 'Mode exercice : dévoiler la solution étape par étape', true, v => { exo = v; etape = v ? 0 : 5; draw(); });
     ML.button(ctrl, 'Valeurs de l’exercice', () => { Object.assign(P, DEF); Object.keys(sl).forEach(k => sl[k].set(P[k])); mat.value = String(P.E); go(); }, 'btn small ghost');
 
     const cv = ML.canvas(view, 0.5);
