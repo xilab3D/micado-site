@@ -18,8 +18,9 @@
       const { u1, u2, x: xi } = S, N1 = 1 - xi, N2 = xi, u = N1 * u1 + N2 * u2;
       // barre d'origine et barre déformée
       { // la barre occupe le centre du dessin ; un déplacement de 1 est représenté par 22 % de sa longueur
-        const { x, w, h } = c1.prep(), k = 0.22, W = w - 200, sx = v => 100 + (k + v * (1 - 2 * k)) * W, d = v => v * k * W * (1 - 2 * k), y0 = h * 0.32, y1 = h * 0.72;
-        const bar = (y, a, b, col, lab) => { x.strokeStyle = col; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.stroke(); x.fillStyle = col; x.font = '600 12px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText(lab, 8, y + 4); };
+        c1.ratio = c1.clientWidth < 520 ? 0.62 : 0.34;
+        const { x, w, h } = c1.prep(), k = 0.22, mg = Math.min(100, w * 0.1), W = w - 2 * mg, sx = v => mg + (k + v * (1 - 2 * k)) * W, d = v => v * k * W * (1 - 2 * k), y0 = h * 0.36, y1 = h * 0.76;
+        const bar = (y, a, b, col, lab) => { x.strokeStyle = col; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.stroke(); x.fillStyle = col; x.font = '600 12px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText(lab, 6, y - 30); };
         bar(y0, sx(0), sx(1), '#38587b', 'Originale'); bar(y1, sx(0) + d(u1), sx(1) + d(u2), '#f0a03c', 'Déformée');
         x.setLineDash([4, 4]); x.strokeStyle = '#b8c2cc'; x.lineWidth = 1.2;
         [[0, u1], [1, u2], [xi, u]].forEach(([p, uu]) => { x.beginPath(); x.moveTo(sx(p), y0); x.lineTo(sx(p) + d(uu), y1); x.stroke(); });
@@ -131,7 +132,8 @@
       [...chips.children].forEach((b, i) => b.setAttribute('aria-pressed', i === P.sel));
 
       /* --- structure : initiale et déformée --- */
-      { const { x, w, h } = cs.prep(), sc = Math.min((w - 150) / 3.3, (h - 70) / 3.9), ox = Math.max(96, (w - 2.5 * sc) / 2 - 10), oy = h - 44, X = p => [ox + p[0] * sc, oy - p[1] * sc];
+      { const etroit = cs.clientWidth < 520; cs.ratio = etroit ? 1.25 : 0.6;
+        const { x, w, h } = cs.prep(), sc = Math.min((w - (etroit ? 110 : 150)) / 3.3, (h - 70) / 3.9), ox = etroit ? 40 : Math.max(96, (w - 2.5 * sc) / 2 - 10), oy = h - 44, X = p => [ox + p[0] * sc, oy - p[1] * sc];
         G = { X, sc };
         x.lineCap = 'round';
         ELS.forEach((el_, i) => { x.strokeStyle = i === P.sel ? 'rgba(254,191,204,.9)' : '#d8dee5'; x.lineWidth = i === P.sel ? 12 : 6; x.beginPath(); x.moveTo(...X(NODES[el_.a])); x.lineTo(...X(NODES[el_.b])); x.stroke(); });
@@ -168,9 +170,10 @@
         <p class="lab-legend">Matrice de rigidité de l’élément dans le repère global (N/m, N et N·m) : K<sub>e</sub> = Tᵀ · k · T.</p>`;
 
       /* --- matrice globale --- */
-      { const { x, w, h } = ck.prep(), n = 18, m = { l: 34, t: 44 }, cell = Math.min((w - m.l - 150) / n, (h - m.t - 8) / n), f = ML.cmap('viridis');
+      { const etroit = ck.clientWidth < 520; ck.ratio = etroit ? 1.3 : 0.52;
+        const { x, w, h } = ck.prep(), n = 18, m = { l: 30, t: 44 }, cell = etroit ? (w - m.l - 4) / n : Math.min((w - m.l - 150) / n, (h - m.t - 8) / n), f = ML.cmap('viridis');
         let lo = Infinity, hi = -Infinity; M.K.forEach(r => r.forEach(v => { if (Math.abs(v) > 1e-6) { const q = Math.log10(Math.abs(v)); lo = Math.min(lo, q); hi = Math.max(hi, q); } }));
-        x.fillStyle = '#012241'; x.font = '700 13px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText('② Assemblage : matrice de rigidité globale K (18 × 18)', 0, 14);
+        x.fillStyle = '#012241'; x.font = '700 13px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText(etroit ? '② Matrice de rigidité globale K' : '② Assemblage : matrice de rigidité globale K (18 × 18)', 0, 14);
         for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
           const v = M.K[i][j], X0 = m.l + j * cell, Y0 = m.t + i * cell;
           x.fillStyle = Math.abs(v) < 1e-6 ? '#f4f1ea' : ML.css(f((Math.log10(Math.abs(v)) - lo) / (hi - lo || 1))); x.fillRect(X0 + 0.5, Y0 + 0.5, cell - 1, cell - 1);
@@ -181,11 +184,12 @@
         [[e.dofs[0], e.dofs[0]], [e.dofs[0], e.dofs[3]], [e.dofs[3], e.dofs[0]], [e.dofs[3], e.dofs[3]]].forEach(([i, j]) => x.strokeRect(m.l + j * cell, m.t + i * cell, 3 * cell, 3 * cell));
         x.font = `${Math.max(8, Math.min(11, cell * 0.5))}px "Nunito Sans", sans-serif`; x.textAlign = 'center';
         for (let k = 0; k < n; k++) { const t = DOF[k % 3] + (Math.floor(k / 3) + 1); x.fillStyle = M.fixed.includes(k) ? '#b8c2cc' : '#012241'; x.fillText(t, m.l + (k + 0.5) * cell, m.t - 5); x.textAlign = 'right'; x.fillText(t, m.l - 4, m.t + (k + 0.5) * cell + 3); x.textAlign = 'center'; }
-        const lx = m.l + n * cell + 18; x.textAlign = 'left'; x.font = '12px "Nunito Sans", sans-serif';
-        x.strokeStyle = '#e04b5f'; x.strokeRect(lx, m.t + 2, 14, 14); x.fillStyle = '#012241'; x.fillText(`élément ${P.sel + 1}`, lx + 22, m.t + 13);
-        x.fillStyle = '#f4f1ea'; x.fillRect(lx, m.t + 26, 14, 14); x.strokeStyle = '#d8dee5'; x.lineWidth = 1; x.strokeRect(lx, m.t + 26, 14, 14); x.fillStyle = '#012241'; x.fillText('terme nul', lx + 22, m.t + 37);
-        x.fillStyle = ML.css(f(0.5)); x.fillRect(lx, m.t + 50, 14, 14); x.fillStyle = 'rgba(255,255,255,.72)'; x.fillRect(lx, m.t + 50, 14, 14); x.fillStyle = '#012241'; x.fillText('ddl bloqué', lx + 22, m.t + 61);
-        ML.colorbar(x, lx, m.t + 84, 12, Math.max(60, n * cell - 96), 'viridis', lo, hi, '', v => '10' + String(Math.round(v)).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]));
+        const lx = etroit ? m.l : m.l + n * cell + 18, ly = etroit ? n * cell + 10 : 0; x.textAlign = 'left'; x.font = '12px "Nunito Sans", sans-serif';
+        x.strokeStyle = '#e04b5f'; x.strokeRect(lx, ly + m.t + 2, 14, 14); x.fillStyle = '#012241'; x.fillText(`élément ${P.sel + 1}`, lx + 22, ly + m.t + 13);
+        x.fillStyle = '#f4f1ea'; x.fillRect(lx, ly + m.t + 26, 14, 14); x.strokeStyle = '#d8dee5'; x.lineWidth = 1; x.strokeRect(lx, ly + m.t + 26, 14, 14); x.fillStyle = '#012241'; x.fillText('terme nul', lx + 22, ly + m.t + 37);
+        x.fillStyle = ML.css(f(0.5)); x.fillRect(lx, ly + m.t + 50, 14, 14); x.fillStyle = 'rgba(255,255,255,.72)'; x.fillRect(lx, ly + m.t + 50, 14, 14); x.fillStyle = '#012241'; x.fillText('ddl bloqué', lx + 22, ly + m.t + 61);
+        if (etroit) ML.colorbar(x, lx + 150, ly + m.t + 2, 12, 62, 'viridis', lo, hi, '', v => '10' + String(Math.round(v)).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]));
+        else ML.colorbar(x, lx, m.t + 84, 12, Math.max(60, n * cell - 96), 'viridis', lo, hi, '', v => '10' + String(Math.round(v)).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]));
         KG = { m, cell, n };
       }
       kNote(`Chaque élément ajoute sa matrice 6 × 6 aux lignes et colonnes de ses deux nœuds (cadres rouges). Les ${M.fixed.length} degrés de liberté bloqués (estompés) sont supprimés : il reste un système de <b>${M.free.length} équations</b> à ${M.free.length} inconnues. Survolez une case pour lire sa valeur.`);

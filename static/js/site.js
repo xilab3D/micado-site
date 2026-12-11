@@ -6,6 +6,18 @@
   const menuBtn = $('#menu-btn'), nav = $('#nav');
   if (menuBtn && nav) menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
 
+  /* Carrousel des prototypes (accueil) : flèches précédent / suivant */
+  $$('.carousel').forEach(car => {
+    const track = $('.car-track', car), prev = $('.prev', car), next = $('.next', car);
+    const maj = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+    const pas = () => Math.max(296, track.clientWidth - 296);
+    prev.addEventListener('click', () => track.scrollBy({ left: -pas(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: pas(), behavior: 'smooth' }));
+    track.addEventListener('scroll', maj, { passive: true });
+    window.addEventListener('resize', maj);
+    maj();
+  });
+
   /* Formulaire de contact : Web3Forms si une clé est fournie (hugo.toml), sinon messagerie du visiteur */
   $$('form.cform').forEach(form => {
     const err = $('.err', form), ok = $('.ok', form), btn = $('button[type=submit]', form);

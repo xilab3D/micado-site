@@ -11,11 +11,36 @@
   <div class="hero-img"><img src="{{ "img/hero-ingenierie.jpg" | relURL }}" alt="Ingénieurs devant une turbine en réalité augmentée"></div>
 </div></section>
 
-<section class="band-black"><div class="wrap split">
-  <h2>Les Prototypes de MICADO</h2>
-  <div>
-    <p>Les prototypes sont des démonstrateurs de concepts présentés de manière pédagogique et démonstrative. Ils sont développés par les ateliers de MICADO. <a href="https://docs.google.com/document/d/1qaWEo6TAjFYHspg4W_e9mGz0pqYVKeLgMyGz-QOrwrM/edit?tab=t.0" target="_blank" rel="noopener">En savoir plus sur les prototypes</a></p>
-    <a class="arrow-link" href="{{ "prototypes/" | relURL }}">Cliquez ici pour accéder aux prototypes →</a>
+<section class="band-black protos-home"><div class="wrap">
+  <div class="protos-head">
+    <div>
+      <h2>Les Prototypes de MICADO</h2>
+      <p>Les prototypes sont des démonstrateurs de concepts présentés de manière pédagogique et démonstrative. Ils sont développés par les ateliers de MICADO.</p>
+    </div>
+    <div class="row">
+      <a class="btn pink" href="{{ "prototypes/" | relURL }}">Tous les prototypes ({{ len site.Data.prototypes }})</a>
+      <a class="btn outline-light" href="{{ "docs/les-protos-de-micado.pdf" | relURL }}" target="_blank" rel="noopener">En savoir plus</a>
+    </div>
+  </div>
+  <div class="carousel" id="protos-carousel">
+    <button type="button" class="car-btn prev" aria-label="Prototypes précédents">‹</button>
+    <div class="car-track" tabindex="0" aria-label="Prototypes MICADO">
+      {{- range sort site.Data.prototypes "accueil" }}
+      {{- $href := .lien }}{{ $ext := true }}
+      {{- with .pdf }}{{ $href = . | relURL }}{{ end }}
+      {{- with .page }}{{ $href = . | relURL }}{{ $ext = false }}{{ end }}
+      {{- $interactif := and .page (not .statique) }}
+      <a class="pcard" href="{{ $href }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>
+        <span class="pcard-img"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy">{{ if $interactif }}<span class="lab-pill">Interactif</span>{{ end }}</span>
+        <span class="pcard-body">
+          <span class="tag">{{ .type }}</span>
+          <strong>{{ .titre }}</strong>
+          <span class="btn small">{{ if $interactif }}Explorer le prototype{{ else }}Lire le document{{ end }} →</span>
+        </span>
+      </a>
+      {{- end }}
+    </div>
+    <button type="button" class="car-btn next" aria-label="Prototypes suivants">›</button>
   </div>
 </div></section>
 

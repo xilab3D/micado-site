@@ -5,7 +5,8 @@
     "image": "at-simulation.png",
     "texte": "Les bases à connaître avant de réaliser un maillage : aspect ratio, angle minimum, skewness. Un triangle à déformer et trois maillages à comparer en direct.",
     "page": "prototypes/qualite-maillage/",
-    "ipynb": "notebooks/qualite-maillage.ipynb"
+    "ipynb": "notebooks/qualite-maillage.ipynb",
+    "accueil": 5
   },
   {
     "type": "Notebook",
@@ -13,7 +14,8 @@
     "image": "pr-maillage-richardson.png",
     "texte": "Un bon maillage n'est pas un maillage extrêmement fin mais un maillage optimisé. Convergence de maillage, ordre apparent, extrapolation de Richardson et indice de convergence (GCI), avec un calculateur en ligne.",
     "page": "prototypes/convergence-richardson/",
-    "ipynb": "notebooks/convergence-richardson.ipynb"
+    "ipynb": "notebooks/convergence-richardson.ipynb",
+    "accueil": 8
   },
   {
     "type": "Étude",
@@ -21,7 +23,8 @@
     "image": "pr-lbracket.png",
     "texte": "Étude éléments finis paramétrique sous CalculiX : hypercube latin, balayage de 50 designs et front de Pareto masse / contrainte. Avec un comparateur interactif Monte-Carlo / hypercube latin.",
     "page": "prototypes/lbracket-pareto/",
-    "bouton": "Lire l'étude"
+    "bouton": "Lire l'étude",
+    "accueil": 6
   },
   {
     "type": "Notebook",
@@ -29,7 +32,8 @@
     "image": "pr-posttraitement.png",
     "texte": "Comment un visualisateur de post-calcul (comme ParaView) transforme-t-il des données brutes de simulation en un rendu compréhensible ? Déformée, magnitude, Von Mises et fonctions de forme sur un triangle.",
     "page": "prototypes/post-traitement-ef/",
-    "ipynb": "notebooks/post-traitement-ef.ipynb"
+    "ipynb": "notebooks/post-traitement-ef.ipynb",
+    "accueil": 11
   },
   {
     "type": "Note de veille",
@@ -39,7 +43,8 @@
     "pdf": "docs/note-technique-pinns.pdf",
     "page": "prototypes/veille-pinns/",
     "statique": true,
-    "bouton": "Lire la note"
+    "bouton": "Lire la note",
+    "accueil": 15
   },
   {
     "type": "Article scientifique",
@@ -48,28 +53,32 @@
     "texte": "Ning Li, Jean-Michel Hugo, Damien Serret, Yicha Zhang, Samuel Gomes. Yicha Zhang nous partage cet article qu'il a co-écrit.",
     "pdf": "docs/li-zhang-2022-echangeurs-generatif-fa.pdf",
     "doi": "https://doi.org/10.1016/j.procir.2022.05.286",
-    "credit": "Procedia CIRP 109 (2022) 508–512 · Open access, licence CC BY-NC-ND 4.0"
+    "credit": "Procedia CIRP 109 (2022) 508–512 · Open access, licence CC BY-NC-ND 4.0",
+    "accueil": 16
   },
   {
     "type": "Cas d'usage",
     "titre": "Le défi Thales Alenia Space",
     "image": "pr-thales.png",
     "texte": "Optimiser une famille de ferrures d'antennes satellite en s'appuyant sur Cognitive Design System.",
-    "pdf": "docs/cognitive-design-systems-thales.pdf"
+    "pdf": "docs/cognitive-design-systems-thales.pdf",
+    "accueil": 13
   },
   {
     "type": "Veille scientifique",
     "titre": "Scan 3D vers CAO : les enjeux de l'hybridation pour la simulation",
     "image": "pr-scan3d.png",
     "texte": "État de l'art scientifique et technique de la reconstruction CAO à partir de nuages de points, par Thomas Paviot pour l'atelier (juin 2026).",
-    "pdf": "docs/etat-de-l-art-scan3d-cao-2026.pdf"
+    "pdf": "docs/etat-de-l-art-scan3d-cao-2026.pdf",
+    "accueil": 14
   },
   {
     "type": "Expérimentation",
     "titre": "Piloter la CAO avec l'IA : exemple avec Claude et Rhino 3D",
     "image": "pr-rhino.png",
     "texte": "Expérimentations de modélisation paramétrique pilotée par Claude, via le serveur MCP RhinoMCP.",
-    "pdf": "docs/rhinomcp-guide-micado.pdf"
+    "pdf": "docs/rhinomcp-guide-micado.pdf",
+    "accueil": 12
   },
   {
     "type": "Notebook",
@@ -77,7 +86,8 @@
     "image": "pr-ef1d.png",
     "page": "prototypes/elements-finis-1d/",
     "ipynb": "notebooks/elements-finis-1d.ipynb",
-    "texte": "De l'équation différentielle au solveur : forme faible, fonctions chapeaux, assemblage, conditions aux limites. Le solveur de barre tourne dans la page, avec l'étude de convergence en h²."
+    "texte": "De l'équation différentielle au solveur : forme faible, fonctions chapeaux, assemblage, conditions aux limites. Le solveur de barre tourne dans la page, avec l'étude de convergence en h².",
+    "accueil": 7
   },
   {
     "type": "Notebook",
@@ -85,7 +95,8 @@
     "image": "pr-contraintes.png",
     "page": "prototypes/analyse-contraintes/",
     "ipynb": "notebooks/analyse-contraintes.ipynb",
-    "texte": "Tenseur des contraintes, cercle de Mohr, critères de Von Mises, Tresca et Rankine, plaque trouée de Kirsch, sauts aux nœuds et singularités. Avec un cercle de Mohr et une plaque trouée interactifs."
+    "texte": "Tenseur des contraintes, cercle de Mohr, critères de Von Mises, Tresca et Rankine, plaque trouée de Kirsch, sauts aux nœuds et singularités. Avec un cercle de Mohr et une plaque trouée interactifs.",
+    "accueil": 4
   },
   {
     "type": "Notebook",
@@ -93,7 +104,8 @@
     "image": "pr-simp.png",
     "page": "prototypes/optimisation-topologique-simp/",
     "ipynb": "notebooks/optimisation-topologique-simp.ipynb",
-    "texte": "Loi SIMP, compliance, critères d'optimalité et filtre anti-damier. La poutre MBB s'optimise en direct dans votre navigateur : changez le volume, la pénalisation et le rayon de filtre."
+    "texte": "Loi SIMP, compliance, critères d'optimalité et filtre anti-damier. La poutre MBB s'optimise en direct dans votre navigateur : changez le volume, la pénalisation et le rayon de filtre.",
+    "accueil": 1
   },
   {
     "type": "Notebook",
@@ -101,7 +113,8 @@
     "image": "pr-c3d8.png",
     "page": "prototypes/visualisation-c3d8/",
     "ipynb": "notebooks/visualisation-c3d8.ipynb",
-    "texte": "Poutre cantilever en hexaèdres C3D8 : valeurs aux nœuds, fonctions de forme, moyennation nodale des contraintes, export VTU et CalculiX. Avec une coupe interactive de la poutre déformée."
+    "texte": "Poutre cantilever en hexaèdres C3D8 : valeurs aux nœuds, fonctions de forme, moyennation nodale des contraintes, export VTU et CalculiX. Avec une coupe interactive de la poutre déformée.",
+    "accueil": 9
   },
   {
     "type": "Notebook",
@@ -109,7 +122,8 @@
     "image": "pr-pinn.png",
     "page": "prototypes/pinn-chaleur-1d/",
     "ipynb": "notebooks/pinn-chaleur-1d.ipynb",
-    "texte": "Un réseau de neurones informé par la physique résout l'équation de la chaleur sans maillage ni données. Entraînez un mini-PINN dans votre navigateur et comparez-le à la solution analytique."
+    "texte": "Un réseau de neurones informé par la physique résout l'équation de la chaleur sans maillage ni données. Entraînez un mini-PINN dans votre navigateur et comparez-le à la solution analytique.",
+    "accueil": 2
   },
   {
     "type": "Notebook",
@@ -117,13 +131,15 @@
     "image": "pr-deepxde.png",
     "page": "prototypes/deepxde-dataset/",
     "ipynb": "notebooks/deepxde-dataset.ipynb",
-    "texte": "Apprendre une fonction depuis un jeu de données, puis passer à un vrai PINN (équation de Poisson). Les deux réseaux s'entraînent en direct dans la page."
+    "texte": "Apprendre une fonction depuis un jeu de données, puis passer à un vrai PINN (équation de Poisson). Les deux réseaux s'entraînent en direct dans la page.",
+    "accueil": 10
   },
   {
     "type": "Support de formation",
     "titre": "Poutres : fonctions de forme et assemblage d'un portique",
     "image": "pr-portique.png",
     "page": "prototypes/portique-poutres/",
-    "texte": "Interpoler un déplacement avec les fonctions de forme d'une barre, puis dérouler tout le calcul d'un portique en poutres : matrices élémentaires, assemblage, conditions aux limites, déplacements, efforts et déformée, recalculés en direct."
+    "texte": "Interpoler un déplacement avec les fonctions de forme d'une barre, puis dérouler tout le calcul d'un portique en poutres : matrices élémentaires, assemblage, conditions aux limites, déplacements, efforts et déformée, recalculés en direct.",
+    "accueil": 3
   }
 ]
