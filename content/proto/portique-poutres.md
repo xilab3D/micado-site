@@ -109,7 +109,7 @@ La matrice globale $[K]$, de taille 18 × 18, s'obtient en additionnant chaque m
 
 Les nœuds 1 et 3 étant encastrés, on supprime leurs lignes et leurs colonnes. Il reste un système de 12 équations, dont les inconnues sont les déplacements des nœuds 2, 4, 5 et 6. Le vecteur chargement ne contient que deux termes non nuls : $-6\,867$ N sur $v_5$ et sur $v_6$.
 
-Le laboratoire ci-dessous refait tout le calcul à chaque modification.
+Le laboratoire ci-dessous refait tout le calcul à chaque modification. Il s'ouvre en **mode exercice** : la solution est masquée et se dévoile étape par étape, pour chercher d'abord par soi-même. Décochez la case pour tout afficher.
 
 {{< lab "portique" >}}
 

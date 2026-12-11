@@ -96,8 +96,8 @@
   const DEF = { masse: 700, E: 210, C: 150, t: 10, Lh: 150, H: 150, tw: 8, tf: 10, support: false, liaison: 'encastre', amp: 150, sel: 2 };
   ML.labs.portique = el => {
     const { ctrl, view } = ML.panel(el, 'Le portique, de la matrice élémentaire à la déformée',
-      'Modifiez les charges, le matériau et les sections : les six matrices élémentaires, la matrice globale 18 × 18, les déplacements, les réactions et la déformée sont recalculés à chaque changement. Cliquez sur un élément (ou sur son numéro) pour voir sa matrice et sa place dans l’assemblage.', 'top');
-    const P = { ...DEF }, sl = {};
+      'Modifiez les charges, le matériau et les sections : les six matrices élémentaires, la matrice globale 18 × 18, les déplacements, les réactions et la déformée sont recalculés à chaque changement. Cliquez sur un élément (ou sur son numéro) pour voir sa matrice et sa place dans l’assemblage. Le mode exercice est coché : la solution se dévoile étape par étape. Décochez-le pour tout afficher d’un coup.', 'top');
+    const P = { ...DEF }, sl = {}, NE = 4; let exo = true, etape = 0; // le mode exercice est actif à l'ouverture de la page
     const go = ML.scheduler(draw);
     const titre = t => ctrl.append(ML.h('div', { class: 'lab-group' }, t));
     const add = (k, o) => { sl[k] = ML.slider(ctrl, { ...o, value: P[k] }, v => { P[k] = v; go(); }); };
@@ -113,13 +113,22 @@
     add('tw', { label: 'Âme t_w', min: 4, max: 20, step: 1, unit: 'mm' }); add('tf', { label: 'Semelles t_f', min: 5, max: 30, step: 1, unit: 'mm' });
     titre('Affichage');
     add('amp', { label: 'Amplification de la déformée', min: 0, max: 500, step: 10, fmt: v => '×' + v });
+    ML.check(ctrl, 'Mode exercice : dévoiler la solution étape par étape', true, v => { exo = v; etape = v ? 0 : NE; draw(); });
     ML.button(ctrl, 'Valeurs de l’exercice', () => { Object.assign(P, DEF, { sel: P.sel }); Object.keys(sl).forEach(k => sl[k].set(P[k])); liaison.value = 'encastre'; support.value = 'exact'; go(); }, 'btn small ghost');
 
     const cs = ML.canvas(view, 0.6), chips = ML.h('div', { class: 'presets' }); view.append(chips);
     ELS.forEach((e, i) => ML.button(chips, `Élément ${i + 1}`, () => { P.sel = i; draw(); }, 'chip'));
-    const elBox = ML.h('div', { class: 'lab-block' }), kBox = ML.h('div', { class: 'lab-block' }), resBox = ML.h('div', { class: 'lab-block' });
-    view.append(elBox, kBox);
-    const ck = ML.canvas(kBox, 0.52), kNote = ML.note(kBox); view.append(resBox);
+    const nav = ML.h('div', { class: 'presets etapes' }); view.append(nav);
+    const NUM = '①②③④', suivante = () => { etape = Math.min(NE, etape + 1); draw(); };
+    const btnSuiv = ML.button(nav, '', suivante, 'btn small');
+    ML.button(nav, 'Tout afficher', () => { etape = NE; draw(); }, 'btn small ghost');
+    ML.button(nav, 'Tout masquer', () => { etape = 0; draw(); }, 'btn small ghost');
+    // une étape masquée affiche un rappel ; la prochaine à dévoiler porte aussi son bouton
+    const masque = (i, html) => etape >= i ? html : `<p class="lab-legend cache">Étape ${NUM[i - 1]} masquée : cherchez d’abord par vous-même, puis dévoilez-la.${i === etape + 1 ? ` <button type="button" class="btn small" data-devoiler>Dévoiler l’étape ${NUM[i - 1]} →</button>` : ''}</p>`;
+    view.addEventListener('click', ev => { if (ev.target.closest('[data-devoiler]')) suivante(); });
+    const elBox = ML.h('div', { class: 'lab-block' }), kBox = ML.h('div', { class: 'lab-block' }), kMasque = ML.h('div'), kIn = ML.h('div'), resBox = ML.h('div', { class: 'lab-block' });
+    kBox.append(kMasque, kIn); view.append(elBox, kBox);
+    const ck = ML.canvas(kIn, 0.52), kNote = ML.note(kIn); view.append(resBox);
     const stats = ML.stats(view), note = ML.note(view);
     cs.style.touchAction = 'none'; cs.style.cursor = 'pointer';
     let M = null, G = null, KG = null;
@@ -130,6 +139,8 @@
       P.t = Math.min(P.t, Math.floor(P.C / 2) - 1); P.tf = Math.min(P.tf, Math.floor(P.H / 2) - 1); P.tw = Math.min(P.tw, P.Lh - 1);
       M = solve(P); const { els, U, R, sec } = M, e = els[P.sel];
       [...chips.children].forEach((b, i) => b.setAttribute('aria-pressed', i === P.sel));
+      nav.style.display = exo ? '' : 'none'; btnSuiv.disabled = etape >= NE; btnSuiv.textContent = etape >= NE ? 'Toutes les étapes sont affichées' : `Dévoiler l’étape ${NUM[etape]} →`;
+      const amp = etape >= 3 ? P.amp : 0; // la déformée n'est dessinée qu'une fois les déplacements dévoilés
 
       /* --- structure : initiale et déformée --- */
       { const etroit = cs.clientWidth < 520; cs.ratio = etroit ? 1.25 : 0.6;
@@ -141,36 +152,37 @@
         els.forEach((q, i) => {
           const a = NODES[ELS[i].a], d = q.dl, L = q.L; x.strokeStyle = ELS[i].s === 'carre' ? '#007050' : '#012241'; x.lineWidth = 3; x.beginPath();
           for (let s = 0; s <= 24; s++) { const xi = s / 24, ul = (1 - xi) * d[0] + xi * d[3], vl = (1 - 3 * xi * xi + 2 * xi ** 3) * d[1] + L * (xi - 2 * xi * xi + xi ** 3) * d[2] + (3 * xi * xi - 2 * xi ** 3) * d[4] + L * (-xi * xi + xi ** 3) * d[5];
-            const p = X([a[0] + xi * L * q.c + (ul * q.c - vl * q.s) * P.amp, a[1] + xi * L * q.s + (ul * q.s + vl * q.c) * P.amp]); s ? x.lineTo(...p) : x.moveTo(...p); }
+            const p = X([a[0] + xi * L * q.c + (ul * q.c - vl * q.s) * amp, a[1] + xi * L * q.s + (ul * q.s + vl * q.c) * amp]); s ? x.lineTo(...p) : x.moveTo(...p); }
           x.stroke();
         });
         // appuis
         [0, 2].forEach(n => { const p = X(NODES[n]); x.fillStyle = '#38587b'; if (P.liaison === 'rotule') { x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(p[0] - 13, p[1] + (n ? -20 : 20)); x.lineTo(p[0] + 13, p[1] + (n ? -20 : 20)); x.fill(); } else x.fillRect(p[0] - 22, p[1] + (n ? -12 : 4), 44, 8); });
         // charges
-        [4, 5].forEach(n => { const p = X([NODES[n][0] + U[3 * n] * P.amp, NODES[n][1] + U[3 * n + 1] * P.amp]); if (!P.masse) return; x.strokeStyle = x.fillStyle = '#e04b5f'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(p[0], p[1] - 46); x.lineTo(p[0], p[1] - 12); x.stroke(); x.beginPath(); x.moveTo(p[0], p[1] - 8); x.lineTo(p[0] - 6, p[1] - 19); x.lineTo(p[0] + 6, p[1] - 19); x.fill(); });
+        [4, 5].forEach(n => { const p = X([NODES[n][0] + U[3 * n] * amp, NODES[n][1] + U[3 * n + 1] * amp]); if (!P.masse) return; x.strokeStyle = x.fillStyle = '#e04b5f'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(p[0], p[1] - 46); x.lineTo(p[0], p[1] - 12); x.stroke(); x.beginPath(); x.moveTo(p[0], p[1] - 8); x.lineTo(p[0] - 6, p[1] - 19); x.lineTo(p[0] + 6, p[1] - 19); x.fill(); });
         if (P.masse) { const p = X(NODES[5]); x.fillStyle = '#e04b5f'; x.font = '700 12px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText(`2 × ${ML.fr(M.Fm, 0)} N`, p[0] + 10, p[1] - 44); }
         // nœuds et numéros
-        NODES.forEach((nd, n) => { const p0 = X(nd), p = X([nd[0] + U[3 * n] * P.amp, nd[1] + U[3 * n + 1] * P.amp]);
+        NODES.forEach((nd, n) => { const p0 = X(nd), p = X([nd[0] + U[3 * n] * amp, nd[1] + U[3 * n + 1] * amp]);
           x.fillStyle = '#fff'; x.strokeStyle = '#b8c2cc'; x.lineWidth = 2; x.beginPath(); x.arc(...p0, 4, 0, 7); x.fill(); x.stroke();
           x.strokeStyle = '#e04b5f'; x.lineWidth = 2.5; x.beginPath(); x.arc(...p, 6, 0, 7); x.fill(); x.stroke();
           x.fillStyle = '#012241'; x.font = '700 13px "Nunito Sans", sans-serif'; x.textAlign = 'center'; x.fillText(String(n + 1), p0[0] + (nd[0] === 0 ? -16 : 0), p0[1] + (nd[0] === 0 ? 5 : 24)); });
         ELS.forEach((el_, i) => { const a = X(NODES[el_.a]), b = X(NODES[el_.b]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, off = el_.s === 'carre' ? [14, -10] : NODES[el_.a][0] === NODES[el_.b][0] ? [16, 0] : [0, -13];
           x.fillStyle = i === P.sel ? '#e04b5f' : '#4b5d72'; x.font = '700 12px "Nunito Sans", sans-serif'; x.textAlign = 'center'; x.fillText(`(${i + 1})`, mx + off[0], my + off[1] + 4); });
         x.textAlign = 'left'; x.font = '12px "Nunito Sans", sans-serif'; x.fillStyle = '#4b5d72';
-        x.fillText('gris : structure initiale', 10, 16); x.fillStyle = '#012241'; x.fillText(`trait plein : déformée ×${P.amp}`, 10, 32); x.fillStyle = '#007050'; x.fillText('vert : tube carré', 10, 48);
+        x.fillText('gris : structure initiale', 10, 16); x.fillStyle = '#012241'; x.fillText(etape >= 3 ? `trait plein : déformée ×${P.amp}` : 'déformée masquée jusqu’à l’étape ③', 10, 32); x.fillStyle = '#007050'; x.fillText('vert : tube carré', 10, 48);
       }
 
       /* --- matrice de l'élément sélectionné --- */
       const lab = e.dofs.map(g => `${DOF[g % 3]}<sub>${Math.floor(g / 3) + 1}</sub>`);
       elBox.innerHTML = `<h4>① Élément ${P.sel + 1} (${ELS[P.sel].nom}) : nœuds ${ELS[P.sel].a + 1} → ${ELS[P.sel].b + 1}, ${ELS[P.sel].s === 'carre' ? 'tube carré' : 'HEA'}</h4>
-        <p class="lab-legend">L = ${ML.fr(e.L, 3)} m · φ = ${ML.fr(e.phi, 0)}° · S = ${ML.sci(e.S)} m² · I = ${ML.sci(e.I)} m⁴<br>
-        k₁ = ES/L = ${ML.sci(e.k1)} · k₂ = 12EI/L³ = ${ML.sci(e.k2)} · k₃ = 6EI/L² = ${ML.sci(e.k3)} · k₄ = 4EI/L = ${ML.sci(e.k4)} · k₅ = 2EI/L = ${ML.sci(e.k5)}</p>
+        <p class="lab-legend">L = ${ML.fr(e.L, 3)} m · φ = ${ML.fr(e.phi, 0)}° · S = ${ML.sci(e.S)} m² · I = ${ML.sci(e.I)} m⁴</p>` + masque(1, `<p class="lab-legend">k₁ = ES/L = ${ML.sci(e.k1)} · k₂ = 12EI/L³ = ${ML.sci(e.k2)} · k₃ = 6EI/L² = ${ML.sci(e.k3)} · k₄ = 4EI/L = ${ML.sci(e.k4)} · k₅ = 2EI/L = ${ML.sci(e.k5)}</p>
         <div class="tbl-wrap"><table class="k-table"><thead><tr><th></th>${lab.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>
         ${e.K.map((r, i) => `<tr><th>${lab[i]}</th>${r.map(v => `<td${Math.abs(v) < 1e-6 ? ' class="z"' : ''}>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-        <p class="lab-legend">Matrice de rigidité de l’élément dans le repère global (N/m, N et N·m) : K<sub>e</sub> = Tᵀ · k · T.</p>`;
+        <p class="lab-legend">Matrice de rigidité de l’élément dans le repère global (N/m, N et N·m) : K<sub>e</sub> = Tᵀ · k · T.</p>`);
 
       /* --- matrice globale --- */
-      { const etroit = ck.clientWidth < 520; ck.ratio = etroit ? 1.3 : 0.52;
+      const k2 = etape >= 2; kIn.style.display = k2 ? '' : 'none';
+      kMasque.innerHTML = k2 ? '' : '<h4>② Assemblage : matrice de rigidité globale K (18 × 18)</h4>' + masque(2, '');
+      if (k2) { const etroit = ck.clientWidth < 520; ck.ratio = etroit ? 1.3 : 0.52;
         const { x, w, h } = ck.prep(), n = 18, m = { l: 30, t: 44 }, cell = etroit ? (w - m.l - 4) / n : Math.min((w - m.l - 150) / n, (h - m.t - 8) / n), f = ML.cmap('viridis');
         let lo = Infinity, hi = -Infinity; M.K.forEach(r => r.forEach(v => { if (Math.abs(v) > 1e-6) { const q = Math.log10(Math.abs(v)); lo = Math.min(lo, q); hi = Math.max(hi, q); } }));
         x.fillStyle = '#012241'; x.font = '700 13px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText(etroit ? '② Matrice de rigidité globale K' : '② Assemblage : matrice de rigidité globale K (18 × 18)', 0, 14);
@@ -196,19 +208,21 @@
 
       /* --- résultats --- */
       const mm = v => ML.fr(Math.abs(v) < 5e-7 ? 0 : v * 1000, 3), kN = v => ML.fr(Math.abs(v) < 5 ? 0 : v / 1000, 2);
-      resBox.innerHTML = `<h4>③ Résolution : déplacements, réactions et efforts</h4><div class="lab-two">
-        <div class="tbl-wrap"><table class="k-table res"><thead><tr><th>Nœud</th><th>u (mm)</th><th>v (mm)</th><th>θ (mrad)</th></tr></thead><tbody>
-        ${NODES.map((_, n) => `<tr><th>${n + 1}</th><td>${mm(U[3 * n])}</td><td>${mm(U[3 * n + 1])}</td><td>${mm(U[3 * n + 2])}</td></tr>`).join('')}</tbody></table></div>
-        <div class="tbl-wrap"><table class="k-table res"><thead><tr><th>Élément</th><th>N (kN)</th><th>M début (kN·m)</th><th>M fin (kN·m)</th><th>σ max (MPa)</th></tr></thead><tbody>
-        ${els.map((q, i) => `<tr${i === P.sel ? ' class="on"' : ''}><th>${i + 1}</th><td>${kN(q.N)}</td><td>${kN(q.M1)}</td><td>${kN(q.M2)}</td><td>${ML.fr(q.sig / 1e6, 1)}</td></tr>`).join('')}</tbody></table></div></div>
-        <p class="lab-legend">Réactions : nœud 1, R<sub>x</sub> = ${kN(R[0])} kN, R<sub>y</sub> = ${kN(R[1])} kN${P.liaison === 'rotule' ? '' : `, M = ${kN(R[2])} kN·m`} · nœud 3, R<sub>x</sub> = ${kN(R[6])} kN, R<sub>y</sub> = ${kN(R[7])} kN${P.liaison === 'rotule' ? '' : `, M = ${kN(R[8])} kN·m`}. N > 0 : traction. σ max = |N|/S + |M|·(h/2)/I.</p>`;
+      resBox.innerHTML = `<div class="lab-two">
+        <div><h4>③ Résolution : déplacements des nœuds</h4>` + masque(3, `<div class="tbl-wrap"><table class="k-table res"><thead><tr><th>Nœud</th><th>u (mm)</th><th>v (mm)</th><th>θ (mrad)</th></tr></thead><tbody>
+        ${NODES.map((_, n) => `<tr><th>${n + 1}</th><td>${mm(U[3 * n])}</td><td>${mm(U[3 * n + 1])}</td><td>${mm(U[3 * n + 2])}</td></tr>`).join('')}</tbody></table></div>`) + `</div>
+        <div><h4>④ Réactions, efforts et contraintes</h4>` + masque(4, `<div class="tbl-wrap"><table class="k-table res"><thead><tr><th>Élément</th><th>N (kN)</th><th>M début (kN·m)</th><th>M fin (kN·m)</th><th>σ max (MPa)</th></tr></thead><tbody>
+        ${els.map((q, i) => `<tr${i === P.sel ? ' class="on"' : ''}><th>${i + 1}</th><td>${kN(q.N)}</td><td>${kN(q.M1)}</td><td>${kN(q.M2)}</td><td>${ML.fr(q.sig / 1e6, 1)}</td></tr>`).join('')}</tbody></table></div>`) + `</div></div>` + (etape < 4 ? '' : `
+        <p class="lab-legend">Réactions : nœud 1, R<sub>x</sub> = ${kN(R[0])} kN, R<sub>y</sub> = ${kN(R[1])} kN${P.liaison === 'rotule' ? '' : `, M = ${kN(R[2])} kN·m`} · nœud 3, R<sub>x</sub> = ${kN(R[6])} kN, R<sub>y</sub> = ${kN(R[7])} kN${P.liaison === 'rotule' ? '' : `, M = ${kN(R[8])} kN·m`}. N > 0 : traction. σ max = |N|/S + |M|·(h/2)/I.</p>`);
       const smax = Math.max(...els.map(q => q.sig)) / 1e6, imax = els.findIndex(q => q.sig / 1e6 === smax), ref = !P.support ? null : true;
       const defaut = ['masse', 'E', 'C', 't', 'Lh', 'H', 'tw', 'tf'].every(k => P[k] === DEF[k]) && P.liaison === 'encastre';
-      stats([['Flèche au nœud 6', ML.fr(U[16] * 1000, 2) + ' mm', Math.abs(U[16]) < 2.5 / 250 ? 'g' : 'o', `portée / ${ML.fr(2.5 / Math.abs(U[16] || 1e-12), 0)}`], ['Rotation au nœud 6', ML.fr(U[17] * 1000, 2) + ' mrad'],
-        ['Effort dans la jambe de force', kN(els[2].N) + ' kN', '', els[2].N > 0 ? 'traction' : 'compression'], ['Contrainte max', ML.fr(smax, 1) + ' MPa', smax < 235 ? 'g' : 'r', `élément ${imax + 1} · S235 : 235 MPa`],
-        ['Équilibre vertical', `${kN(R[1] + R[7])} kN`, 'g', `= 2 × ${kN(M.Fm)} kN appliqués`]]);
+      const q3 = etape >= 3, q4 = etape >= 4, cache = l => [l, '?'];
+      stats([q3 ? ['Flèche au nœud 6', ML.fr(U[16] * 1000, 2) + ' mm', Math.abs(U[16]) < 2.5 / 250 ? 'g' : 'o', `portée / ${ML.fr(2.5 / Math.abs(U[16] || 1e-12), 0)}`] : cache('Flèche au nœud 6'), q3 ? ['Rotation au nœud 6', ML.fr(U[17] * 1000, 2) + ' mrad'] : cache('Rotation au nœud 6'),
+        q4 ? ['Effort dans la jambe de force', kN(els[2].N) + ' kN', '', els[2].N > 0 ? 'traction' : 'compression'] : cache('Effort dans la jambe de force'), q4 ? ['Contrainte max', ML.fr(smax, 1) + ' MPa', smax < 235 ? 'g' : 'r', `élément ${imax + 1} · S235 : 235 MPa`] : cache('Contrainte max'),
+        q4 ? ['Équilibre vertical', `${kN(R[1] + R[7])} kN`, 'g', `= 2 × ${kN(M.Fm)} kN appliqués`] : cache('Équilibre vertical')]);
       void ref; void sec;
-      note(defaut ? (P.support ? '<b>Valeurs du fichier Excel de la formation retrouvées</b> : v₆ = −2,72 mm et θ₆ = −2,23 mrad, avec l’inertie du tube carré calculée en (C − t)⁴.' : 'Données de l’exercice, avec l’inertie exacte du tube carré, I = [C⁴ − (C − 2t)⁴]/12 : v₆ = −2,56 mm. Le fichier Excel de la formation utilise (C − t)⁴ et obtient −2,72 mm : choisissez « Formule du fichier Excel » pour retrouver ses valeurs.')
+      note(etape < NE ? 'Mode exercice : écrivez les matrices des six éléments, assemblez la matrice 18 × 18, supprimez les degrés de liberté bloqués, puis résolvez. Dévoilez chaque étape pour vérifier.'
+        : defaut ? (P.support ? '<b>Valeurs du fichier Excel de la formation retrouvées</b> : v₆ = −2,72 mm et θ₆ = −2,23 mrad, avec l’inertie du tube carré calculée en (C − t)⁴.' : 'Données de l’exercice, avec l’inertie exacte du tube carré, I = [C⁴ − (C − 2t)⁴]/12 : v₆ = −2,56 mm. Le fichier Excel de la formation utilise (C − t)⁴ et obtient −2,72 mm : choisissez « Formule du fichier Excel » pour retrouver ses valeurs.')
         : P.liaison === 'rotule' ? 'Avec des articulations, les rotations θ₁ et θ₃ deviennent des inconnues (14 équations) : le poteau n’est plus tenu en rotation à ses extrémités et la flèche augmente nettement.'
           : 'La jambe de force travaille surtout en traction et soulage la traverse : essayez de réduire sa section pour voir la flèche et le moment dans la traverse augmenter.');
     }

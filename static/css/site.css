@@ -449,6 +449,7 @@ math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",serif}
 .lab-legend.cache{background:var(--cream);border:1px dashed #cfc5b4;border-radius:10px;padding:10px 14px;margin:0}
 .lab-legend.sol{font-size:.95rem;color:var(--ink);line-height:1.9}
 .presets.etapes{margin:16px 0 0}
+.lab-legend.cache .btn{margin:6px 0 2px 10px;vertical-align:middle}
 .lab-block .lab-legend{margin:.5em 0}
 .dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:1.2em 0}
 
