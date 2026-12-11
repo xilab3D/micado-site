@@ -1,1 +1,1 @@
-<p class="dl-row"><a class="btn" href="{{ .Get 0 | relURL }}" download>{{ .Get 1 }}</a>{{ with .Get 2 }} <span class="small">{{ . }}</span>{{ end }}</p>
+<p class="dl-row"><a class="btn" href="{{ .Get 0 | relURL }}?v={{ substr (readFile (printf "static/%s" (.Get 0)) | md5) 0 8 }}" download>{{ .Get 1 }}</a>{{ with .Get 2 }} <span class="small">{{ . }}</span>{{ end }}</p>

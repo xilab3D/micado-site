@@ -7,7 +7,7 @@
   <div class="row">
     {{ with .Params.notebook }}<a class="btn" href="{{ . | relURL }}" download>Télécharger le .ipynb</a>{{ end }}
     {{ with .Params.pdf }}<a class="btn" href="{{ . | relURL }}" target="_blank" rel="noopener">Lire le PDF</a>{{ end }}
-    {{ with .Params.classeur }}<a class="btn" href="{{ . | relURL }}" download>Télécharger le classeur Excel</a>{{ end }}
+    {{ with .Params.classeur }}<a class="btn" href="{{ . | relURL }}?v={{ substr (readFile (printf "static/%s" .) | md5) 0 8 }}" download>Télécharger le classeur Excel</a>{{ end }}
     {{ if .Params.labs_js }}<span class="small">Les encadrés <b class="lab-pill">Interactif</b> tournent directement dans votre navigateur.{{ with .Params.dependances }} Le notebook complet nécessite {{ . }}.{{ end }}</span>{{ end }}
   </div>
   {{- if ne .Params.avertissement false }}

@@ -40,7 +40,7 @@
         <a class="btn small" href="{{ .page | relURL }}">{{ .bouton | default "Explorer en ligne" }}</a>
         {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>Télécharger .ipynb</a>{{ end }}
         {{ with .pdf }}<a class="btn small ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">PDF</a>{{ end }}
-        {{ with .xlsx }}<a class="btn small ghost" href="{{ . | relURL }}" download>Classeur Excel</a>{{ end }}
+        {{ with .xlsx }}<a class="btn small ghost" href="{{ . | relURL }}?v={{ substr (readFile (printf "static/%s" .) | md5) 0 8 }}" download>Classeur Excel</a>{{ end }}
       </div>
       {{- else if .pdf }}
       <div class="row tile-btns">
