@@ -10,7 +10,7 @@
 </div></section>
 <section class="cream curve"><div class="wrap">
   <h2 class="center">Veuillez remplir le formulaire ci-dessous</h2>
-  <div class="embed"><iframe src="https://form.typeform.com/to/Cze8bLwS" title="Formulaire de demande MICADO" loading="lazy" allow="camera; microphone; autoplay; encrypted-media;"></iframe></div>
+  <div class="card white-card form-card narrow-card">{{ partial "formulaire.html" (dict "id" "aide") }}</div>
   <div class="row center">
     <a class="btn ghost" href="mailto:{{ site.Params.email }}?subject=Signature%20NDA%20questionnaire%20site%20Micado">Je souhaite signer un NDA</a>
     <a class="btn ghost" href="{{ "mentions-legales/" | relURL }}#donnees">Règles de confidentialité</a>

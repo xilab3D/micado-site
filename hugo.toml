@@ -27,6 +27,6 @@ enableRobotsTXT = true
   email = "gestion@afmicado.com"
   adresse = "29 rue Saunerie, 04200 Sisteron"
   helloasso = "https://www.helloasso.com/associations/micado/boutiques/boutique-micado"
-  form_expert = "https://docs.google.com/forms/d/e/1FAIpQLSf5TGHX5DX3sXH9k_6KNj4hP8rf7zYgU6kkoCjN84V-611kWg/viewform"
-  # Clé Web3Forms du formulaire de contact (web3forms.com). Vide : « Envoyer » ouvre la messagerie du visiteur.
+  # Clé Web3Forms des formulaires du site (web3forms.com), créée avec l'adresse email ci-dessus : les envois arrivent à cette adresse.
+  # Vide : « Envoyer » ouvre la messagerie du visiteur, avec le message prérempli.
   web3forms_key = ""

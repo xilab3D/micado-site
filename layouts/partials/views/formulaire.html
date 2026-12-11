@@ -1,0 +1,8 @@
+<section class="pagehead center"><div class="wrap narrow">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.chapeau }}<p>{{ . | safeHTML }}</p>{{ end }}
+</div></section>
+<section class="tight"><div class="wrap narrow">
+  <div class="card white-card form-card">{{ partial "formulaire.html" (dict "id" .Params.formulaire "objet" .Params.objet) }}</div>
+  {{ with .Params.retour }}<p class="center small retour"><a href="{{ .lien | relURL }}">← {{ .texte }}</a></p>{{ end }}
+</div></section>

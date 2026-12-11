@@ -1,0 +1,41 @@
+{{- /* Formulaire du site, décrit dans data/formulaires.json. Appel : partial "formulaire.html" (dict "id" "atelier" "objet" "…").
+     Les réponses partent à site.Params.email par Web3Forms (clé web3forms_key) ; sans clé, la messagerie du visiteur s'ouvre, message prérempli. */ -}}
+{{- $f := index site.Data.formulaires .id }}
+{{- $objet := .objet | default $f.objet }}
+<form class="cform fx" novalidate data-key="{{ site.Params.web3forms_key }}" data-to="{{ site.Params.email }}" data-objet="{{ $objet }}" data-merci="{{ $f.merci }}">
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  {{- range $f.champs }}
+  {{- $c := . }}
+  <div class="fx-champ{{ if .demi }} demi{{ end }}" data-nom="{{ .nom }}" data-label="{{ .label }}"{{ if .requis }} data-requis{{ end }}{{ with .si }} data-si="{{ .champ }}" data-si-valeurs="{{ delimit .valeurs "|" }}" hidden{{ end }}>
+  {{- if in (slice "radio" "checkbox") .type }}
+    {{- $opts := .options }}
+    {{- if .options_ateliers }}{{ $opts = slice }}{{ range site.Data.ateliers }}{{ $opts = $opts | append .titre }}{{ end }}{{ end }}
+    <fieldset>
+      <legend>{{ .label }}{{ if .requis }} *{{ end }}</legend>
+      {{- with .aide }}<p class="fx-aide">{{ . }}</p>{{ end }}
+      <div class="fx-opts">
+      {{- range $opts }}
+        {{- $v := . }}{{ $id := "" }}
+        {{- if reflect.IsMap . }}{{ $v = .label }}{{ $id = .id }}{{ end }}
+        <label class="fx-opt"><input type="{{ $c.type }}" name="{{ $c.nom }}" value="{{ $v }}"{{ with $id }} data-id="{{ . }}"{{ end }}><span>{{ $v }}</span></label>
+      {{- end }}
+      {{- if .autre }}
+        <label class="fx-opt"><input type="{{ .type }}" name="{{ .nom }}" value="Autre" data-autre><span>Autre</span></label>
+      {{- end }}
+      </div>
+      {{- if .autre }}<input type="text" class="fx-autre" name="{{ .nom }}_autre" placeholder="Précisez" aria-label="{{ .label }} : précisez votre réponse" hidden>{{ end }}
+    </fieldset>
+  {{- else }}
+    <label>{{ .label }}{{ if .requis }} *{{ end }}
+      {{- with .aide }}<span class="fx-aide">{{ . }}</span>{{ end }}
+      {{- if eq .type "textarea" }}<textarea name="{{ .nom }}" rows="5"></textarea>
+      {{- else if eq .type "select" }}<select name="{{ .nom }}"><option value="">Sélectionner</option>{{ range .options }}<option>{{ . }}</option>{{ end }}</select>
+      {{- else }}<input type="{{ .type }}" name="{{ .nom }}"{{ with .auto }} autocomplete="{{ . }}"{{ end }}{{ if eq .type "url" }} placeholder="https://"{{ end }}>{{ end }}
+    </label>
+  {{- end }}
+  </div>
+  {{- end }}
+  <p class="fx-note">* Réponse obligatoire. Vos réponses sont envoyées à {{ site.Params.email }} et servent uniquement à traiter votre demande.</p>
+  <span class="err" role="alert" hidden></span>
+  <div class="row"><button type="submit" class="btn pink wide">Envoyer</button><span class="ok" role="status" hidden></span></div>
+</form>
