@@ -148,6 +148,7 @@
     "image": "pr-portique.png",
     "page": "prototypes/portique-poutres/",
     "texte": "Interpoler un déplacement avec les fonctions de forme d'une barre, puis dérouler tout le calcul d'un portique en poutres : matrices élémentaires, assemblage, conditions aux limites, déplacements, efforts et déformée, recalculés en direct.",
-    "accueil": 4
+    "accueil": 4,
+    "xlsx": "docs/portique-poutres-calcul.xlsx"
   }
 ]

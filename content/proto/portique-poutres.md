@@ -6,6 +6,7 @@ vue: "nb"
 url: "/prototypes/portique-poutres/"
 etiquette: "Support de formation · Bases de la simulation numérique"
 labs_js: ["portique"]
+classeur: "docs/portique-poutres-calcul.xlsx"
 avertissement: "Vocation <b>strictement pédagogique</b> : modèle de poutres plan, en élasticité linéaire. Ne pas utiliser pour du dimensionnement réel."
 credit: "Exercices tirés de la formation « Bases de la simulation numérique » (Xilab.tech), partagés dans le cadre de l'Atelier IA & Simulation numérique de MICADO."
 ---
@@ -111,6 +112,12 @@ Les nœuds 1 et 3 étant encastrés, on supprime leurs lignes et leurs colonnes.
 Le laboratoire ci-dessous refait tout le calcul à chaque modification.
 
 {{< lab "portique" >}}
+
+### Le même calcul dans Excel
+
+Le classeur ci-dessous refait tout l'exercice avec des formules Excel, feuille par feuille : données et sections, matrices élémentaires (locale, de passage, globale), matrice de rigidité globale 18 × 18, matrice réduite et son inverse, déplacements, réactions, efforts et contraintes. Les cases jaunes sont les données : modifiez-les et tout le classeur se recalcule.
+
+{{< telecharger "docs/portique-poutres-calcul.xlsx" "Télécharger le classeur Excel" "6 feuilles, calcul complet en formules" >}}
 
 ## 6. Ce qu'il faut retenir
 

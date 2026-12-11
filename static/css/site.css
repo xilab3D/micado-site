@@ -450,3 +450,4 @@ math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",serif}
 .lab-legend.sol{font-size:.95rem;color:var(--ink);line-height:1.9}
 .presets.etapes{margin:16px 0 0}
 .lab-block .lab-legend{margin:.5em 0}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:1.2em 0}

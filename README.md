@@ -37,6 +37,8 @@ son code repliable, ses figures et des encadrés interactifs écrits en JavaScri
 python3 scripts/corriger_notebooks.py --executer   # corrige les notebooks et régénère leurs figures
 python3 scripts/notebooks_vers_pages.py            # écrit content/notebooks/*.md et static/notebooks/
 python3 scripts/vignettes.py                       # vignettes des fiches prototypes
+python3 scripts/classeur_portique.py               # classeur Excel du portique (static/docs/portique-poutres-calcul.xlsx)
+python3 scripts/classeur_valeurs.py                # y enregistre le résultat des formules (nécessite : pip install formulas)
 ```
 
 Les réglages de chaque page (titre, emplacement des encadrés interactifs, sorties masquées) sont dans
