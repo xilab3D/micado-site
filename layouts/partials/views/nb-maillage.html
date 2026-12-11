@@ -4,8 +4,7 @@
   <h1>Qualité d'un maillage : les notions de base</h1>
   <p>En éléments finis, le maillage est <b>l'approximation discrète du domaine continu</b>. Sa qualité conditionne la précision du résultat, la stabilité du solveur et la robustesse numérique. Un maillage mal conçu peut donner des résultats faux <i>avec une erreur invisible</i>.</p>
   <div class="row">
-    <a class="btn" href="{{ .Params.colab }}" target="_blank" rel="noopener">Ouvrir dans Colab</a>
-    <a class="btn ghost" href="{{ .Params.notebook | relURL }}" download>Télécharger le .ipynb</a>
+    <a class="btn" href="{{ .Params.notebook | relURL }}" download>Télécharger le .ipynb</a>
   </div>
   <p class="nb-warn">Vocation <b>strictement pédagogique</b> : le code est volontairement simple et lisible. Ne pas utiliser pour du dimensionnement réel ou de la simulation industrielle. Une erreur ? Écrivez à <a href="mailto:gestion@afmicado.com">gestion@afmicado.com</a>.</p>
 </div></section>
@@ -75,7 +74,7 @@
       </select>
     </label>
     <label class="chk"><input type="checkbox" id="m-worst" checked> Entourer le pire triangle</label>
-    <span class="legend"><i class="g"></i>bon <i class="o"></i>limite <i class="r"></i>critique</span>
+    <span class="legend"><i class="g"></i>bon <i class="o"></i>limite <i class="r"></i>critique <i class="dash"></i>seuil critique (histogrammes)</span>
   </div>
   <div class="mesh-grid">
     <div class="mesh-card" data-mesh="A">
@@ -148,7 +147,7 @@
   <p>Ce notebook reste sur la <b>géométrie</b> du maillage. Le prochain ira plus loin : impact concret d'un mauvais maillage sur la précision d'un calcul EF, explosion du conditionnement de la matrice de rigidité quand l'aspect ratio monte, raffinement adaptatif et estimateurs d'erreur a posteriori (Zienkiewicz-Zhu).</p>
   <p><b>Références</b><br>P.J. Frey &amp; P.L. George, <i>Mesh Generation</i>, Wiley, 2008.<br>J.R. Shewchuk, <i>What Is a Good Linear Element?</i>, IMR 2002.</p>
   <div class="row">
-    <a class="btn" href="{{ .Params.colab }}" target="_blank" rel="noopener">Ouvrir le notebook dans Colab</a>
+    <a class="btn" href="{{ .Params.notebook | relURL }}" download>Télécharger le .ipynb</a>
     <a class="btn ghost" href="{{ "prototypes/" | relURL }}">Tous les prototypes</a>
   </div>
   <p class="small">Travail collectif de l'Atelier IA &amp; Simulation numérique de l'Association Française MICADO.</p>

@@ -1,0 +1,133 @@
+{
+  "convergence-richardson": {
+    "titre": "Études de maillage et extrapolation de Richardson",
+    "description": "Notebook interactif MICADO : convergence de maillage, ordre apparent, extrapolation de Richardson et indice de convergence (GCI).",
+    "labs": {
+      "12": "richardson"
+    },
+    "masquer_sorties": [
+      12,
+      14
+    ],
+    "labs_js": [
+      "richardson"
+    ]
+  },
+  "post-traitement-ef": {
+    "titre": "Décoder le post-traitement EF : géométrie, magnitude et fonctions de forme",
+    "description": "Notebook interactif MICADO : comment un visualisateur (type ParaView) déforme la maille, calcule |u| et Von Mises, et interpole les valeurs nodales.",
+    "labs": {
+      "9": "posttraitement"
+    },
+    "masquer_sorties": [
+      9
+    ],
+    "labs_js": [
+      "posttraitement"
+    ]
+  },
+  "visualisation-c3d8": {
+    "titre": "Visualisation de résultats éléments finis : du nœud à l'image (C3D8)",
+    "description": "Notebook interactif MICADO : poutre cantilever en hexaèdres C3D8, déplacements et contraintes aux nœuds, moyennation nodale, export VTU et CalculiX.",
+    "labs": {
+      "17": "poutre"
+    },
+    "labs_js": [
+      "poutre"
+    ]
+  },
+  "elements-finis-1d": {
+    "titre": "La méthode des éléments finis pas à pas en 1D",
+    "description": "Notebook interactif MICADO : barre élastique 1D, forme faible, fonctions chapeaux, assemblage, comparaison analytique et convergence en h².",
+    "labs": {
+      "5": "chapeaux",
+      "11": "barre",
+      "13": "convergence1d"
+    },
+    "masquer_sorties": [
+      5,
+      11,
+      13
+    ],
+    "masquer_texte": [
+      1,
+      13
+    ],
+    "labs_js": [
+      "ef1d"
+    ]
+  },
+  "analyse-contraintes": {
+    "titre": "Bien lire un calcul éléments finis : contraintes, Von Mises et pièges classiques",
+    "description": "Notebook interactif MICADO : tenseur des contraintes, cercle de Mohr, critères Von Mises / Tresca / Rankine, plaque de Kirsch, singularités.",
+    "labs": {
+      "4": "mohr",
+      "17": "kirsch"
+    },
+    "masquer_sorties": [
+      4,
+      17
+    ],
+    "labs_js": [
+      "contraintes"
+    ]
+  },
+  "optimisation-topologique-simp": {
+    "titre": "Optimisation topologique 2D : la méthode SIMP",
+    "description": "Notebook interactif MICADO : loi SIMP, compliance, critères d'optimalité, filtre anti-damier et poutre MBB calculée en direct dans le navigateur.",
+    "labs": {
+      "4": "simp-loi",
+      "19": "topopt"
+    },
+    "masquer_sorties": [
+      4,
+      19
+    ],
+    "masquer_texte": [
+      1,
+      19
+    ],
+    "labs_js": [
+      "simp"
+    ]
+  },
+  "pinn-chaleur-1d": {
+    "titre": "Comprendre les PINNs sur un cas concret : l'équation de la chaleur 1D",
+    "description": "Notebook interactif MICADO : un réseau de neurones informé par la physique résout l'équation de la chaleur, avec un mini-PINN entraîné dans le navigateur.",
+    "labs": {
+      "7": "chaleur-exacte",
+      "20": "pinn-chaleur"
+    },
+    "masquer_texte": [
+      3
+    ],
+    "labs_js": [
+      "nn",
+      "pinn"
+    ],
+    "dependances": "PyTorch"
+  },
+  "deepxde-dataset": {
+    "titre": "DeepXDE : premier pas vers les PINNs",
+    "description": "Notebook interactif MICADO : apprendre une fonction depuis un jeu de données, puis résoudre une EDP avec un vrai PINN, entraînés dans le navigateur.",
+    "labs": {
+      "19": "regression",
+      "21": "pinn-poisson"
+    },
+    "masquer_texte": [
+      3,
+      5,
+      7,
+      15,
+      17,
+      19,
+      21
+    ],
+    "labs_js": [
+      "deepxde-data",
+      "nn",
+      "pinn"
+    ],
+    "dependances": "DeepXDE (PyTorch)"
+  }
+}

@@ -3,38 +3,43 @@
     "type": "Notebook",
     "titre": "Qualité d'un maillage : les notions de base",
     "image": "at-simulation.png",
-    "texte": "Un notebook Jupyter (compte Google nécessaire) qui permet d'appréhender les bases à connaître avant de réaliser un maillage.",
-    "lien": "https://colab.research.google.com/drive/1FkX024RvsezLkLaX8oFcjK5BAoQ0kbL-?usp=sharing",
+    "texte": "Les bases à connaître avant de réaliser un maillage : aspect ratio, angle minimum, skewness. Un triangle à déformer et trois maillages à comparer en direct.",
     "page": "prototypes/qualite-maillage/",
-    "ipynb": "notebooks/qualite_maillage_simple.ipynb"
+    "ipynb": "notebooks/qualite-maillage.ipynb"
   },
   {
     "type": "Notebook",
     "titre": "L'optimisation de maillage avec la méthode Richardson",
     "image": "pr-maillage-richardson.png",
-    "texte": "Un bon maillage n'est donc pas un maillage extrêmement fin mais un maillage optimisé, propre et adapté à la situation.",
-    "lien": "https://colab.research.google.com/drive/1WD_fQKQ2eXDmXwjuGZ8-Lt6hByiKpbK1?usp=sharing"
+    "texte": "Un bon maillage n'est pas un maillage extrêmement fin mais un maillage optimisé. Convergence de maillage, ordre apparent, extrapolation de Richardson et indice de convergence (GCI), avec un calculateur en ligne.",
+    "page": "prototypes/convergence-richardson/",
+    "ipynb": "notebooks/convergence-richardson.ipynb"
   },
   {
     "type": "Étude",
-    "titre": "Étude paramétrique FEM d'un L-bracket en acier S235",
+    "titre": "Étude paramétrique d'une cornière (L-bracket) en acier S235",
     "image": "pr-lbracket.png",
-    "texte": "Étude éléments finis paramétrique d'une cornière (L-bracket) sous CalculiX, avec balayage de 50 designs et identification d'un front de Pareto masse / contrainte.",
-    "lien": "https://xilab.tech/ressources/lbracket-pareto/"
+    "texte": "Étude éléments finis paramétrique sous CalculiX : hypercube latin, balayage de 50 designs et front de Pareto masse / contrainte. Avec un comparateur interactif Monte-Carlo / hypercube latin.",
+    "page": "prototypes/lbracket-pareto/",
+    "bouton": "Lire l'étude"
   },
   {
     "type": "Notebook",
-    "titre": "Décoder le post-traitement FEM",
+    "titre": "Décoder le post-traitement EF",
     "image": "pr-posttraitement.png",
-    "texte": "Comment un visualisateur de post-calcul (comme ParaView) transforme-t-il des données brutes de simulation en un rendu 3D compréhensible ?",
-    "lien": "https://colab.research.google.com/drive/1SQIWGbX79XxCEeL1d3B7y3COA-hrvjV4?usp=sharing"
+    "texte": "Comment un visualisateur de post-calcul (comme ParaView) transforme-t-il des données brutes de simulation en un rendu compréhensible ? Déformée, magnitude, Von Mises et fonctions de forme sur un triangle.",
+    "page": "prototypes/post-traitement-ef/",
+    "ipynb": "notebooks/post-traitement-ef.ipynb"
   },
   {
     "type": "Note de veille",
     "titre": "Tout comprendre sur les PINNs : bibliographie et écosystème logiciel",
     "image": "pr-pinns.png",
-    "texte": "Veille R&D sur les réseaux de neurones informés par la physique.",
-    "pdf": "docs/note-technique-pinns.pdf"
+    "texte": "Veille R&D sur les réseaux de neurones informés par la physique : 35 références scientifiques classées par thème, écosystème logiciel, et remarques complémentaires de l'Atelier IA.",
+    "pdf": "docs/note-technique-pinns.pdf",
+    "page": "prototypes/veille-pinns/",
+    "statique": true,
+    "bouton": "Lire la note"
   },
   {
     "type": "Article scientifique",
@@ -65,5 +70,53 @@
     "image": "pr-rhino.png",
     "texte": "Expérimentations de modélisation paramétrique pilotée par Claude, via le serveur MCP RhinoMCP.",
     "pdf": "docs/rhinomcp-guide-micado.pdf"
+  },
+  {
+    "type": "Notebook",
+    "titre": "La méthode des éléments finis pas à pas en 1D",
+    "image": "pr-ef1d.png",
+    "page": "prototypes/elements-finis-1d/",
+    "ipynb": "notebooks/elements-finis-1d.ipynb",
+    "texte": "De l'équation différentielle au solveur : forme faible, fonctions chapeaux, assemblage, conditions aux limites. Le solveur de barre tourne dans la page, avec l'étude de convergence en h²."
+  },
+  {
+    "type": "Notebook",
+    "titre": "Bien lire un calcul éléments finis : contraintes, Von Mises et pièges classiques",
+    "image": "pr-contraintes.png",
+    "page": "prototypes/analyse-contraintes/",
+    "ipynb": "notebooks/analyse-contraintes.ipynb",
+    "texte": "Tenseur des contraintes, cercle de Mohr, critères de Von Mises, Tresca et Rankine, plaque trouée de Kirsch, sauts aux nœuds et singularités. Avec un cercle de Mohr et une plaque trouée interactifs."
+  },
+  {
+    "type": "Notebook",
+    "titre": "Optimisation topologique 2D : la méthode SIMP",
+    "image": "pr-simp.png",
+    "page": "prototypes/optimisation-topologique-simp/",
+    "ipynb": "notebooks/optimisation-topologique-simp.ipynb",
+    "texte": "Loi SIMP, compliance, critères d'optimalité et filtre anti-damier. La poutre MBB s'optimise en direct dans votre navigateur : changez le volume, la pénalisation et le rayon de filtre."
+  },
+  {
+    "type": "Notebook",
+    "titre": "Visualisation de résultats éléments finis : du nœud à l'image (C3D8)",
+    "image": "pr-c3d8.png",
+    "page": "prototypes/visualisation-c3d8/",
+    "ipynb": "notebooks/visualisation-c3d8.ipynb",
+    "texte": "Poutre cantilever en hexaèdres C3D8 : valeurs aux nœuds, fonctions de forme, moyennation nodale des contraintes, export VTU et CalculiX. Avec une coupe interactive de la poutre déformée."
+  },
+  {
+    "type": "Notebook",
+    "titre": "Comprendre les PINNs : l'équation de la chaleur 1D",
+    "image": "pr-pinn.png",
+    "page": "prototypes/pinn-chaleur-1d/",
+    "ipynb": "notebooks/pinn-chaleur-1d.ipynb",
+    "texte": "Un réseau de neurones informé par la physique résout l'équation de la chaleur sans maillage ni données. Entraînez un mini-PINN dans votre navigateur et comparez-le à la solution analytique."
+  },
+  {
+    "type": "Notebook",
+    "titre": "DeepXDE : premier pas vers les PINNs",
+    "image": "pr-deepxde.png",
+    "page": "prototypes/deepxde-dataset/",
+    "ipynb": "notebooks/deepxde-dataset.ipynb",
+    "texte": "Apprendre une fonction depuis un jeu de données, puis passer à un vrai PINN (équation de Poisson). Les deux réseaux s'entraînent en direct dans la page."
   }
 ]

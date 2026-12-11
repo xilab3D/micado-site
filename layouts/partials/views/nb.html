@@ -1,0 +1,31 @@
+{{- /* Page « prototype » longue : notebook converti (content/notebooks/) ou page rédigée (content/proto/). */ -}}
+<section class="pagehead nb-head"><div class="wrap">
+  <a class="back" href="{{ "prototypes/" | relURL }}">← Tous les prototypes</a>
+  <span class="tag">{{ .Params.etiquette | default "Notebook interactif · Atelier IA & Simulation numérique" }}</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Params.chapeau | default .Description }}</p>
+  <div class="row">
+    {{ with .Params.notebook }}<a class="btn" href="{{ . | relURL }}" download>Télécharger le .ipynb</a>{{ end }}
+    {{ with .Params.pdf }}<a class="btn" href="{{ . | relURL }}" target="_blank" rel="noopener">Lire le PDF</a>{{ end }}
+    {{ if .Params.labs_js }}<span class="small">Les encadrés <b class="lab-pill">Interactif</b> tournent directement dans votre navigateur.{{ with .Params.dependances }} Le notebook complet nécessite {{ . }}.{{ end }}</span>{{ end }}
+  </div>
+  {{- if ne .Params.avertissement false }}
+  <p class="nb-warn">{{ with .Params.avertissement }}{{ . | safeHTML }}{{ else }}Vocation <b>strictement pédagogique</b> : le code est volontairement simple et lisible. Ne pas utiliser pour du dimensionnement réel ou de la simulation industrielle.{{ end }} Une erreur ? Écrivez à <a href="mailto:gestion@afmicado.com">gestion@afmicado.com</a>.</p>
+  {{- end }}
+</div></section>
+{{- with .TableOfContents }}
+<nav class="nb-toc" aria-label="Sommaire de la page"><div class="wrap">{{ . }}</div></nav>
+{{- end }}
+<section class="tight"><div class="wrap nb-body">
+{{ .Content }}
+<p class="small nb-foot">{{ .Params.credit | default "Travail collectif de l'Atelier IA & Simulation numérique de l'Association Française MICADO." }}{{ with .Params.notebook }} <a href="{{ . | relURL }}" download>Télécharger le notebook</a>{{ end }} · <a href="{{ "prototypes/" | relURL }}">Tous les prototypes</a></p>
+</div></section>
+<link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}">
+<script src="{{ "vendor/katex/katex.min.js" | relURL }}" defer></script>
+<script src="{{ "vendor/katex/auto-render.min.js" | relURL }}" defer></script>
+<script src="{{ "js/labs/common.js" | relURL }}" defer></script>
+{{- range .Params.labs_js }}
+<script src="{{ printf "js/labs/%s.js" . | relURL }}" defer></script>
+{{- end }}
+<script src="{{ "js/labs/boot.js" | relURL }}" defer></script>

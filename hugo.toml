@@ -1,9 +1,24 @@
-baseURL = "https://www.afmicado.fr/"
+# Adresse provisoire (GitHub Pages, sans domaine). À remplacer par https://www.afmicado.fr/ le jour du rattachement,
+# en recréant aussi static/CNAME avec le nom de domaine.
+baseURL = "https://xilab3d.github.io/micado-site/"
 languageCode = "fr-FR"
 defaultContentLanguage = "fr"
 title = "Association Française MICADO"
-disableKinds = ["taxonomy", "term", "RSS"]
+disableKinds = ["taxonomy", "term", "RSS", "section"]
 enableRobotsTXT = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [["$$", "$$"], ["\\[", "\\]"]]
+    inline = [["$", "$"], ["\\(", "\\)"]]
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+[markup.highlight]
+  noClasses = false
 
 [params]
   description = "L'Association Française MICADO est au service de l'ingénierie numérique depuis 1974 : ateliers, expertises, formations, veilles et articles techniques."

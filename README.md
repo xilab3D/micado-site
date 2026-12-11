@@ -9,27 +9,44 @@ Tant que `essai = true` dans `hugo.toml`, le site n'est pas indexé (`noindex` e
 hugo server
 ```
 
-puis ouvrir l'adresse affichée.
+puis ouvrir l'adresse affichée (http://localhost:1313/micado-site/ tant que le site est publié sans nom de domaine).
 
 ## Où modifier quoi
 
 | Contenu | Fichier |
 |---|---|
 | Ateliers | `data/ateliers.json` |
-| Prototypes | `data/prototypes.json` |
+| Fiches prototypes (titre, vignette, liens) | `data/prototypes.json` |
 | Forfaits (prix, avantages) | `data/forfaits.json` |
 | Évènements (les dates passées disparaissent seules) | `data/evenements.json` |
 | Services | `data/services.json` |
 | Sponsors 50 ans, clients, experts | `data/partenaires.json` |
 | Textes des pages | `layouts/partials/views/*.html` |
 | Titres, descriptions et adresses des pages | `content/*.md` |
+| Pages prototypes rédigées (étude cornière, veille PINNs…) | `content/proto/*.md` |
 | Coordonnées, lien HelloAsso, clé du formulaire | `hugo.toml` |
 | Styles (couleurs de la charte en tête de fichier) | `static/css/site.css` |
-| Images | `static/img` |
+| Images, PDF | `static/img`, `static/docs` |
+
+## Notebooks interactifs
+
+Les notebooks sources sont dans `notebooks/`. Chaque notebook devient une page du site, avec ses formules,
+son code repliable, ses figures et des encadrés interactifs écrits en JavaScript (`static/js/labs/`).
+
+```bash
+python3 scripts/corriger_notebooks.py --executer   # corrige les notebooks et régénère leurs figures
+python3 scripts/notebooks_vers_pages.py            # écrit content/notebooks/*.md et static/notebooks/
+python3 scripts/vignettes.py                       # vignettes des fiches prototypes
+```
+
+Les réglages de chaque page (titre, emplacement des encadrés interactifs, sorties masquées) sont dans
+`data/notebooks.json`. Ne pas modifier `content/notebooks/*.md` à la main : ces fichiers sont régénérés.
 
 ## Publication
 
 Chaque push sur `main` déclenche `.github/workflows/hugo.yml`, qui construit le site et le publie sur GitHub Pages
-(*Settings → Pages → Source : GitHub Actions*). Le fichier `static/CNAME` porte le domaine `www.afmicado.fr`.
+(*Settings → Pages → Source : GitHub Actions*). Adresse provisoire : https://xilab3d.github.io/micado-site/
 
-Pour la mise en production : passer `essai = false` dans `hugo.toml`, puis faire pointer le DNS de afmicado.fr vers GitHub Pages.
+Le jour du rattachement au nom de domaine : mettre `baseURL = "https://www.afmicado.fr/"` dans `hugo.toml`,
+recréer `static/CNAME` avec `www.afmicado.fr`, passer `essai = false` (retire le `noindex`), puis faire pointer le DNS
+vers GitHub Pages.

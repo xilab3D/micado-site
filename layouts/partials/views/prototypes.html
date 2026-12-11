@@ -15,12 +15,13 @@
       <h3>{{ .titre }}</h3>
       <p>{{ .texte }}</p>
       {{ with .credit }}<p class="small">{{ . }}</p>{{ end }}
+      <div class="tile-foot">
       {{- if .page }}
-      <span class="tag live">Version interactive</span>
+      {{ if not .statique }}<span class="tag live">Version interactive</span>{{ end }}
       <div class="row tile-btns">
-        <a class="btn small" href="{{ .page | relURL }}">Explorer en ligne</a>
-        <a class="btn small ghost" href="{{ .lien }}" target="_blank" rel="noopener">Ouvrir dans Colab</a>
-        {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>.ipynb</a>{{ end }}
+        <a class="btn small" href="{{ .page | relURL }}">{{ .bouton | default "Explorer en ligne" }}</a>
+        {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>Télécharger .ipynb</a>{{ end }}
+        {{ with .pdf }}<a class="btn small ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">PDF</a>{{ end }}
       </div>
       {{- else if .pdf }}
       <div class="row tile-btns">
@@ -30,6 +31,7 @@
       {{- else }}
       <a class="btn small" href="{{ .lien }}" target="_blank" rel="noopener">C'est parti</a>
       {{- end }}
+      </div>
     </div>
   </article>
   {{- end }}
