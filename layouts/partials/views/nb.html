@@ -11,7 +11,7 @@
     {{ if .Params.labs_js }}<span class="small">Les encadrés <b class="lab-pill">Interactif</b> tournent directement dans votre navigateur.{{ with .Params.dependances }} Le notebook complet nécessite {{ . }}.{{ end }}</span>{{ end }}
   </div>
   {{- if ne .Params.avertissement false }}
-  <p class="nb-warn">{{ with .Params.avertissement }}{{ . | safeHTML }}{{ else }}Vocation <b>strictement pédagogique</b> : le code est volontairement simple et lisible. Ne pas utiliser pour du dimensionnement réel ou de la simulation industrielle.{{ end }} Une erreur ? Écrivez à <a href="mailto:gestion@afmicado.com">gestion@afmicado.com</a>.</p>
+  <p class="nb-warn">{{ with .Params.avertissement }}{{ . | safeHTML }}{{ else }}Vocation <b>strictement pédagogique</b> : le code est volontairement simple et lisible. Ne pas utiliser pour du dimensionnement réel ou de la simulation industrielle.{{ end }} Une erreur ? Écrivez à <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
   {{- end }}
 </div></section>
 {{- with .TableOfContents }}

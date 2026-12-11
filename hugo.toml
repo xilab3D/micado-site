@@ -24,8 +24,7 @@ enableRobotsTXT = true
   description = "L'Association Française MICADO est au service de l'ingénierie numérique depuis 1974 : ateliers, expertises, formations, veilles et articles techniques."
   # true : site d'essai, non indexé (noindex + robots.txt). Passer à false à la mise en production.
   essai = true
-  email = "communication@afmicado.com"
-  telephone = "09 72 66 38 55"
+  email = "gestion@afmicado.com"
   adresse = "29 rue Saunerie, 04200 Sisteron"
   helloasso = "https://www.helloasso.com/associations/micado/boutiques/boutique-micado"
   form_expert = "https://docs.google.com/forms/d/e/1FAIpQLSf5TGHX5DX3sXH9k_6KNj4hP8rf7zYgU6kkoCjN84V-611kWg/viewform"
