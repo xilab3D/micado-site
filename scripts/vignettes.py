@@ -127,3 +127,32 @@ for k in (1, 3):
     ax.add_patch(plt.Rectangle((nd[k][0] - 0.3, nd[k][1] - (0.16 if k == 1 else -0.04)), 0.6, 0.12, color=NAVY))
 ax.set_xlim(-2.0, 4.5); ax.set_ylim(-0.45, 3.95); ax.set_aspect("equal", adjustable="datalim")
 sauver(f, "pr-portique.png")
+
+# --- Schéma coté du portique (page « poutres »)
+f = plt.figure(figsize=(11, 7.2), dpi=110, facecolor="white"); ax = f.add_axes([0, 0, 1, 1]); ax.axis("off")
+for a, b, c in els:
+    ax.plot(*zip(nd[a], nd[b]), color=c, lw=8, solid_capstyle="round", zorder=2)
+for k, (xk, yk) in nd.items():
+    ax.plot(xk, yk, "o", ms=15, mfc="white", mec=RED, mew=3.5, zorder=5)
+    dx, dy = {1: (-0.24, 0.2), 2: (-0.22, 0), 3: (-0.24, -0.2), 4: (-0.05, -0.27), 5: (0, -0.27), 6: (0.05, -0.27)}[k]
+    ax.text(xk + dx, yk + dy, str(k), fontsize=19, fontweight="bold", color=NAVY, ha="center", va="center")
+for i, (a, b, c) in enumerate(els):
+    xm, ym = (nd[a][0] + nd[b][0]) / 2, (nd[a][1] + nd[b][1]) / 2
+    dx, dy = [(0.2, 0), (0.2, 0), (-0.16, -0.16), (0, 0.17), (0, 0.17), (0, 0.17)][i]
+    ax.text(xm + dx, ym + dy, f"({i + 1})", fontsize=14, color=STEEL, ha="center", va="center", fontweight="bold")
+for k in (5, 6):
+    ax.annotate("", xy=(nd[k][0], nd[k][1] + 0.09), xytext=(nd[k][0], nd[k][1] + 0.85), arrowprops=dict(color=RED, lw=3.5, arrowstyle="-|>", mutation_scale=26))
+    ax.text(nd[k][0], nd[k][1] + 0.95, "700 kg", color=RED, fontsize=13, ha="center", fontweight="bold")
+ax.add_patch(plt.Rectangle((-0.32, -0.14), 0.64, 0.1, color=NAVY)); ax.add_patch(plt.Rectangle((-0.32, 3.54), 0.64, 0.1, color=NAVY))
+ax.text(-0.45, -0.09, "Appui au sol", ha="right", va="center", fontsize=13, color=NAVY); ax.text(-0.45, 3.59, "Fixation par étrier", ha="right", va="center", fontsize=13, color=NAVY)
+ax.text(1.05, 2.95, "Tube carré", color=GREEN, fontsize=14, fontweight="bold", rotation=-45, ha="center", va="center")
+ax.text(0.85, 1.48, "HEA", color=STEEL, fontsize=14, fontweight="bold", ha="center"); ax.text(-0.5, 0.9, "HEA", color=NAVY, fontsize=14, fontweight="bold", ha="center", rotation=90, va="center")
+def cote(p, q, txt, dec=(0, 0), rot=0):
+    ax.annotate("", xy=p, xytext=q, arrowprops=dict(arrowstyle="<->", color="#4b5d72", lw=1.4))
+    ax.text((p[0] + q[0]) / 2 + dec[0], (p[1] + q[1]) / 2 + dec[1], txt, color="#4b5d72", fontsize=12.5, ha="center", va="center", rotation=rot, backgroundcolor="white")
+cote((-1.35, 0), (-1.35, 3.5), "3 500 mm", rot=90)
+cote((0, 1.02), (1.75, 1.02), "1 750"); cote((0, 0.62), (2.0, 0.62), "2 000"); cote((0, 0.22), (2.5, 0.22), "2 500 mm")
+for xv, y0 in ((1.75, 1.02), (2.0, 0.62), (2.5, 0.22)):
+    ax.plot([xv, xv], [y0 - 0.08, 1.62], color="#b8c2cc", lw=1, ls=":", zorder=1)
+ax.set_xlim(-3.0, 4.2); ax.set_ylim(-0.45, 4.25); ax.set_aspect("equal", adjustable="datalim")
+f.savefig(IMG / "portique-schema.png", dpi=110, facecolor="white"); plt.close(f); print("schéma : portique-schema.png")

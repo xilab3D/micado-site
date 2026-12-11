@@ -17,7 +17,8 @@
     function draw() {
       const { u1, u2, x: xi } = S, N1 = 1 - xi, N2 = xi, u = N1 * u1 + N2 * u2;
       // barre d'origine et barre déformée
-      { const { x, w, h } = c1.prep(), k = 0.22, m = 70, W = w - 2 * m - 2 * k * (w - 2 * m) * 0 - 60, X0 = m + 30 + k * W, sx = v => X0 + v * W * (1 - 2 * k), y0 = h * 0.32, y1 = h * 0.72, d = v => v * k * W * (1 - 2 * k) / 1 * 1;
+      { // la barre occupe le centre du dessin ; un déplacement de 1 est représenté par 22 % de sa longueur
+        const { x, w, h } = c1.prep(), k = 0.22, W = w - 200, sx = v => 100 + (k + v * (1 - 2 * k)) * W, d = v => v * k * W * (1 - 2 * k), y0 = h * 0.32, y1 = h * 0.72;
         const bar = (y, a, b, col, lab) => { x.strokeStyle = col; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.stroke(); x.fillStyle = col; x.font = '600 12px "Nunito Sans", sans-serif'; x.textAlign = 'left'; x.fillText(lab, 8, y + 4); };
         bar(y0, sx(0), sx(1), '#38587b', 'Originale'); bar(y1, sx(0) + d(u1), sx(1) + d(u2), '#f0a03c', 'Déformée');
         x.setLineDash([4, 4]); x.strokeStyle = '#b8c2cc'; x.lineWidth = 1.2;
@@ -94,7 +95,7 @@
   const DEF = { masse: 700, E: 210, C: 150, t: 10, Lh: 150, H: 150, tw: 8, tf: 10, support: false, liaison: 'encastre', amp: 150, sel: 2 };
   ML.labs.portique = el => {
     const { ctrl, view } = ML.panel(el, 'Le portique, de la matrice élémentaire à la déformée',
-      'Modifiez les charges, le matériau et les sections : les six matrices élémentaires, la matrice globale 18 × 18, les déplacements, les réactions et la déformée sont recalculés à chaque changement. Cliquez sur un élément (ou sur son numéro) pour voir sa matrice et sa place dans l’assemblage.');
+      'Modifiez les charges, le matériau et les sections : les six matrices élémentaires, la matrice globale 18 × 18, les déplacements, les réactions et la déformée sont recalculés à chaque changement. Cliquez sur un élément (ou sur son numéro) pour voir sa matrice et sa place dans l’assemblage.', 'top');
     const P = { ...DEF }, sl = {};
     const go = ML.scheduler(draw);
     const titre = t => ctrl.append(ML.h('div', { class: 'lab-group' }, t));
@@ -113,11 +114,11 @@
     add('amp', { label: 'Amplification de la déformée', min: 0, max: 500, step: 10, fmt: v => '×' + v });
     ML.button(ctrl, 'Valeurs de l’exercice', () => { Object.assign(P, DEF, { sel: P.sel }); Object.keys(sl).forEach(k => sl[k].set(P[k])); liaison.value = 'encastre'; support.value = 'exact'; go(); }, 'btn small ghost');
 
-    const cs = ML.canvas(view, 0.78), chips = ML.h('div', { class: 'presets' }); view.append(chips);
+    const cs = ML.canvas(view, 0.6), chips = ML.h('div', { class: 'presets' }); view.append(chips);
     ELS.forEach((e, i) => ML.button(chips, `Élément ${i + 1}`, () => { P.sel = i; draw(); }, 'chip'));
     const elBox = ML.h('div', { class: 'lab-block' }), kBox = ML.h('div', { class: 'lab-block' }), resBox = ML.h('div', { class: 'lab-block' });
     view.append(elBox, kBox);
-    const ck = ML.canvas(kBox, 0.66), kNote = ML.note(kBox); view.append(resBox);
+    const ck = ML.canvas(kBox, 0.52), kNote = ML.note(kBox); view.append(resBox);
     const stats = ML.stats(view), note = ML.note(view);
     cs.style.touchAction = 'none'; cs.style.cursor = 'pointer';
     let M = null, G = null, KG = null;
@@ -130,7 +131,7 @@
       [...chips.children].forEach((b, i) => b.setAttribute('aria-pressed', i === P.sel));
 
       /* --- structure : initiale et déformée --- */
-      { const { x, w, h } = cs.prep(), sc = Math.min((w - 150) / 3.3, (h - 70) / 3.9), ox = 96, oy = h - 44, X = p => [ox + p[0] * sc, oy - p[1] * sc];
+      { const { x, w, h } = cs.prep(), sc = Math.min((w - 150) / 3.3, (h - 70) / 3.9), ox = Math.max(96, (w - 2.5 * sc) / 2 - 10), oy = h - 44, X = p => [ox + p[0] * sc, oy - p[1] * sc];
         G = { X, sc };
         x.lineCap = 'round';
         ELS.forEach((el_, i) => { x.strokeStyle = i === P.sel ? 'rgba(254,191,204,.9)' : '#d8dee5'; x.lineWidth = i === P.sel ? 12 : 6; x.beginPath(); x.moveTo(...X(NODES[el_.a])); x.lineTo(...X(NODES[el_.b])); x.stroke(); });
@@ -190,7 +191,7 @@
       kNote(`Chaque élément ajoute sa matrice 6 × 6 aux lignes et colonnes de ses deux nœuds (cadres rouges). Les ${M.fixed.length} degrés de liberté bloqués (estompés) sont supprimés : il reste un système de <b>${M.free.length} équations</b> à ${M.free.length} inconnues. Survolez une case pour lire sa valeur.`);
 
       /* --- résultats --- */
-      const mm = v => ML.fr(v * 1000, 3), kN = v => ML.fr(v / 1000, 2);
+      const mm = v => ML.fr(Math.abs(v) < 5e-7 ? 0 : v * 1000, 3), kN = v => ML.fr(Math.abs(v) < 5 ? 0 : v / 1000, 2);
       resBox.innerHTML = `<h4>③ Résolution : déplacements, réactions et efforts</h4><div class="lab-two">
         <div class="tbl-wrap"><table class="k-table res"><thead><tr><th>Nœud</th><th>u (mm)</th><th>v (mm)</th><th>θ (mrad)</th></tr></thead><tbody>
         ${NODES.map((_, n) => `<tr><th>${n + 1}</th><td>${mm(U[3 * n])}</td><td>${mm(U[3 * n + 1])}</td><td>${mm(U[3 * n + 2])}</td></tr>`).join('')}</tbody></table></div>

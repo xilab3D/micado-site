@@ -118,5 +118,12 @@
     "page": "prototypes/deepxde-dataset/",
     "ipynb": "notebooks/deepxde-dataset.ipynb",
     "texte": "Apprendre une fonction depuis un jeu de données, puis passer à un vrai PINN (équation de Poisson). Les deux réseaux s'entraînent en direct dans la page."
+  },
+  {
+    "type": "Support de formation",
+    "titre": "Poutres : fonctions de forme et assemblage d'un portique",
+    "image": "pr-portique.png",
+    "page": "prototypes/portique-poutres/",
+    "texte": "Interpoler un déplacement avec les fonctions de forme d'une barre, puis dérouler tout le calcul d'un portique en poutres : matrices élémentaires, assemblage, conditions aux limites, déplacements, efforts et déformée, recalculés en direct."
   }
 ]

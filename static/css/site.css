@@ -383,3 +383,18 @@ math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",serif}
 .nb-fig figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 .pdf-embed{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin:1.4em 0 .4em}
 .pdf-embed iframe{display:block;width:100%;height:min(82vh,900px);border:0}
+.lab-group{font:800 .74rem var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--steel);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.lab-group:first-child{border-top:0;padding-top:0;margin-top:0}
+.lab-block{margin-top:22px}
+.lab-block h4{font-size:1rem;margin:0 0 .5em}
+.k-table{border-collapse:collapse;font-size:.78rem;width:100%;font-variant-numeric:tabular-nums}
+.k-table th,.k-table td{border:1px solid var(--line);padding:5px 7px;text-align:right;white-space:nowrap}
+.k-table thead th,.k-table tbody th{background:var(--cream);color:var(--navy);font-weight:700;text-align:center}
+.k-table td.z{color:#b8c2cc}
+.k-table.res{font-size:.84rem}
+.k-table tr.on td,.k-table tr.on th{background:var(--pink-l)}
+.nb-body .k-table{margin:.4em 0}
+.nb-body .k-table thead th{background:var(--cream);color:var(--navy)}
+.lab-grid.top .lab-ctrl .lab-group{flex:1 1 100%}
+.lab-grid.top .lab-ctrl .presets{flex:1 1 100%;margin:0}
+.lab-grid.top .lab-ctrl .btn{flex:0 0 auto}
