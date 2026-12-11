@@ -5,18 +5,27 @@
 </div></section>
 <section><div class="wrap grid3">
   {{- range site.Data.prototypes }}
+  {{- $href := .lien }}{{ $ext := true }}
+  {{- with .pdf }}{{ $href = . | relURL }}{{ $ext = false }}{{ end }}
+  {{- with .page }}{{ $href = . | relURL }}{{ $ext = false }}{{ end }}
   <article class="tile">
-    <a href="{{ with .page }}{{ . | relURL }}{{ else }}{{ .lien }}{{ end }}"{{ if not .page }} target="_blank" rel="noopener"{{ end }}><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
+    <a href="{{ $href }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
     <div class="tile-body">
       <span class="tag">{{ .type }}</span>
       <h3>{{ .titre }}</h3>
       <p>{{ .texte }}</p>
+      {{ with .credit }}<p class="small">{{ . }}</p>{{ end }}
       {{- if .page }}
       <span class="tag live">Version interactive</span>
       <div class="row tile-btns">
         <a class="btn small" href="{{ .page | relURL }}">Explorer en ligne</a>
         <a class="btn small ghost" href="{{ .lien }}" target="_blank" rel="noopener">Ouvrir dans Colab</a>
         {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>.ipynb</a>{{ end }}
+      </div>
+      {{- else if .pdf }}
+      <div class="row tile-btns">
+        <a class="btn small" href="{{ .pdf | relURL }}" target="_blank" rel="noopener">Lire le PDF</a>
+        {{ with .doi }}<a class="btn small ghost" href="{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
       </div>
       {{- else }}
       <a class="btn small" href="{{ .lien }}" target="_blank" rel="noopener">C'est parti</a>
