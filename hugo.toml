@@ -29,4 +29,4 @@ enableRobotsTXT = true
   helloasso = "https://www.helloasso.com/associations/micado/boutiques/boutique-micado"
   # Clé Web3Forms des formulaires du site (web3forms.com), créée avec l'adresse email ci-dessus : les envois arrivent à cette adresse.
   # Vide : « Envoyer » ouvre la messagerie du visiteur, avec le message prérempli.
-  web3forms_key = ""
+  web3forms_key = "56968187-d332-4214-ad32-545f078ea472"
