@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: "5 0 1 * *"   # le 1er du mois : republie le site sans les codes provisoires échus
 
 permissions:
   contents: read
@@ -38,6 +40,11 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+
+      - name: Retirer les codes d'accès échus
+        run: |
+          jq --arg jour "$(TZ=Europe/Paris date +%F)" '.acces |= map(select(.fin == "" or .fin >= $jour))' static/acces/formation.json > "$RUNNER_TEMP/formation.json"
+          mv "$RUNNER_TEMP/formation.json" static/acces/formation.json
 
       - name: Build
         env:

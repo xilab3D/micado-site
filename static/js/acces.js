@@ -7,13 +7,18 @@
   const dire = t => { err.textContent = t; err.hidden = false; };
   const memo = { lire() { try { return localStorage.getItem(CLE); } catch (e) { return null; } }, ecrire(v) { try { v ? localStorage.setItem(CLE, v) : localStorage.removeItem(CLE); } catch (e) { /* stockage refusé : le code sera redemandé */ } } };
 
-  async function ouvrir(code) { // rend le contenu déchiffré, ou null si le code est mauvais
+  async function ouvrir(code) { // rend { contenu }, { fini: date } pour un code provisoire échu, ou null si le code est mauvais
     const r = await fetch(fichier); if (!r.ok) throw new Error(r.status);
     const d = await r.json();
     const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
     const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(d.salt), iterations: d.it, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    let clair; try { clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(d.iv) }, k, b64(d.ct)); } catch (e) { return null; }
-    return JSON.parse(new TextDecoder().decode(clair));
+    for (const a of d.acces) { // chaque code ouvre sa propre copie de la clé du contenu
+      let cle; try { cle = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(a.iv), additionalData: new TextEncoder().encode(a.fin) }, k, b64(a.cle)); } catch (e) { continue; }
+      if (a.fin && Date.now() > new Date(a.fin + 'T23:59:59').getTime()) return { fini: new Date(a.fin + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) };
+      const kc = await crypto.subtle.importKey('raw', cle, 'AES-GCM', false, ['decrypt']);
+      return { contenu: JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(d.iv) }, kc, b64(d.ct)))) };
+    }
+    return null;
   }
   async function afficher(contenu) {
     if (!page) { document.getElementById('acces-ok').hidden = false; form.hidden = true; return; }
@@ -30,9 +35,10 @@
     if (!(window.crypto && crypto.subtle)) { dire('Votre navigateur ne permet pas d’ouvrir ces pages. Essayez avec un navigateur récent.'); return; }
     btn.disabled = true; btn.textContent = 'Ouverture…'; err.hidden = true;
     try {
-      const contenu = await ouvrir(code);
-      if (contenu) { memo.ecrire(code); await afficher(contenu); }
-      else { memo.ecrire(null); dire(auto ? 'Le code enregistré n’est plus valable : il est renouvelé chaque année. Saisissez le nouveau code.' : 'Code inconnu. Vérifiez-le : il est renouvelé chaque année.'); }
+      const r = await ouvrir(code);
+      if (r && r.contenu) { memo.ecrire(code); await afficher(r.contenu); }
+      else if (r) { memo.ecrire(null); dire('Ce code provisoire n’est plus valable : il a pris fin le ' + r.fini + '.'); }
+      else { memo.ecrire(null); dire(auto ? 'Le code enregistré n’est plus valable : demandez le nouveau à MICADO, puis saisissez-le.' : 'Code inconnu ou qui n’est plus valable. Vérifiez-le, ou demandez-en un nouveau à MICADO.'); }
     } catch (e) { console.error(e); dire('La page n’a pas pu être chargée. Vérifiez votre connexion, puis réessayez.'); }
     btn.disabled = false; btn.textContent = 'Ouvrir';
   }

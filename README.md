@@ -44,13 +44,14 @@ Les réglages de chaque page (titre, emplacement des encadrés interactifs, sort
 
 ## Prototypes de formation (réservés aux abonnés)
 
-Les trois supports de formation s'ouvrent avec un code d'accès. Leurs sources en clair et le code (`prive/code-acces.txt`)
+Les trois supports de formation s'ouvrent avec un code d'accès. Leurs sources en clair et le code (`prive/codes.json`)
 sont dans `prive/`, **jamais envoyé sur GitHub** : ce dossier n'existe que sur le poste, à sauvegarder à part.
 Le site ne publie que `static/acces/formation.json`, chiffré.
 
 ```bash
 python3 scripts/chiffrer_formation.py                  # après une modification dans prive/ ou dans les gabarits
 python3 scripts/chiffrer_formation.py --nouveau-code   # chaque année : nouveau code, l'ancien ne fonctionne plus
+python3 scripts/chiffrer_formation.py --provisoire 2027-01-31   # code provisoire en plus, valable jusqu'à cette date incluse
 ```
 
 Le classeur Excel du portique se régénère avec `prive/scripts/classeur_portique.py` puis `classeur_valeurs.py`.
