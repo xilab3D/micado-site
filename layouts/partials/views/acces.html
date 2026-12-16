@@ -1,0 +1,27 @@
+{{- /* Page protégée par le code des abonnés. Avec « acces: <slug> », le code ouvre ce prototype ; sans, c'est la page générale du code. */ -}}
+<section class="pagehead nb-head"><div class="wrap">
+  <a class="back" href="{{ "prototypes/" | relURL }}">← Tous les prototypes</a>
+  <span class="tag">Réservé aux abonnés MICADO</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Params.chapeau | default .Description }}</p>
+</div></section>
+<section class="tight"><div class="wrap contact-grid">
+  <div class="card white-card">
+    <h3>Saisir mon code</h3>
+    <form class="cform" id="acces-form" novalidate data-base="{{ "" | relURL }}" data-page="{{ .Params.acces }}" data-fichier="{{ "acces/formation.json" | relURL }}?v={{ substr (readFile "static/acces/formation.json" | md5) 0 8 }}">
+      <label>Code d'accès<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MICADO-XXXXX-XXXXX"></label>
+      <span class="err" role="alert" hidden></span>
+      <div class="row"><button type="submit" class="btn">Ouvrir</button></div>
+      <p class="small">Le même code ouvre tous les prototypes réservés. Il est gardé dans votre navigateur : vous ne le saisissez qu'une fois.</p>
+    </form>
+    <p id="acces-ok" hidden><b>Votre code est valable.</b> Vos prototypes sont ci-dessous.</p>
+  </div>
+  <div class="card navy-card">
+    <h3>Pas encore de code ?</h3>
+    <p>Le code est remis aux abonnés de MICADO et renouvelé chaque année.</p>
+    <p>Ces prototypes sont aussi utilisés dans des formations plus complètes : contactez-nous pour en suivre une.</p>
+    <div class="row"><a class="btn pink" href="{{ "forfaits/" | relURL }}">S'abonner</a> <a class="btn outline-light" href="{{ "contact/" | relURL }}">Demander mon code</a></div>
+  </div>
+</div></section>
+{{ if not .Params.acces }}<div id="acces-fiches"></div>{{ end }}
+<script src="{{ "js/acces.js" | relURL }}?v={{ substr (readFile "static/js/acces.js" | md5) 0 8 }}" defer></script>

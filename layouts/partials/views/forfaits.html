@@ -1,0 +1,27 @@
+<section class="pagehead center"><div class="wrap">
+  <h1>Choisissez votre forfait</h1>
+  <p>Prix en HT</p>
+</div></section>
+<section class="cream curve plans-sec"><div class="wrap">
+  <div class="plans">
+    {{- range site.Data.forfaits }}
+    <article class="plan{{ if .populaire }} pop{{ end }}">
+      {{ if .populaire }}<span class="badge">Populaire</span>{{ end }}
+      <div class="plan-head">
+        <h3>{{ .nom }}</h3>
+        <div class="price"><sup>€</sup>{{ .prix }}</div>
+        {{ with .periode }}<div class="per">{{ . }}</div>{{ end }}
+        <div class="cible">{{ .cible }}</div>
+        {{ with .note }}<div class="note">{{ . }}</div>{{ end }}
+        <a class="btn green wide" href="{{ site.Params.helloasso }}" target="_blank" rel="noopener">Sélectionner</a>
+      </div>
+      <ul>{{ range .inclus }}<li>{{ . }}</li>{{ end }}</ul>
+    </article>
+    {{- end }}
+  </div>
+  <div class="notes">
+    <p>(1) Vous bénéficiez d'un accès privilégié aux notifications 48 h avant les autres adhérents dans l'espace « Pour vous aider ». Cet espace permet à toute personne extérieure de solliciter un service, une aide ou un conseil sur une thématique précise, vous offrant ainsi la possibilité d'intervenir en priorité.</p>
+    <p>(2) Donne le droit de participer à l'organisation d'un ou plusieurs ateliers de travail, en contribuant activement au choix des thèmes et au déroulement des sessions.</p>
+    <p>(3) La participation aux instances signifie que l'abonné obtient le droit de participer à l'assemblée générale de l'association et de prendre part aux décisions qui y sont discutées.</p>
+  </div>
+</div></section>

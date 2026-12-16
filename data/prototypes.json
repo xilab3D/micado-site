@@ -1,0 +1,152 @@
+[
+  {
+    "type": "Notebook",
+    "titre": "Qualité d'un maillage : les notions de base",
+    "image": "at-simulation.png",
+    "texte": "Les bases à connaître avant de réaliser un maillage : aspect ratio, angle minimum, skewness. Un triangle à déformer et trois maillages à comparer en direct.",
+    "page": "prototypes/qualite-maillage/",
+    "ipynb": "notebooks/qualite-maillage.ipynb",
+    "accueil": 7,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Notebook",
+    "titre": "L'optimisation de maillage avec la méthode Richardson",
+    "image": "pr-maillage-richardson.png",
+    "texte": "Un bon maillage n'est pas un maillage extrêmement fin mais un maillage optimisé. Convergence de maillage, ordre apparent, extrapolation de Richardson et indice de convergence (GCI), avec un calculateur en ligne.",
+    "page": "prototypes/convergence-richardson/",
+    "ipynb": "notebooks/convergence-richardson.ipynb",
+    "accueil": 10,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Étude",
+    "titre": "Étude paramétrique d'une cornière (L-bracket) en acier S235",
+    "image": "pr-lbracket.png",
+    "texte": "Étude éléments finis paramétrique sous CalculiX : hypercube latin, balayage de 50 designs et front de Pareto masse / contrainte. Avec un comparateur interactif Monte-Carlo / hypercube latin.",
+    "page": "prototypes/lbracket-pareto/",
+    "bouton": "Lire l'étude",
+    "accueil": 8,
+    "categorie": "Études et cas d'usage"
+  },
+  {
+    "type": "Notebook",
+    "titre": "Décoder le post-traitement EF",
+    "image": "pr-posttraitement.png",
+    "texte": "Comment un visualisateur de post-calcul (comme ParaView) transforme-t-il des données brutes de simulation en un rendu compréhensible ? Déformée, magnitude, Von Mises et fonctions de forme sur un triangle.",
+    "page": "prototypes/post-traitement-ef/",
+    "ipynb": "notebooks/post-traitement-ef.ipynb",
+    "accueil": 13,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Note de veille",
+    "titre": "Tout comprendre sur les PINNs : bibliographie et écosystème logiciel",
+    "image": "pr-pinns.png",
+    "texte": "Veille R&D sur les réseaux de neurones informés par la physique : 35 références scientifiques classées par thème, écosystème logiciel, et remarques complémentaires de l'Atelier IA.",
+    "pdf": "docs/note-technique-pinns.pdf",
+    "page": "prototypes/veille-pinns/",
+    "statique": true,
+    "bouton": "Lire la note",
+    "accueil": 17,
+    "categorie": "Veille et articles"
+  },
+  {
+    "type": "Article scientifique",
+    "titre": "A two-step parametric generative method for heat exchangers design in additive manufacturing",
+    "image": "pr-echangeurs.png",
+    "texte": "Ning Li, Jean-Michel Hugo, Damien Serret, Yicha Zhang, Samuel Gomes. Yicha Zhang nous partage cet article qu'il a co-écrit.",
+    "pdf": "docs/li-zhang-2022-echangeurs-generatif-fa.pdf",
+    "doi": "https://doi.org/10.1016/j.procir.2022.05.286",
+    "credit": "Procedia CIRP 109 (2022) 508–512 · Open access, licence CC BY-NC-ND 4.0",
+    "accueil": 18,
+    "categorie": "Veille et articles"
+  },
+  {
+    "type": "Cas d'usage",
+    "titre": "Le défi Thales Alenia Space",
+    "image": "pr-thales.png",
+    "texte": "Optimiser une famille de ferrures d'antennes satellite en s'appuyant sur Cognitive Design System.",
+    "pdf": "docs/cognitive-design-systems-thales.pdf",
+    "accueil": 15,
+    "categorie": "Études et cas d'usage"
+  },
+  {
+    "type": "Veille scientifique",
+    "titre": "Scan 3D vers CAO : les enjeux de l'hybridation pour la simulation",
+    "image": "pr-scan3d.png",
+    "texte": "État de l'art scientifique et technique de la reconstruction CAO à partir de nuages de points, réalisé pour l'atelier (juin 2026).",
+    "pdf": "docs/etat-de-l-art-scan3d-cao-2026.pdf",
+    "accueil": 16,
+    "categorie": "Veille et articles"
+  },
+  {
+    "type": "Expérimentation",
+    "titre": "Piloter la CAO avec l'IA : exemple avec Claude et Rhino 3D",
+    "image": "pr-rhino.png",
+    "texte": "Expérimentations de modélisation paramétrique pilotée par Claude, via le serveur MCP RhinoMCP.",
+    "pdf": "docs/rhinomcp-guide-micado.pdf",
+    "accueil": 14,
+    "categorie": "Études et cas d'usage"
+  },
+  {
+    "type": "Notebook",
+    "titre": "La méthode des éléments finis pas à pas en 1D",
+    "image": "pr-ef1d.png",
+    "page": "prototypes/elements-finis-1d/",
+    "ipynb": "notebooks/elements-finis-1d.ipynb",
+    "texte": "De l'équation différentielle au solveur : forme faible, fonctions chapeaux, assemblage, conditions aux limites. Le solveur de barre tourne dans la page, avec l'étude de convergence en h².",
+    "accueil": 9,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Notebook",
+    "titre": "Bien lire un calcul éléments finis : contraintes, Von Mises et pièges classiques",
+    "image": "pr-contraintes.png",
+    "page": "prototypes/analyse-contraintes/",
+    "ipynb": "notebooks/analyse-contraintes.ipynb",
+    "texte": "Tenseur des contraintes, cercle de Mohr, critères de Von Mises, Tresca et Rankine, plaque trouée de Kirsch, sauts aux nœuds et singularités. Avec un cercle de Mohr et une plaque trouée interactifs.",
+    "accueil": 6,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Notebook",
+    "titre": "Optimisation topologique 2D : la méthode SIMP",
+    "image": "pr-simp.png",
+    "page": "prototypes/optimisation-topologique-simp/",
+    "ipynb": "notebooks/optimisation-topologique-simp.ipynb",
+    "texte": "Loi SIMP, compliance, critères d'optimalité et filtre anti-damier. La poutre MBB s'optimise en direct dans votre navigateur : changez le volume, la pénalisation et le rayon de filtre.",
+    "accueil": 1,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Notebook",
+    "titre": "Visualisation de résultats éléments finis : du nœud à l'image (C3D8)",
+    "image": "pr-c3d8.png",
+    "page": "prototypes/visualisation-c3d8/",
+    "ipynb": "notebooks/visualisation-c3d8.ipynb",
+    "texte": "Poutre cantilever en hexaèdres C3D8 : valeurs aux nœuds, fonctions de forme, moyennation nodale des contraintes, export VTU et CalculiX. Avec une coupe interactive de la poutre déformée.",
+    "accueil": 11,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Notebook",
+    "titre": "Comprendre les PINNs : l'équation de la chaleur 1D",
+    "image": "pr-pinn.png",
+    "page": "prototypes/pinn-chaleur-1d/",
+    "ipynb": "notebooks/pinn-chaleur-1d.ipynb",
+    "texte": "Un réseau de neurones informé par la physique résout l'équation de la chaleur sans maillage ni données. Entraînez un mini-PINN dans votre navigateur et comparez-le à la solution analytique.",
+    "accueil": 2,
+    "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Notebook",
+    "titre": "DeepXDE : premier pas vers les PINNs",
+    "image": "pr-deepxde.png",
+    "page": "prototypes/deepxde-dataset/",
+    "ipynb": "notebooks/deepxde-dataset.ipynb",
+    "texte": "Apprendre une fonction depuis un jeu de données, puis passer à un vrai PINN (équation de Poisson). Les deux réseaux s'entraînent en direct dans la page.",
+    "accueil": 12,
+    "categorie": "Notebooks interactifs"
+  }
+]

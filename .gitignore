@@ -1,0 +1,6 @@
+public/
+resources/
+.hugo_build.lock
+.DS_Store
+# supports de formation en clair et code d'accès : jamais sur GitHub (dépôt public)
+prive/

@@ -1,0 +1,29 @@
+{{- $v := .Params.vue -}}
+{{- $nav := slice
+  (dict "v" "services" "t" "Nos services" "u" "nos-services/" "sub" (slice
+    (dict "t" "Prototypes" "u" "prototypes/") (dict "t" "Ressources" "u" "ressources/") (dict "t" "Pour vous aider" "u" "pour-vous-aider/") (dict "t" "Outils" "u" "outils/") (dict "t" "Zone d'échanges" "u" "zone-echanges/") (dict "t" "Webinaires" "u" "webinaires/")))
+  (dict "v" "ateliers" "t" "Ateliers" "u" "ateliers/")
+  (dict "v" "forfaits" "t" "Forfaits" "u" "forfaits/")
+  (dict "v" "histoire" "t" "Notre histoire" "u" "notre-histoire/")
+  (dict "v" "evenements" "t" "Évènements" "u" "evenements/")
+-}}
+<header class="top"><div class="wrap">
+  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Association Française MICADO, accueil">
+    <img src="{{ "img/logo-micado.png" | relURL }}" width="1322" height="822" alt="MICADO">
+    <span>Association Française MICADO</span>
+  </a>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="main" id="nav" aria-label="Navigation principale">
+    <ul>
+    {{- range $nav }}
+      <li{{ with .sub }} class="has-sub"{{ end }}>
+        <a href="{{ .u | relURL }}"{{ if eq $v .v }} aria-current="page"{{ end }}>{{ .t }}</a>
+        {{- with .sub }}
+        <ul class="sub">{{ range . }}<li><a href="{{ .u | relURL }}">{{ .t }}</a></li>{{ end }}</ul>
+        {{- end }}
+      </li>
+    {{- end }}
+    </ul>
+    <a class="btn green" href="{{ "contact/" | relURL }}"{{ if eq $v "contact" }} aria-current="page"{{ end }}>Nous contacter</a>
+  </nav>
+</div></header>

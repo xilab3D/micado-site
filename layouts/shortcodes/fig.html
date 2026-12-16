@@ -1,0 +1,1 @@
+<figure class="nb-fig"><img src="{{ .Get 0 | relURL }}" alt="{{ with .Get 1 }}{{ . }}{{ else }}Figure{{ end }}" loading="lazy">{{ with .Get 1 }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

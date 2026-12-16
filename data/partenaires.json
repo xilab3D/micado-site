@@ -1,0 +1,19 @@
+{
+  "sponsors": [
+    {"nom": "CoreTechnologie", "logo": "sp-coretechnologie.png", "url": "http://www.coretechnologie.com/", "grand": true},
+    {"nom": "CFD Numerics", "logo": "sp-cfdnumerics.png", "url": "http://www.cfd-numerics.com/", "grand": true},
+    {"nom": "SoftPower", "logo": "sp-softpower.png", "url": "https://softpower-sas.fr/"},
+    {"nom": "Xilab", "logo": "sp-xilab.png", "url": "https://www.xilab.tech/"},
+    {"nom": "CADSIM3D", "logo": "sp-cadsim3d.png", "url": "https://www.cadsim3d.com/"},
+    {"nom": "Veyos Industrie", "logo": "sp-veyos.png", "url": "https://veyos-industrie.fr/"}
+  ],
+  "clients": [
+    {"nom": "Altair", "logo": "cl-altair.png"},
+    {"nom": "CoreTechnologie", "logo": "cl-coretechnologie.png"},
+    {"nom": "Simcon", "logo": "cl-simcon.jpg"},
+    {"nom": "BYA", "logo": "cl-bya.png"}
+  ],
+  "experts": [
+    {"nom": "Mohammed Masmoudi", "role": "Président d'ADAGOS", "domaines": "Intelligence artificielle parcimonieuse, contrôle, optimisation, construction de modèles réduits, simulation. Énergies renouvelables, stockage d'énergie, nucléaire, antennes, radars."}
+  ]
+}

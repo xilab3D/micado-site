@@ -1,0 +1,8 @@
+[
+  {"titre": "Ressources", "image": "srv-ressources.jpg", "lien": "ressources/", "texte": "Véritable centre de ressources produites par des experts MICADO : formations, documents techniques (cours, TP), base de cas, articles sur les thèmes historiques de MICADO.", "liste": ["La CAO", "La simulation numérique", "La fabrication additive", "Le PLM", "L'IA…"]},
+  {"titre": "Pour vous aider", "image": "srv-aide.jpg", "lien": "pour-vous-aider/", "texte": "Vous cherchez un expert, un document, un webinaire ? Vous avez un besoin métier : cahier des charges, question technique ?"},
+  {"titre": "Outils", "image": "srv-outils.jpg", "lien": "outils/", "texte": "MICADO met à disposition un ensemble d'outils d'auto-évaluation permettant aux entreprises et bureaux d'études de se situer par rapport aux pratiques existantes dans le domaine de l'ingénierie numérique et du PLM."},
+  {"titre": "Zone d'échanges", "image": "srv-echanges.jpg", "lien": "zone-echanges/", "texte": "Rejoignez des forums d'échanges sur des thématiques de l'ingénierie numérique. Discutez et échangez avec des acteurs du milieu."},
+  {"titre": "Webinaires", "image": "srv-webinaires.jpg", "lien": "webinaires/", "texte": "Dans une volonté de partager son expertise et de créer des espaces d'échanges, MICADO propose régulièrement des webinaires consacrés aux grandes thématiques de l'ingénierie numérique."},
+  {"titre": "Certification MICADO", "image": "processus-expert.png", "lien": "nos-services/#certification", "texte": "Un programme de certification pour les professionnels de l'ingénierie numérique, reconnu par une communauté d'expertise."}
+]

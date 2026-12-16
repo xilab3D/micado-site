@@ -1,0 +1,2 @@
+<div class="pdf-embed"><iframe src="{{ .Get 0 | relURL }}#view=FitH" title="{{ with .Get 1 }}{{ . }}{{ else }}Document PDF{{ end }}" loading="lazy"></iframe></div>
+<p class="small">Le lecteur intégré ne s'affiche pas ? <a href="{{ .Get 0 | relURL }}" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a>.</p>
