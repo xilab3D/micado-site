@@ -44,7 +44,7 @@ Les réglages de chaque page (titre, emplacement des encadrés interactifs, sort
 
 ## Prototypes de formation (réservés aux abonnés)
 
-Les supports de formation n'apparaissent sur le site et ne s'ouvrent qu'avec un code d'accès. Leurs fiches (`prive/fiches.json`), leurs sources en clair et le code (`prive/code-acces.txt`)
+Les trois supports de formation s'ouvrent avec un code d'accès. Leurs sources en clair et le code (`prive/code-acces.txt`)
 sont dans `prive/`, **jamais envoyé sur GitHub** : ce dossier n'existe que sur le poste, à sauvegarder à part.
 Le site ne publie que `static/acces/formation.json`, chiffré.
 

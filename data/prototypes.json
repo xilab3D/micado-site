@@ -148,5 +148,35 @@
     "texte": "Apprendre une fonction depuis un jeu de données, puis passer à un vrai PINN (équation de Poisson). Les deux réseaux s'entraînent en direct dans la page.",
     "accueil": 12,
     "categorie": "Notebooks interactifs"
+  },
+  {
+    "type": "Support de formation",
+    "titre": "Du maillage aux résultats : un calcul par éléments finis en 8 étapes",
+    "image": "pr-processus.png",
+    "page": "prototypes/processus-elements-finis/",
+    "texte": "Tout le processus d'un calcul suivi sur un seul cas, une plaque encastrée : maillage, matrice élémentaire, assemblage, chargement, conditions aux limites, résolution, contraintes et analyse des résultats.",
+    "accueil": 3,
+    "categorie": "Supports de formation",
+    "abonnes": true
+  },
+  {
+    "type": "Support de formation",
+    "titre": "Barre en traction : premier calcul par éléments finis",
+    "image": "pr-barre.png",
+    "page": "prototypes/barre-traction/",
+    "texte": "Un barreau à deux tronçons tiré par 1 000 N, modélisé par deux éléments : matrices de rigidité élémentaires, assemblage, forces, déplacements et résolution, en cinq étapes à dévoiler une à une.",
+    "accueil": 4,
+    "categorie": "Supports de formation",
+    "abonnes": true
+  },
+  {
+    "type": "Support de formation",
+    "titre": "Poutres : fonctions de forme et assemblage d'un portique",
+    "image": "pr-portique.png",
+    "page": "prototypes/portique-poutres/",
+    "texte": "Interpoler un déplacement avec les fonctions de forme d'une barre, puis dérouler tout le calcul d'un portique en poutres : matrices élémentaires, assemblage, conditions aux limites, déplacements, efforts et déformée, recalculés en direct et dévoilés étape par étape en mode exercice.",
+    "accueil": 5,
+    "categorie": "Supports de formation",
+    "abonnes": true
   }
 ]

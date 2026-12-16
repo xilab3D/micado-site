@@ -1,7 +1,7 @@
 {{- /* Les fiches sont rangées par rubrique (champ « categorie » de data/prototypes.json), dans l'ordre ci-dessous. */ -}}
 {{- $rubriques := slice
   (dict "nom" "Notebooks interactifs" "id" "notebooks" "texte" "Des notebooks Jupyter à lire et à manipuler directement dans le navigateur, puis à télécharger.")
-  (dict "nom" "Supports de formation" "id" "formation" "texte" "Les bases de la simulation numérique, pas à pas : le processus de calcul, puis deux exercices à refaire à la main.")
+  (dict "nom" "Supports de formation" "id" "formation" "texte" "Les bases de la simulation numérique, pas à pas : le processus de calcul, puis deux exercices à refaire à la main. Réservés aux abonnés de MICADO, avec un code d'accès.")
   (dict "nom" "Études et cas d'usage" "id" "etudes" "texte" "Des études complètes et des retours d'expérience.")
   (dict "nom" "Veille et articles" "id" "veille" "texte" "Notes de veille, états de l'art et articles scientifiques.")
 -}}
@@ -10,13 +10,11 @@
   <p>Les prototypes sont des démonstrateurs de concepts présentés de manière pédagogique et démonstrative. Ils sont développés par les ateliers de MICADO.</p>
   <a class="btn ghost" href="{{ "docs/les-protos-de-micado.pdf" | relURL }}" target="_blank" rel="noopener">En savoir plus sur les prototypes (PDF)</a>
   <nav class="rubriques" aria-label="Rubriques">
-    {{- range $rubriques }}{{ $r := . }}
-    {{- with len (where site.Data.prototypes "categorie" .nom) }}
-    <a href="#{{ $r.id }}">{{ $r.nom }} <b>{{ . }}</b></a>
-    {{- end }}
+    {{- range $rubriques }}
+    <a href="#{{ .id }}">{{ .nom }} <b>{{ len (where site.Data.prototypes "categorie" .nom) }}</b></a>
     {{- end }}
   </nav>
-  <aside class="formation-note abonnes" id="acces-note" role="note"><b>D'autres prototypes sont réservés aux abonnés de MICADO.</b> Ils s'ouvrent avec un code d'accès, renouvelé chaque année. <a href="{{ "acces-formation/" | relURL }}">Saisir mon code</a> · <a href="{{ "forfaits/" | relURL }}">S'abonner</a></aside>
+  <aside class="formation-note abonnes" role="note"><b>D'autres prototypes sont réservés aux abonnés de MICADO.</b> Ils s'ouvrent avec un code d'accès, renouvelé chaque année. <a href="{{ "acces-formation/" | relURL }}">Saisir mon code</a> · <a href="{{ "forfaits/" | relURL }}">S'abonner</a></aside>
 </div></section>
 {{- range $rubriques }}
 {{- $fiches := where site.Data.prototypes "categorie" .nom }}
@@ -38,9 +36,9 @@
       {{ with .credit }}<p class="small">{{ . }}</p>{{ end }}
       <div class="tile-foot">
       {{- if .page }}
-      {{ if not .statique }}<span class="tag live">Version interactive</span>{{ end }}
+      {{ if not .statique }}<span class="tag live">Version interactive</span>{{ end }}{{ if .abonnes }} <span class="tag abo">Abonnés</span>{{ end }}
       <div class="row tile-btns">
-        <a class="btn small" href="{{ .page | relURL }}">{{ .bouton | default "Explorer en ligne" }}</a>
+        <a class="btn small" href="{{ .page | relURL }}">{{ if .abonnes }}Ouvrir avec mon code{{ else }}{{ .bouton | default "Explorer en ligne" }}{{ end }}</a>
         {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>Télécharger .ipynb</a>{{ end }}
         {{ with .pdf }}<a class="btn small ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">PDF</a>{{ end }}
         {{ with .xlsx }}<a class="btn small ghost" href="{{ . | relURL }}?v={{ substr (readFile (printf "static/%s" .) | md5) 0 8 }}" download>Classeur Excel</a>{{ end }}
@@ -59,9 +57,5 @@
   {{- end }}
   </div>
 </div></section>
-{{- else }}
-{{- /* Rubrique réservée aux abonnés : static/js/acces.js y place les fiches quand un code valable est enregistré. */ -}}
-<div id="acces-fiches" data-base="{{ "" | relURL }}" data-fichier="{{ "acces/formation.json" | relURL }}?v={{ substr (readFile "static/acces/formation.json" | md5) 0 8 }}"></div>
-<script src="{{ "js/acces.js" | relURL }}?v={{ substr (readFile "static/js/acces.js" | md5) 0 8 }}" defer></script>
 {{- end }}
 {{- end }}

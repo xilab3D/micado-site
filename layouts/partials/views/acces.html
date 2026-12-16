@@ -12,9 +12,12 @@
       <label>Code d'accès<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MICADO-XXXXX-XXXXX"></label>
       <span class="err" role="alert" hidden></span>
       <div class="row"><button type="submit" class="btn">Ouvrir</button></div>
-      <p class="small">Le même code ouvre tous les prototypes réservés. Il est gardé dans votre navigateur : vous ne le saisissez qu'une fois.</p>
+      <p class="small">Le même code ouvre tous les prototypes de formation. Il est gardé dans votre navigateur : vous ne le saisissez qu'une fois.</p>
     </form>
-    <p id="acces-ok" hidden><b>Votre code est valable.</b> Vos prototypes sont ci-dessous.</p>
+    <div id="acces-ok" hidden>
+      <p><b>Votre code est valable.</b> Vous pouvez ouvrir :</p>
+      <ul>{{ range where site.Data.prototypes "abonnes" true }}<li><a href="{{ .page | relURL }}">{{ .titre }}</a></li>{{ end }}</ul>
+    </div>
   </div>
   <div class="card navy-card">
     <h3>Pas encore de code ?</h3>
@@ -23,5 +26,4 @@
     <div class="row"><a class="btn pink" href="{{ "forfaits/" | relURL }}">S'abonner</a> <a class="btn outline-light" href="{{ "contact/" | relURL }}">Demander mon code</a></div>
   </div>
 </div></section>
-{{ if not .Params.acces }}<div id="acces-fiches"></div>{{ end }}
 <script src="{{ "js/acces.js" | relURL }}?v={{ substr (readFile "static/js/acces.js" | md5) 0 8 }}" defer></script>

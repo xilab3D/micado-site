@@ -26,21 +26,12 @@ if "--nouveau-code" in sys.argv or not CODE.exists():
     CODE.write_text(f"MICADO-{bloc()}-{bloc()}\n")
 code = CODE.read_text().strip()
 
-def prepare(t):
-    """Adresses relatives au site, images privées incluses dans la page."""
-    for p in (PRIVE / "static/img").glob("*.png"):
-        t = re.sub(r'"[^"]*/img/' + re.escape(p.name) + '"', lambda m: '"data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() + '"', t)
-    return t.replace(f'"{PREFIXE}', '"{{BASE}}')
-
-
 # construction du site complet dans un dossier temporaire, pages privées comprises
 with tempfile.TemporaryDirectory() as tmp:
     src, out = pathlib.Path(tmp) / "src", pathlib.Path(tmp) / "out"
     shutil.copytree(RACINE, src, ignore=shutil.ignore_patterns(".git", "public", "resources", "prive"))
     for d in ("content", "static"):
         shutil.copytree(PRIVE / d, src / d, dirs_exist_ok=True)
-    fiches = src / "data/prototypes.json"
-    fiches.write_text(json.dumps(json.loads(fiches.read_text()) + json.loads((PRIVE / "fiches.json").read_text()), ensure_ascii=False))
     subprocess.run(["hugo", "--quiet", "-s", str(src), "-d", str(out), "--baseURL", "https://exemple.fr" + PREFIXE], check=True)
     contenu = {"pages": {}, "fichiers": {}}
     for slug in PAGES:
@@ -52,11 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
             scripts.append({"code": (PRIVE / "static/js/labs" / nom).read_text()} if nom in LABS_PRIVES else {"src": m[1].replace(PREFIXE, "{{BASE}}", 1)})
         t = re.sub(r"<script\b.*?</script>", "", t, flags=re.S)
         assert "nb-body" in t and scripts, slug
-        contenu["pages"][slug] = {"html": prepare(t), "scripts": scripts}
-    t = (out / "prototypes/index.html").read_text()
-    i = t.index('<section class="rubrique" id="formation">')
-    contenu["fiches"] = prepare(t[i: t.index("</section>", i) + 10])
-    assert all(s in contenu["fiches"] for s in PAGES)
+        contenu["pages"][slug] = {"html": t.replace(f'"{PREFIXE}', '"{{BASE}}'), "scripts": scripts}
 for f in sorted((PRIVE / "static/docs").glob("*.xlsx")):
     contenu["fichiers"][f.name] = base64.b64encode(f.read_bytes()).decode()
 
