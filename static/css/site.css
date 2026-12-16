@@ -511,5 +511,5 @@ fieldset>.fx-aide{margin-top:-4px}
 .formation-note{display:block;max-width:820px;margin:6px 0 20px;padding:14px 18px;background:#e3f4ed;border:2px solid var(--green);border-radius:12px;color:var(--navy);font-size:1rem;line-height:1.5}
 .formation-note a{color:var(--navy);font-weight:700;text-decoration:underline}
 .formation-note.abonnes{margin:24px 0 0}
-.tag.abo{background:var(--navy);color:#fff}
+.tag.abo{background:var(--green);color:#fff}
 .navy-card .btn.pink{color:var(--navy);text-shadow:none}

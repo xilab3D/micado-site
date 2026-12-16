@@ -33,7 +33,7 @@
       <a class="pcard" href="{{ $href }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>
         <span class="pcard-img"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy">{{ if $interactif }}<span class="lab-pill">Interactif</span>{{ end }}</span>
         <span class="pcard-body">
-          <span class="tag">{{ .type }}{{ if .abonnes }} · Abonnés{{ end }}</span>
+          <span class="tag">{{ .type }}</span>{{ if .abonnes }}<span class="tag abo">Réservé aux abonnés</span>{{ end }}
           <strong>{{ .titre }}</strong>
           <span class="btn small">{{ if $interactif }}Explorer le prototype{{ else }}Lire le document{{ end }} →</span>
         </span>

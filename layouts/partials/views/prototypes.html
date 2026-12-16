@@ -36,7 +36,7 @@
       {{ with .credit }}<p class="small">{{ . }}</p>{{ end }}
       <div class="tile-foot">
       {{- if .page }}
-      {{ if not .statique }}<span class="tag live">Version interactive</span>{{ end }}{{ if .abonnes }} <span class="tag abo">Abonnés</span>{{ end }}
+      {{ if not .statique }}<span class="tag live">Version interactive</span>{{ end }}{{ if .abonnes }} <span class="tag abo">Réservé aux abonnés</span>{{ end }}
       <div class="row tile-btns">
         <a class="btn small" href="{{ .page | relURL }}">{{ if .abonnes }}Ouvrir avec mon code{{ else }}{{ .bouton | default "Explorer en ligne" }}{{ end }}</a>
         {{ with .ipynb }}<a class="btn small ghost" href="{{ . | relURL }}" download>Télécharger .ipynb</a>{{ end }}
