@@ -513,3 +513,22 @@ fieldset>.fx-aide{margin-top:-4px}
 .formation-note.abonnes{margin:24px 0 0}
 .tag.abo{background:var(--green);color:#fff}
 .navy-card .btn.pink{color:var(--navy);text-shadow:none}
+
+/* Formations */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;padding:0;margin:30px 0 0;max-width:none}
+.atouts li{background:var(--cream);border-radius:16px;padding:16px 18px;font-size:.9rem;color:var(--muted)}
+.atouts b{display:block;font:700 1rem var(--head);color:var(--green);margin-bottom:2px}
+.formations{display:grid;gap:34px}
+.fiche-f{display:grid;grid-template-columns:5fr 6fr;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.fiche-v{display:flex;align-items:center;background:var(--navy);padding:22px}
+.fiche-v svg,.tile-svg svg{display:block;width:100%;height:auto;font-family:var(--body)}
+.tile-svg{display:flex;align-items:center;background:var(--navy);aspect-ratio:16/10;overflow:hidden}
+.fiche-c{padding:32px 36px;display:flex;flex-direction:column;min-width:0}
+.fiche-c h2{font-size:1.5rem}
+.jours{list-style:none;margin:4px 0 16px;padding:0;display:grid;gap:8px}
+.jours li{display:flex;gap:14px;align-items:baseline;background:var(--cream);border-radius:12px;padding:10px 14px}
+.jours b{flex:none;font:700 .85rem var(--head);color:var(--green)}
+.prix-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0 18px;font-size:.88rem;color:var(--muted)}
+.prix-f b{display:block;font:700 1.1rem var(--head);color:var(--navy)}
+@media (max-width:900px){.fiche-f{grid-template-columns:1fr}.atouts{grid-template-columns:1fr 1fr}.fiche-c{padding:24px 22px}}
+@media (max-width:480px){.atouts{gap:10px}.atouts li{padding:12px 14px}.atouts b{font-size:.9rem}}

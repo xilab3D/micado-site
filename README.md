@@ -20,6 +20,7 @@ puis ouvrir l'adresse affichée (http://localhost:1313/micado-site/ tant que le 
 | Forfaits (prix, avantages) | `data/forfaits.json` |
 | Évènements (les dates passées disparaissent seules) | `data/evenements.json` |
 | Services | `data/services.json` |
+| Formations (page et fiches PDF) | `data/formations.json`, puis `python3 scripts/fiches_formation.py` pour refaire les PDF |
 | Sponsors 50 ans, clients, experts | `data/partenaires.json` |
 | Textes des pages | `layouts/partials/views/*.html` |
 | Titres, descriptions et adresses des pages | `content/*.md` |

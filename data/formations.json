@@ -1,0 +1,62 @@
+[
+  {
+    "code": "FL_CAL_001",
+    "visuel": "calcul",
+    "pdf": "docs/formation-simulation-numerique.pdf",
+    "titre": "Méthodologies et bonnes pratiques de simulation numérique en contexte industriel",
+    "soustitre": "Analyse par éléments finis et prédimensionnement en conception",
+    "resume": "Utiliser le calcul dès la conception, avec une méthode éprouvée pour obtenir des résultats fiables et justifiés.",
+    "jours_resume": ["Fondamentaux et méthodologie : maillage, mise en données, bases des éléments finis", "Résolution, validation et application sur vos cas"],
+    "public": "Concepteurs, ingénieurs et techniciens de bureau d'études",
+    "presentation": "Cette formation vous apprend à utiliser la simulation numérique pour analyser le comportement de vos produits dès la phase de conception. Elle combine les fondamentaux de l'analyse par éléments finis (EF) avec une démarche méthodologique éprouvée, inspirée des bonnes pratiques internationales de la simulation en ingénierie, afin de produire des résultats fiables, conservatifs et qualifiés.",
+    "points": ["Bases de l'analyse de structure et de la méthode des éléments finis", "Prédimensionnement et positionnement physique du calcul", "Mise en œuvre méthodologique complète, de la CAO à l'interprétation des résultats", "Application sur des exercices concrets"],
+    "objectifs": ["Comprendre les principes théoriques de la méthode des éléments finis et son cadre d'emploi", "Maîtriser le processus complet de mise en œuvre d'une simulation numérique", "Planifier une analyse : définir les objectifs, choisir la méthode et arbitrer entre ressources et précision", "Évaluer, valider et interpréter les résultats en lien avec les essais physiques", "Formaliser une check-list procédurale et rédiger un rapport d'analyse exploitable"],
+    "jours": [
+      { "titre": "Fondamentaux et méthodologie", "blocs": [
+        { "titre": "Mise en œuvre d'un calcul : aspects méthodologiques", "points": ["Positionnement et choix des stratégies", "Processus de mise en œuvre d'une simulation numérique", "Simulation For Design : comment structurer un problème dans le cadre de la simulation numérique", "Maillage : liaison CAO-calcul, maillage, bonnes pratiques", "Mise en données : cas de charge, conditions aux limites, matériau"] },
+        { "titre": "Bases théoriques : éléments finis", "points": ["Positionnement physique : dans quel cadre utiliser un problème en statique linéaire / non linéaire, thermomécanique, dynamique modale…", "Rappels théoriques de base de la méthode des éléments finis", "La méthode EF dans le cadre d'un calcul statique linéaire / non linéaire", "Forces et limites des différentes techniques de simulation"] },
+        { "titre": "Planification de l'analyse", "points": ["Définition claire des objectifs de l'analyse et feuille de route : choix du modèle en fonction du problème", "Arbitrage entre ressources disponibles et méthodologie retenue"] }
+      ] },
+      { "titre": "Résolution, validation et application", "blocs": [
+        { "titre": "Analyse et interprétation", "points": ["Analyse : réglages solveur et exécution du calcul", "Interprétation du calcul : qualité des données et des résultats", "Liaison avec les essais physiques"] },
+        { "titre": "Validation et qualification des résultats", "points": ["Évaluation, validation et interprétation pour des résultats sûrs", "Obtenir des résultats conservatifs, fiables et qualifiés", "Construction d'une check-list procédurale réutilisable", "Rédaction d'un rapport d'analyse clair et pédagogique"] },
+        { "titre": "Application sur des cas concrets", "points": ["Discussion sur des cas concrets des participants (fournis en amont)", "Mise en œuvre des cas sur des outils neutres (fournis par le formateur)", "Évaluation des compétences (QCM) : Certification MICADO"] }
+      ] }
+    ],
+    "formateur": { "titre": "Formation dispensée par Nicolas Gardan, XiLAB3D+", "role": "PhD / HDR · CEO de XiLAB3D+ (Jeune Entreprise Innovante en IA, simulation numérique et fabrication additive)", "texte": "Expert en simulation numérique (FEA non linéaire, CFD), jumeaux numériques et fabrication additive appliquée à l'ingénierie. Plus de 15 ans d'expertise en ingénierie numérique auprès de grands groupes, PME et TPE. Docteur et titulaire d'une HDR en ingénierie numérique." },
+    "prerequis": ["Bases en CAO volumique / surfacique et en mécanique générale", "La formation est réalisée sur l'outil CAO de l'entreprise"],
+    "modalites": ["Supports de cours fournis", "Outils fournis par le formateur pour réaliser les exercices"],
+    "note": ""
+  },
+  {
+    "code": "FL_CLA_001",
+    "visuel": "claude",
+    "pdf": "docs/formation-claude-cao-simulation.pdf",
+    "titre": "Claude pour la CAO et la simulation numérique",
+    "soustitre": "Piloter la modélisation et le calcul avec un agent IA et le protocole MCP",
+    "resume": "Confier à un agent IA la modélisation et la préparation des calculs, en gardant la maîtrise technique et la preuve des résultats.",
+    "jours_resume": ["Modélisation : MCP, text-to-cad, SolidCraft, du cahier des charges au modèle STEP", "Simulation : couplage avec CalculiX, automatisation, pilotage de calculs"],
+    "public": "Concepteurs, ingénieurs calcul et techniciens de bureau d'études",
+    "presentation": "Un agent IA comme Claude peut aujourd'hui piloter un logiciel de CAO, écrire un modèle paramétrique, lancer un maillage et un solveur, puis lire les résultats. Cette formation vous apprend à l'utiliser sur une chaîne complète, de la pièce au calcul. Chaque journée associe la pratique à une méthode : cadrer la demande, travailler par étapes, contrôler et garder une trace.",
+    "points": ["Connecter Claude à des outils de CAO et de calcul", "Une pièce fil rouge, du cahier des charges au dimensionnement", "Une grille de contrôle pour chaque journée, réutilisable en entreprise", "Application sur vos propres cas"],
+    "objectifs": ["Situer ce qu'un agent IA sait faire, et ne sait pas faire, en CAO et en calcul", "Connecter Claude à un outil de CAO par MCP, en maîtrisant les droits et les données confiées", "Produire un modèle paramétrique exploitable à partir d'un cahier des charges écrit", "Automatiser une chaîne de calcul : maillage, mise en données, résolution avec CalculiX, post-traitement", "Vérifier, tracer et justifier un résultat obtenu avec l'aide de l'IA"],
+    "jours": [
+      { "titre": "Modéliser avec Claude et MCP", "blocs": [
+        { "titre": "Méthode : cadrer le travail avec un agent", "cle": true, "points": ["Agent, skill, serveur MCP : qui fait quoi, forces et limites", "Écrire un cahier des charges exploitable : cotes, interfaces, matériau, procédé", "Avancer par étapes : plan, modèle, contrôle, correction", "Confidentialité : données transmises, droits accordés, validation humaine"] },
+        { "titre": "Modélisation par le code : text-to-cad", "points": ["Pièce paramétrique en Python (build123d), export STEP et STL", "Contrôle des dimensions, du volume et de la fabricabilité"] },
+        { "titre": "CAO pilotée par MCP : SolidCraft", "points": ["Installer le serveur MCP et le connecter à Claude", "Esquisses, fonctions, paramètres, assemblage et mise en plan", "Panorama des connecteurs des autres logiciels de CAO"] },
+        { "titre": "Atelier fil rouge", "points": ["Du cahier des charges au modèle STEP vérifié", "Construction de la grille de contrôle CAO"] }
+      ] },
+      { "titre": "Simuler, automatiser, piloter le calcul", "blocs": [
+        { "titre": "Méthode : garder la maîtrise du calcul", "cle": true, "points": ["L'agent prépare et pilote, le solveur calcule, l'ingénieur valide", "Écrire les hypothèses, les cas de charge et les critères avant le calcul", "Vérifier : équilibre, ordre de grandeur, convergence du maillage"] },
+        { "titre": "Couplage avec CalculiX", "points": ["Du modèle STEP au maillage, puis au fichier de calcul", "Lancer et suivre le solveur depuis Claude, par skill ou par MCP", "Lire les résultats et diagnostiquer un calcul qui échoue"] },
+        { "titre": "Automatisation et pilotage", "points": ["Boucle CAO-calcul et étude paramétrique", "Comparaison de variantes et aide au choix", "Capitaliser : un skill d'entreprise et un rapport traçable"] },
+        { "titre": "Atelier et évaluation", "points": ["Dimensionner la pièce du jour 1, puis les cas des participants", "Évaluation des compétences (QCM) : Certification MICADO"] }
+      ] }
+    ],
+    "formateur": { "titre": "Formation dispensée par un expert certifié MICADO", "role": "", "texte": "Les formations MICADO sont réalisées par des experts certifiés par l'association, en CAO, en simulation numérique et en IA appliquée à l'ingénierie." },
+    "prerequis": ["Bases en CAO volumique et en mécanique générale", "Notions d'éléments finis recommandées (formation FL_CAL_001 ou équivalent)", "Un ordinateur avec les droits d'installation et un compte Claude ; la configuration est précisée avant la formation"],
+    "modalites": ["Supports de cours, modèles et scripts fournis", "Exercices sur des outils libres : text-to-cad, SolidCraft, CalculiX"],
+    "note": "Les outils évoluent vite : les versions utilisées sont confirmées avant chaque session. Claude est une marque d'Anthropic. Cette formation est indépendante des éditeurs cités."
+  }
+]

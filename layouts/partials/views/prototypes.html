@@ -14,14 +14,14 @@
     <a href="#{{ .id }}">{{ .nom }} <b>{{ len (where site.Data.prototypes "categorie" .nom) }}</b></a>
     {{- end }}
   </nav>
-  <aside class="formation-note abonnes" role="note"><b>D'autres prototypes sont réservés aux abonnés de MICADO.</b> Ils s'ouvrent avec un code d'accès, renouvelé chaque année. <a href="{{ "acces-formation/" | relURL }}">Saisir mon code</a> · <a href="{{ "forfaits/" | relURL }}">S'abonner</a></aside>
+  <aside class="formation-note abonnes" role="note"><b>D'autres prototypes sont réservés aux abonnés de MICADO.</b> Ils s'ouvrent avec un code d'accès, renouvelé chaque année. <a href="{{ "acces-formation/" | relURL }}">Saisir mon code</a> · <a href="{{ "forfaits/" | relURL }}">S'abonner</a> · <a href="{{ "formations/" | relURL }}">Voir les formations</a></aside>
 </div></section>
 {{- range $rubriques }}
 {{- $fiches := where site.Data.prototypes "categorie" .nom }}
 {{- if $fiches }}
 <section class="rubrique" id="{{ .id }}"><div class="wrap">
   <h2>{{ .nom }}</h2>
-  <p class="rubrique-texte">{{ .texte }}</p>
+  <p class="rubrique-texte">{{ .texte }}{{ if eq .id "formation" }} <a href="{{ "formations/" | relURL }}">Voir les formations MICADO</a>.{{ end }}</p>
   <div class="grid3">
   {{- range $fiches }}
   {{- $href := .lien }}{{ $ext := true }}

@@ -4,7 +4,7 @@
   <span class="tag">{{ .Params.etiquette | default "Notebook interactif · Atelier IA & Simulation numérique" }}</span>
   <h1>{{ .Title }}</h1>
   {{- if hasPrefix (.Params.etiquette | default "") "Support de formation" }}
-  <aside class="formation-note" role="note"><b>Support de formation.</b> Ce prototype est utilisé dans le cadre de formations plus complètes. Vous souhaitez aller plus loin et suivre une formation ? <a href="{{ "contact/" | relURL }}">Contactez MICADO</a>.</aside>
+  <aside class="formation-note" role="note"><b>Support de formation.</b> Ce prototype est utilisé dans le cadre de formations plus complètes. Vous souhaitez aller plus loin et suivre une formation ? <a href="{{ "formations/" | relURL }}">Voir les formations MICADO</a>.</aside>
   {{- end }}
   <p>{{ .Params.chapeau | default .Description }}</p>
   <div class="row">

@@ -1,0 +1,38 @@
+{{- /* Formations MICADO : textes dans data/formations.json, fiches PDF générées par scripts/fiches_formation.py. */ -}}
+<section class="pagehead"><div class="wrap">
+  <span class="tag">Nos services</span>
+  <h1>Formations</h1>
+  <p>MICADO est un organisme de formation certifié Qualiopi. Nos formations sont réalisées par des experts certifiés MICADO, dans vos locaux ou en visioconférence.</p>
+  <ul class="atouts">
+    <li><b>Certifié Qualiopi</b>organisme de formation</li>
+    <li><b>Experts MICADO</b>certifiés par l'association</li>
+    <li><b>Vos propres cas</b>travaillés pendant la session</li>
+    <li><b>Certification MICADO</b>à l'issue du QCM</li>
+  </ul>
+</div></section>
+<section class="tight"><div class="wrap formations">
+  {{- range site.Data.formations }}
+  {{- $pdf := printf "%s?v=%s" (.pdf | relURL) (substr (readFile (printf "static/%s" .pdf) | md5) 0 8) }}
+  <article class="fiche-f {{ .visuel }}" id="{{ .code | lower }}">
+    <a class="fiche-v" href="{{ $pdf }}" target="_blank" rel="noopener" aria-label="Fiche PDF : {{ .titre }}">{{ partial (printf "visuels/%s.svg" .visuel) . | safeHTML }}</a>
+    <div class="fiche-c">
+      <span class="tag">{{ .code }} · 2 jours · 14 h</span>
+      <h2>{{ .titre }}</h2>
+      <p>{{ .resume }}</p>
+      <ol class="jours">{{ range $i, $j := .jours_resume }}<li><b>Jour {{ add $i 1 }}</b><span>{{ $j }}</span></li>{{ end }}</ol>
+      <p class="small"><b>Pour qui ?</b> {{ .public }}.</p>
+      <div class="prix-f"><div><b>1 600 € HT / jour</b>groupe de 5 personnes maximum</div><div><b>1 056 € HT / jour</b>pour 1 personne</div></div>
+      <div class="row"><a class="btn" href="{{ $pdf }}" target="_blank" rel="noopener">Voir le programme (PDF)</a> <a class="btn ghost" href="{{ "contact/" | relURL }}">Nous contacter</a></div>
+    </div>
+  </article>
+  {{- end }}
+  <p class="small">Tarifs hors frais de déplacement si la formation a lieu sur site. Tarif adhérent MICADO : nous contacter. Situation de handicap : signalez-nous vos besoins avant l'inscription, nous étudions avec vous les adaptations possibles.</p>
+</div></section>
+<section class="cream curve"><div class="wrap split">
+  <div>
+    <h2>S'exercer avec les prototypes de formation</h2>
+    <p>Trois prototypes interactifs accompagnent la formation à la simulation numérique : le calcul par éléments finis en 8 étapes, la barre en traction et le portique en poutres. Ils s'ouvrent avec un code d'accès.</p>
+    <div class="row"><a class="btn" href="{{ "prototypes/#formation" | relURL }}">Voir les prototypes</a> <a class="btn ghost" href="{{ "acces-formation/" | relURL }}">Saisir mon code</a></div>
+  </div>
+  <img class="rounded" src="{{ "img/pr-processus.png" | relURL }}" alt="Plaque maillée déformée et matrice de rigidité" loading="lazy">
+</div></section>

@@ -6,7 +6,7 @@
 <section><div class="wrap grid3">
   {{- range site.Data.services }}
   <article class="tile">
-    <a href="{{ .lien | relURL }}"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>
+    {{ if .svg }}<a class="tile-svg" href="{{ .lien | relURL }}">{{ partial (printf "visuels/%s.svg" .svg) . | safeHTML }}</a>{{ else }}<a href="{{ .lien | relURL }}"><img src="{{ printf "img/%s" .image | relURL }}" alt="" loading="lazy"></a>{{ end }}
     <div class="tile-body">
       <h3><a href="{{ .lien | relURL }}">{{ .titre }}</a></h3>
       <p>{{ .texte }}</p>
