@@ -17,9 +17,9 @@ POLICES = "".join(f"@font-face{{font-family:Cal;src:url(data:font/ttf;base64,{b6
 CSS = POLICES + """
 @page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact}
 body{margin:0;font:10.2pt/1.34 Cal,Calibri,sans-serif;color:#012241}
-.page{position:relative;width:210mm;height:297mm;padding:13mm 16mm 17mm;overflow:hidden;break-after:page;border-top:2.4mm solid #007050}
+.page{position:relative;width:210mm;height:297mm;padding:8mm 16mm 17mm;overflow:hidden;break-after:page;border-top:2.4mm solid #007050}
 h1,h2,h3,.t{font-family:"Trebuchet MS",sans-serif;font-weight:700;margin:0}
-.tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:4mm}.tete img{height:15mm}
+.tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm}.tete img{height:13mm}
 .sur{font:700 8.4pt "Trebuchet MS";letter-spacing:.16em;text-transform:uppercase;color:#007050}
 .titre{background:#012241;color:#fff;border-radius:3mm;padding:6mm 8mm}.titre .sur{color:#FEBFCC}
 .titre h1{font-size:18.5pt;line-height:1.17;margin:1.5mm 0}.titre p{margin:0;font-style:italic;color:#dfe6ec;font-size:11pt}
@@ -51,16 +51,16 @@ def jour(j, n):
 def fiche(f):
     fo = f["formateur"]
     p1 = f'''{tete("Organisme certifié Qualiopi")}<div class="titre"><span class="sur">Formation · {f["code"]}</span><h1>{e(f["titre"])}</h1><p>{e(f["soustitre"])}</p></div>
-<div class="faits"><div><b>2 jours</b>14 heures</div><div><b>1 à 5</b>participants</div><div><b>Sur site ou visio</b>au choix</div><div><b>QCM</b>Certification MICADO</div></div>
+<div class="faits"><div><b>2 jours</b>14 heures</div><div><b>1 à 5</b>participants</div><div><b>À distance</b>ou sur site</div><div><b>QCM</b>Certification MICADO</div></div>
 <h2>Présentation</h2><p>{e(f["presentation"])}</p>{ul(f["points"])}
 <h2>Objectifs pédagogiques</h2>{ul(f["objectifs"])}
 <h2>Prérequis et participants</h2><div class="deux"><div class="carte"><h3 style="font-size:10.4pt;margin-bottom:1mm">Prérequis</h3>{ul(f["prerequis"])}</div><div class="carte"><h3 style="font-size:10.4pt;margin-bottom:1mm">Profils des participants</h3>{ul([f["public"]])}</div></div>
 <div class="form"><span class="t">{e(fo["titre"])}</span>{"<br><i>" + e(fo["role"]) + "</i>" if fo["role"] else ""}<p>{e(fo["texte"])}</p></div>{"<p class=gris style='margin-top:4mm'>" + e(f["note"]) + "</p>" if f["note"] else ""}'''
     h3 = lambda t: f'<h3 style="font-size:10.4pt;margin-bottom:1mm">{t}</h3>'
     p2 = f'''{tete("Programme détaillé")}<div class="deux">{jour(f["jours"][0], 1)}{jour(f["jours"][1], 2)}</div>
-<div class="deux" style="margin-top:4mm"><div class="carte">{h3("Modalités et qualification")}{ul(["2 jours (14 heures), sur site ou en visioconférence"] + f["modalites"] + ["Certification MICADO : compétences validées par le formateur (QCM)"])}</div>
+<div class="deux" style="margin-top:4mm"><div class="carte">{h3("Modalités et qualification")}{ul(["2 jours (14 heures), à distance (visioconférence) ou sur site"] + f["modalites"] + ["Certification MICADO : compétences validées par le formateur (QCM)"])}</div>
 <div class="carte">{h3("Accès à la formation")}{ul(["Dates et délais d'accès : fixés avec vous, contactez-nous", "Situation de handicap : signalez-nous vos besoins avant l'inscription, nous étudions avec vous les adaptations possibles"])}</div></div>
-<div class="prix" style="margin-top:4mm"><div><b>1 600 € HT / jour</b>pour un groupe de 5 personnes maximum *<br><small>soit 3 200 € HT pour les 2 jours</small></div><div><b>1 056 € HT / jour</b>pour 1 personne *<br><small>soit 2 112 € HT pour les 2 jours</small></div><p>* Hors frais de déplacement si la formation a lieu sur site. Tarif adhérent MICADO : nous contacter.</p></div>
+<div class="prix" style="margin-top:4mm"><div><b>1 600 € HT / jour</b>pour un groupe de 5 personnes maximum *<br><small>soit 3 200 € HT pour les 2 jours</small></div><div><b>1 056 € HT / jour</b>pour 1 personne *<br><small>soit 2 112 € HT pour les 2 jours</small></div><p>* Formation à distance ou sur site. Sur site, les frais de déplacement et de logement du formateur s'ajoutent. Tarif adhérent MICADO : nous contacter.</p></div>
 <div class="form"><span class="t">Nous contacter : Association Française MICADO</span><p><b>gestion@afmicado.com</b> · 29 rue Saunerie, 04200 Sisteron · Organisme de formation certifié Qualiopi</p><p class="gris">SIREN 303 891 915 · SIRET 303 891 915 00090 · TVA intracommunautaire FR14 303 891 915</p></div>'''
     return f'<!doctype html><html lang="fr"><meta charset="utf-8"><title>{e(f["titre"])} · Formation MICADO</title><style>{CSS}</style>{page(f, 1, p1)}{page(f, 2, p2)}</html>'
 

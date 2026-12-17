@@ -2,7 +2,7 @@
 <section class="pagehead"><div class="wrap">
   <span class="tag">Nos services</span>
   <h1>Formations</h1>
-  <p>MICADO est un organisme de formation certifié Qualiopi. Nos formations sont réalisées par des experts certifiés MICADO, dans vos locaux ou en visioconférence.</p>
+  <p>MICADO est un organisme de formation certifié Qualiopi. Nos formations sont réalisées par des experts certifiés MICADO, à distance ou sur site.</p>
   <ul class="atouts">
     <li><b>Certifié Qualiopi</b>organisme de formation</li>
     <li><b>Experts MICADO</b>certifiés par l'association</li>
@@ -16,7 +16,7 @@
   <article class="fiche-f {{ .visuel }}" id="{{ .code | lower }}">
     <a class="fiche-v" href="{{ $pdf }}" target="_blank" rel="noopener" aria-label="Fiche PDF : {{ .titre }}">{{ partial (printf "visuels/%s.svg" .visuel) . | safeHTML }}</a>
     <div class="fiche-c">
-      <span class="tag">{{ .code }} · 2 jours · 14 h</span>
+      <span class="tag">{{ .code }} · 2 jours · À distance ou sur site</span>
       <h2>{{ .titre }}</h2>
       <p>{{ .resume }}</p>
       <ol class="jours">{{ range $i, $j := .jours_resume }}<li><b>Jour {{ add $i 1 }}</b><span>{{ $j }}</span></li>{{ end }}</ol>
@@ -26,7 +26,7 @@
     </div>
   </article>
   {{- end }}
-  <p class="small">Tarifs hors frais de déplacement si la formation a lieu sur site. Tarif adhérent MICADO : nous contacter. Situation de handicap : signalez-nous vos besoins avant l'inscription, nous étudions avec vous les adaptations possibles.</p>
+  <p class="small">Les formations se font à distance ou sur site. Sur site, les frais de déplacement et de logement du formateur s'ajoutent au tarif. Tarif adhérent MICADO : nous contacter. Situation de handicap : signalez-nous vos besoins avant l'inscription, nous étudions avec vous les adaptations possibles.</p>
 </div></section>
 <section class="cream curve"><div class="wrap split">
   <div>
