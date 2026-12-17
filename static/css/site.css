@@ -532,3 +532,21 @@ fieldset>.fx-aide{margin-top:-4px}
 .prix-f b{display:block;font:700 1.1rem var(--head);color:var(--navy)}
 @media (max-width:900px){.fiche-f{grid-template-columns:1fr}.atouts{grid-template-columns:1fr 1fr}.fiche-c{padding:24px 22px}}
 @media (max-width:480px){.atouts{gap:10px}.atouts li{padding:12px 14px}.atouts b{font-size:.9rem}}
+
+/* Formations : schéma du déroulement */
+#deroulement{scroll-margin-top:110px}
+.intro-d{max-width:760px}
+.deroule{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 34px;counter-reset:et}
+.et{position:relative;background:#fff;border-radius:18px;border-top:5px solid var(--green);box-shadow:var(--shadow);padding:22px 20px 18px;counter-increment:et}
+.et:not(:nth-child(4))::after{content:"";position:absolute;left:calc(100% + 9px);top:50%;width:14px;height:14px;border:solid var(--green);border-width:4px 4px 0 0;transform:translateY(-50%) rotate(45deg)}
+.et::before{content:counter(et);position:absolute;right:16px;top:12px;font:800 2rem var(--head);color:var(--line)}
+.deroule svg{flex:none;width:46px;height:46px;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.deroule small{display:block;margin-top:10px;font:700 .72rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+.deroule h3{font-size:1.1rem;margin:2px 0 6px}
+.deroule p{margin:0;font-size:.92rem}
+.et.cle{background:var(--navy);border-color:var(--pink);color:#fff}
+.et.cle h3{color:#fff}.et.cle small{color:var(--pink)}.et.cle svg{stroke:var(--pink)}.et.cle::before{color:#38587b}
+.portail{position:relative;grid-column:2/5;display:flex;align-items:center;gap:16px;margin-top:34px;background:#ffe3e9;border:2px dashed var(--navy);border-radius:18px;padding:14px 22px}
+.portail::before{content:"";position:absolute;left:calc(50% - 1px);bottom:calc(100% + 2px);height:32px;border-left:2px dashed var(--navy)}
+.portail svg{stroke:var(--navy)}.portail h3{margin:0}
+@media (max-width:900px){.deroule{grid-template-columns:1fr;gap:30px 0}.et{display:grid;grid-template-columns:46px 1fr;column-gap:16px}.et svg{grid-row:1/4}.et small{margin-top:0}.et:not(:nth-child(4))::after{left:50%;top:calc(100% + 5px);transform:translateX(-50%) rotate(135deg)}.portail{grid-column:1;order:0;margin:0}.portail::before{display:none}.et:nth-child(4){order:1}}
